@@ -2,6 +2,8 @@ extends RefCounted
 
 ## Procedural ground, far hills, scrub patches and rocks for the Kurukshetra plain.
 
+const GROUND_TEX := "res://assets/textures/dry_mud_field_diff_1k.jpg"
+
 
 static func build(parent: Node3D) -> void:
 	_ground(parent)
@@ -16,8 +18,13 @@ static func _ground(parent: Node3D) -> void:
 	plane.size = Vector2(2000.0, 2000.0)
 	ground.mesh = plane
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.33, 0.29, 0.18)
+	mat.albedo_color = Color(1.0, 1.0, 1.0)
 	mat.roughness = 1.0
+	if ResourceLoader.exists(GROUND_TEX):
+		mat.albedo_texture = load(GROUND_TEX)
+		mat.uv1_scale = Vector3(260.0, 260.0, 1.0)
+	else:
+		mat.albedo_color = Color(0.33, 0.29, 0.18)
 	ground.material_override = mat
 	parent.add_child(ground)
 
@@ -26,8 +33,14 @@ static func _ground(parent: Node3D) -> void:
 	track_plane.size = Vector2(7.0, 220.0)
 	track.mesh = track_plane
 	var track_mat := StandardMaterial3D.new()
-	track_mat.albedo_color = Color(0.44, 0.37, 0.25)
+	track_mat.albedo_color = Color(1.0, 1.0, 1.0)
 	track_mat.roughness = 1.0
+	if ResourceLoader.exists(GROUND_TEX):
+		track_mat.albedo_texture = load(GROUND_TEX)
+		track_mat.uv1_scale = Vector3(3.0, 90.0, 1.0)
+		track_mat.albedo_color = Color(1.12, 1.05, 0.92)
+	else:
+		track_mat.albedo_color = Color(0.44, 0.37, 0.25)
 	track.material_override = track_mat
 	track.position = Vector3(0, 0.02, -30.0)
 	parent.add_child(track)

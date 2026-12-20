@@ -6,6 +6,7 @@ on:
       - "scripts/kurukshetra.gd"
       - "scripts/world/**"
       - "scenes/kurukshetra.tscn"
+      - "tools/fetch_assets.sh"
       - ".github/workflows/world-check.yml"
   workflow_dispatch:
 
@@ -36,22 +37,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0 libasound2 libfontconfig1 > /dev/null
 
-      - name: Download CC0 ground texture and sunrise HDRI (Poly Haven)
-        run: |
-          mkdir -p assets/textures assets/hdri
-          curl -fsSL -o assets/textures/dry_mud_field_diff_1k.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_mud_field_001/dry_mud_field_001_diff_1k.jpg
-          curl -fsSL -o assets/hdri/kiara_2_sunrise_1k.hdr https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kiara_2_sunrise_1k.hdr
-          ls -la assets/textures assets/hdri
-
-      - name: Download CC0 nature models (Kenney Nature Kit)
-        run: |
-          mkdir -p assets/nature
-          curl -fsSL -o /tmp/nature.zip "https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/kenney_nature-kit.zip"
-          unzip -q -o /tmp/nature.zip -d /tmp/nature
-          for f in grass_large plant_bushSmall rock_smallA rock_smallB rock_smallC rock_smallD rock_largeA rock_largeB tree_simple; do
-            cp "/tmp/nature/Models/GLTF format/$f.glb" assets/nature/
-          done
-          ls -la assets/nature
+      - name: Download CC0 assets (ground, sky, nature, horse)
+        run: bash tools/fetch_assets.sh
 
       - name: Import project
         run: godot --headless --path . --import || true

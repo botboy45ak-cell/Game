@@ -76,15 +76,20 @@ func _build_water() -> void:
 	var water := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(1400.0, 700.0)
-	plane.subdivide_width = 8
-	plane.subdivide_depth = 8
+	plane.subdivide_width = 60
+	plane.subdivide_depth = 30
 	water.mesh = plane
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.06, 0.16, 0.19)
-	mat.roughness = 0.34
-	mat.metallic = 0.0
-	mat.metallic_specular = 0.55
-	water.material_override = mat
+	var shader_path := "res://shaders/water.gdshader"
+	if ResourceLoader.exists(shader_path):
+		var water_mat := ShaderMaterial.new()
+		water_mat.shader = load(shader_path)
+		water.material_override = water_mat
+	else:
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(0.06, 0.16, 0.19)
+		mat.roughness = 0.34
+		mat.metallic = 0.0
+		water.material_override = mat
 	water.position = Vector3(0, 0.05, -350.0)
 	add_child(water)
 

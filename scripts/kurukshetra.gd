@@ -14,7 +14,7 @@ func _ready() -> void:
 	_build_sky_and_light()
 	_build_ground()
 	_build_hills()
-	_build_grass()
+	_build_scrub()
 	_build_armies()
 	_build_banners()
 	_build_chariot()
@@ -26,13 +26,13 @@ func _ready() -> void:
 # ---------------------------------------------------------------- sky and light
 func _build_sky_and_light() -> void:
 	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.09, 0.13, 0.30)
-	sky_mat.sky_horizon_color = Color(0.96, 0.63, 0.38)
-	sky_mat.sky_curve = 0.12
-	sky_mat.ground_bottom_color = Color(0.20, 0.14, 0.10)
-	sky_mat.ground_horizon_color = Color(0.82, 0.55, 0.34)
-	sky_mat.sun_angle_max = 14.0
-	sky_mat.sun_curve = 0.14
+	sky_mat.sky_top_color = Color(0.10, 0.16, 0.36)
+	sky_mat.sky_horizon_color = Color(0.95, 0.60, 0.34)
+	sky_mat.sky_curve = 0.10
+	sky_mat.ground_bottom_color = Color(0.28, 0.20, 0.14)
+	sky_mat.ground_horizon_color = Color(0.78, 0.52, 0.32)
+	sky_mat.sun_angle_max = 16.0
+	sky_mat.sun_curve = 0.10
 	var sky := Sky.new()
 	sky.sky_material = sky_mat
 
@@ -40,142 +40,224 @@ func _build_sky_and_light() -> void:
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.9
+	env.ambient_light_energy = 0.7
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 1.05
+	env.tonemap_exposure = 1.0
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.88, 0.64, 0.46)
-	env.fog_density = 0.008
-	env.fog_sky_affect = 0.25
+	env.fog_light_color = Color(0.90, 0.68, 0.48)
+	env.fog_density = 0.0035
+	env.fog_sky_affect = 0.15
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)
 
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-14.0, 118.0, 0.0)
-	sun.light_color = Color(1.0, 0.80, 0.58)
-	sun.light_energy = 2.0
+	sun.rotation_degrees = Vector3(-11.0, 118.0, 0.0)
+	sun.light_color = Color(1.0, 0.78, 0.55)
+	sun.light_energy = 2.1
 	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 120.0
+	sun.directional_shadow_max_distance = 140.0
 	add_child(sun)
+
+	# The rising sun disc itself, low on the horizon.
+	var disc := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = 9.0
+	sphere.height = 18.0
+	disc.mesh = sphere
+	var disc_mat := StandardMaterial3D.new()
+	disc_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	disc_mat.albedo_color = Color(1.0, 0.88, 0.66)
+	disc.material_override = disc_mat
+	disc.position = Vector3(95.0, 20.0, -250.0)
+	add_child(disc)
 
 
 # ---------------------------------------------------------------- ground
 func _build_ground() -> void:
 	var ground := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(FIELD_HALF * 4.0, FIELD_HALF * 4.0)
+	plane.size = Vector2(2000.0, 2000.0)
 	ground.mesh = plane
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.44, 0.35, 0.24)
+	mat.albedo_color = Color(0.40, 0.36, 0.24)
 	mat.roughness = 1.0
 	ground.material_override = mat
-	ground.position = Vector3(0, 0, 0)
 	add_child(ground)
 
 	# A worn track between the two armies.
 	var track := MeshInstance3D.new()
 	var track_plane := PlaneMesh.new()
-	track_plane.size = Vector2(6.0, FIELD_HALF * 2.0)
+	track_plane.size = Vector2(7.0, 220.0)
 	track.mesh = track_plane
 	var track_mat := StandardMaterial3D.new()
-	track_mat.albedo_color = Color(0.52, 0.40, 0.26)
+	track_mat.albedo_color = Color(0.51, 0.43, 0.30)
 	track_mat.roughness = 1.0
 	track.material_override = track_mat
-	track.position = Vector3(0, 0.02, -20.0)
+	track.position = Vector3(0, 0.02, -30.0)
 	add_child(track)
 
 
 # ---------------------------------------------------------------- far hills
 func _build_hills() -> void:
-	var hill_mat := StandardMaterial3D.new()
-	hill_mat.albedo_color = Color(0.36, 0.31, 0.32)
-	hill_mat.roughness = 1.0
+	var rows := [
+		[150.0, Color(0.44, 0.39, 0.39), 22.0, 30.0],
+		[210.0, Color(0.55, 0.47, 0.44), 30.0, 40.0],
+		[280.0, Color(0.67, 0.56, 0.50), 40.0, 52.0],
+	]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 20261220
-	for i in range(14):
-		var hill := MeshInstance3D.new()
-		var cone := CylinderMesh.new()
-		cone.top_radius = 0.0
-		cone.bottom_radius = rng.randf_range(18.0, 38.0)
-		cone.height = rng.randf_range(10.0, 26.0)
-		cone.radial_segments = 6
-		hill.mesh = cone
-		hill.material_override = hill_mat
-		var angle := rng.randf_range(0.0, TAU)
-		var dist := rng.randf_range(120.0, 170.0)
-		hill.position = Vector3(cos(angle) * dist, cone.height * 0.5 - 1.0, sin(angle) * dist)
-		hill.rotation_degrees = Vector3(0, rng.randf_range(0.0, 360.0), 0)
-		add_child(hill)
+	for row in rows:
+		var dist: float = row[0]
+		var col: Color = row[1]
+		var hs: float = row[2]
+		var ws: float = row[3]
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = col
+		mat.roughness = 1.0
+		for i in range(18):
+			var hill := MeshInstance3D.new()
+			var sphere := SphereMesh.new()
+			sphere.radius = 1.0
+			sphere.height = 2.0
+			hill.mesh = sphere
+			hill.material_override = mat
+			var angle := rng.randf_range(0.0, TAU)
+			var radius := dist + rng.randf_range(-25.0, 25.0)
+			var h := hs * rng.randf_range(0.55, 1.0)
+			var w := ws * rng.randf_range(0.6, 1.25)
+			hill.scale = Vector3(w, h, w * 0.7)
+			hill.position = Vector3(cos(angle) * radius, -h * 0.35, sin(angle) * radius)
+			add_child(hill)
 
 
-# ---------------------------------------------------------------- grass
-func _build_grass() -> void:
+# ---------------------------------------------------------------- scrub and rocks
+func _build_scrub() -> void:
 	var tuft := CylinderMesh.new()
 	tuft.top_radius = 0.0
-	tuft.bottom_radius = 0.11
+	tuft.bottom_radius = 0.10
 	tuft.height = 0.5
 	tuft.radial_segments = 3
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.55, 0.45, 0.26)
-	mat.roughness = 1.0
-	tuft.material = mat
+	var tuft_mat := StandardMaterial3D.new()
+	tuft_mat.albedo_color = Color(0.55, 0.47, 0.27)
+	tuft_mat.roughness = 1.0
+	tuft.material = tuft_mat
 
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = tuft
-	mm.instance_count = 1400
+	mm.instance_count = 900
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 771
 	for i in range(mm.instance_count):
-		var pos := Vector3(rng.randf_range(-70.0, 70.0), 0.0, rng.randf_range(-75.0, 30.0))
-		var s := rng.randf_range(0.7, 1.6)
+		var pos := Vector3(rng.randf_range(-70.0, 70.0), 0.0, rng.randf_range(-80.0, 25.0))
+		var s := rng.randf_range(0.7, 1.5)
 		var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(s, s, s))
 		mm.set_instance_transform(i, Transform3D(basis, pos))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = mm
 	add_child(node)
 
+	# Dark dry bushes to break up the flat earth.
+	var bush := SphereMesh.new()
+	bush.radius = 0.6
+	bush.height = 0.9
+	var bush_mat := StandardMaterial3D.new()
+	bush_mat.albedo_color = Color(0.30, 0.31, 0.19)
+	bush_mat.roughness = 1.0
+	bush.material = bush_mat
+	var bm := MultiMesh.new()
+	bm.transform_format = MultiMesh.TRANSFORM_3D
+	bm.mesh = bush
+	bm.instance_count = 130
+	var rng2 := RandomNumberGenerator.new()
+	rng2.seed = 991
+	for i in range(bm.instance_count):
+		var pos := Vector3(rng2.randf_range(-65.0, 65.0), 0.15, rng2.randf_range(-80.0, 20.0))
+		var s := rng2.randf_range(0.5, 1.2)
+		bm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(s, s * 0.7, s)), pos))
+	var bush_node := MultiMeshInstance3D.new()
+	bush_node.multimesh = bm
+	add_child(bush_node)
+
 
 # ---------------------------------------------------------------- armies
 func _build_armies() -> void:
 	var body := CapsuleMesh.new()
-	body.radius = 0.24
-	body.height = 1.45
-	_army(Vector3(-16.0, 0, ARMY_Z), Color(0.20, 0.30, 0.52), body, 10, 5, 1.7, 1.0)
-	_army(Vector3(16.0, 0, ARMY_Z), Color(0.46, 0.16, 0.14), body, 10, 5, 1.7, -1.0)
+	body.radius = 0.22
+	body.height = 1.1
+	var head := SphereMesh.new()
+	head.radius = 0.15
+	head.height = 0.30
+	var spear := CylinderMesh.new()
+	spear.top_radius = 0.02
+	spear.bottom_radius = 0.03
+	spear.height = 2.6
+	spear.radial_segments = 5
+
+	_army(Vector3(-30.0, 0, ARMY_Z), Color(0.18, 0.28, 0.52), Color(0.80, 0.64, 0.30), body, head, spear, 12, 6, 1.6, 1.0)
+	_army(Vector3(12.0, 0, ARMY_Z), Color(0.48, 0.15, 0.13), Color(0.55, 0.45, 0.42), body, head, spear, 12, 6, 1.6, -1.0)
 
 
-func _army(origin: Vector3, color: Color, body: CapsuleMesh, cols: int, rows: int, spacing: float, side: float) -> void:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = color
-	mat.roughness = 0.8
-	var mesh := body.duplicate()
-	mesh.material = mat
+func _army(origin: Vector3, body_color: Color, metal: Color, body: CapsuleMesh, head: SphereMesh, spear: CylinderMesh, cols: int, rows: int, spacing: float, side: float) -> void:
+	var count := cols * rows
+	var body_mat := StandardMaterial3D.new()
+	body_mat.albedo_color = body_color
+	body_mat.roughness = 0.85
 
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = mesh
-	mm.instance_count = cols * rows
+	var head_mat := StandardMaterial3D.new()
+	head_mat.albedo_color = Color(0.45, 0.33, 0.26)
+	head_mat.roughness = 0.9
+
+	var spear_mat := StandardMaterial3D.new()
+	spear_mat.albedo_color = metal
+	spear_mat.metallic = 0.5
+	spear_mat.roughness = 0.45
+
+	var body_mesh := body.duplicate()
+	body_mesh.material = body_mat
+	var head_mesh := head.duplicate()
+	head_mesh.material = head_mat
+	var spear_mesh := spear.duplicate()
+	spear_mesh.material = spear_mat
+
+	var bm := MultiMesh.new()
+	bm.transform_format = MultiMesh.TRANSFORM_3D
+	bm.mesh = body_mesh
+	bm.instance_count = count
+	var hm := MultiMesh.new()
+	hm.transform_format = MultiMesh.TRANSFORM_3D
+	hm.mesh = head_mesh
+	hm.instance_count = count
+	var sm := MultiMesh.new()
+	sm.transform_format = MultiMesh.TRANSFORM_3D
+	sm.mesh = spear_mesh
+	sm.instance_count = count
+
 	var n := 0
 	for r in range(rows):
 		for c in range(cols):
-			var pos := origin + Vector3(c * spacing * side, 0.72, -r * spacing)
-			pos.x += sin(float(r) * 1.7 + float(c)) * 0.25
-			mm.set_instance_transform(n, Transform3D(Basis(), pos))
+			var pos := origin + Vector3(c * spacing * side, 0, -r * spacing)
+			pos.x += sin(float(r) * 1.7 + float(c)) * 0.22
+			pos.z += cos(float(c) * 1.3) * 0.15
+			bm.set_instance_transform(n, Transform3D(Basis(), pos + Vector3(0, 0.7, 0)))
+			hm.set_instance_transform(n, Transform3D(Basis(), pos + Vector3(0, 1.42, 0)))
+			sm.set_instance_transform(n, Transform3D(Basis(Vector3.BACK, 0.06), pos + Vector3(0.30 * side, 1.30, 0)))
 			n += 1
-	var node := MultiMeshInstance3D.new()
-	node.multimesh = mm
-	add_child(node)
+
+	for mm in [bm, hm, sm]:
+		var node := MultiMeshInstance3D.new()
+		node.multimesh = mm
+		add_child(node)
 
 
 # ---------------------------------------------------------------- banners
 func _build_banners() -> void:
 	var spots := [
-		[Vector3(-24.0, 0, ARMY_Z + 2.0), Color(0.18, 0.28, 0.55)],
-		[Vector3(-9.0, 0, ARMY_Z + 3.0), Color(0.22, 0.34, 0.62)],
-		[Vector3(9.0, 0, ARMY_Z + 3.0), Color(0.62, 0.18, 0.14)],
-		[Vector3(24.0, 0, ARMY_Z + 2.0), Color(0.50, 0.12, 0.10)],
+		[Vector3(-34.0, 0, ARMY_Z + 2.0), Color(0.18, 0.28, 0.58)],
+		[Vector3(-18.0, 0, ARMY_Z + 3.0), Color(0.23, 0.35, 0.64)],
+		[Vector3(20.0, 0, ARMY_Z + 3.0), Color(0.64, 0.18, 0.14)],
+		[Vector3(36.0, 0, ARMY_Z + 2.0), Color(0.52, 0.12, 0.10)],
 	]
 	for spot in spots:
 		_banner(spot[0], spot[1])
@@ -190,24 +272,24 @@ func _banner(base: Vector3, color: Color) -> void:
 	var pole_mesh := CylinderMesh.new()
 	pole_mesh.top_radius = 0.045
 	pole_mesh.bottom_radius = 0.06
-	pole_mesh.height = 4.4
+	pole_mesh.height = 5.2
 	pole_mesh.radial_segments = 6
 	pole.mesh = pole_mesh
 	var pole_mat := StandardMaterial3D.new()
 	pole_mat.albedo_color = Color(0.28, 0.20, 0.14)
 	pole.material_override = pole_mat
-	pole.position = Vector3(0, 2.2, 0)
+	pole.position = Vector3(0, 2.6, 0)
 	root.add_child(pole)
 
 	var cloth := MeshInstance3D.new()
 	var quad := QuadMesh.new()
-	quad.size = Vector2(1.5, 1.0)
+	quad.size = Vector2(1.6, 1.1)
 	cloth.mesh = quad
 	var cloth_mat := StandardMaterial3D.new()
 	cloth_mat.albedo_color = color
 	cloth_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	cloth.material_override = cloth_mat
-	cloth.position = Vector3(0.78, 3.6, 0)
+	cloth.position = Vector3(0.83, 4.35, 0)
 	root.add_child(cloth)
 
 	var finial := MeshInstance3D.new()
@@ -220,7 +302,7 @@ func _banner(base: Vector3, color: Color) -> void:
 	gold.metallic = 0.6
 	gold.roughness = 0.35
 	finial.material_override = gold
-	finial.position = Vector3(0, 4.5, 0)
+	finial.position = Vector3(0, 5.3, 0)
 	root.add_child(finial)
 
 
@@ -232,37 +314,48 @@ func _build_chariot() -> void:
 	add_child(root)
 
 	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color(0.28, 0.17, 0.10)
-	wood.roughness = 0.7
+	wood.albedo_color = Color(0.26, 0.16, 0.10)
+	wood.roughness = 0.75
 	var gold := StandardMaterial3D.new()
 	gold.albedo_color = Color(0.86, 0.66, 0.30)
 	gold.metallic = 0.7
 	gold.roughness = 0.32
 	var horse_mat := StandardMaterial3D.new()
-	horse_mat.albedo_color = Color(0.32, 0.24, 0.19)
+	horse_mat.albedo_color = Color(0.35, 0.27, 0.21)
 	horse_mat.roughness = 0.85
 
-	_box(root, Vector3(1.9, 0.35, 2.4), Vector3(0, 0.95, 0), wood)
-	_box(root, Vector3(2.0, 0.55, 0.18), Vector3(0, 1.35, -1.15), wood)
-	_box(root, Vector3(0.18, 0.55, 2.2), Vector3(-0.95, 1.30, 0), wood)
-	_box(root, Vector3(0.18, 0.55, 2.2), Vector3(0.95, 1.30, 0), wood)
-	_box(root, Vector3(2.05, 0.10, 0.22), Vector3(0, 1.68, -1.15), gold)
+	_box(root, Vector3(1.9, 0.30, 2.4), Vector3(0, 0.95, 0), wood)
+	_box(root, Vector3(2.0, 0.52, 0.16), Vector3(0, 1.32, -1.15), wood)
+	_box(root, Vector3(0.16, 0.52, 2.2), Vector3(-0.95, 1.28, 0), wood)
+	_box(root, Vector3(0.16, 0.52, 2.2), Vector3(0.95, 1.28, 0), wood)
+	_box(root, Vector3(2.05, 0.08, 0.20), Vector3(0, 1.62, -1.15), gold)
 
 	for x in [-1.02, 1.02]:
 		var wheel := MeshInstance3D.new()
 		var cyl := CylinderMesh.new()
-		cyl.top_radius = 0.58
-		cyl.bottom_radius = 0.58
+		cyl.top_radius = 0.62
+		cyl.bottom_radius = 0.62
 		cyl.height = 0.12
-		cyl.radial_segments = 16
+		cyl.radial_segments = 18
 		wheel.mesh = cyl
 		wheel.material_override = wood
-		wheel.position = Vector3(x, 0.58, 0.15)
+		wheel.position = Vector3(x, 0.62, 0.15)
 		wheel.rotation_degrees = Vector3(0, 0, 90)
 		root.add_child(wheel)
+		var hub := MeshInstance3D.new()
+		var hub_mesh := CylinderMesh.new()
+		hub_mesh.top_radius = 0.14
+		hub_mesh.bottom_radius = 0.14
+		hub_mesh.height = 0.18
+		hub_mesh.radial_segments = 8
+		hub.mesh = hub_mesh
+		hub.material_override = gold
+		hub.position = Vector3(x, 0.62, 0.15)
+		hub.rotation_degrees = Vector3(0, 0, 90)
+		root.add_child(hub)
 
 	# Shaft toward the horses.
-	_box(root, Vector3(0.14, 0.14, 3.4), Vector3(0, 0.95, -2.9), wood)
+	_box(root, Vector3(0.12, 0.12, 3.4), Vector3(0, 0.95, -2.9), wood)
 
 	# Two horses, in front of the chariot.
 	_horse(root, Vector3(-0.62, 0, -4.6), horse_mat)
@@ -273,33 +366,33 @@ func _build_chariot() -> void:
 	var pole_mesh := CylinderMesh.new()
 	pole_mesh.top_radius = 0.04
 	pole_mesh.bottom_radius = 0.05
-	pole_mesh.height = 2.4
+	pole_mesh.height = 2.6
 	pole.mesh = pole_mesh
 	pole.material_override = gold
-	pole.position = Vector3(-0.75, 2.4, 0.9)
+	pole.position = Vector3(-0.72, 2.5, 0.85)
 	root.add_child(pole)
 
 	var shade := MeshInstance3D.new()
 	var shade_mesh := CylinderMesh.new()
 	shade_mesh.top_radius = 0.05
-	shade_mesh.bottom_radius = 1.0
-	shade_mesh.height = 0.32
-	shade_mesh.radial_segments = 12
+	shade_mesh.bottom_radius = 1.05
+	shade_mesh.height = 0.30
+	shade_mesh.radial_segments = 14
 	shade.mesh = shade_mesh
 	shade.material_override = gold
-	shade.position = Vector3(-0.75, 3.65, 0.9)
+	shade.position = Vector3(-0.72, 3.85, 0.85)
 	root.add_child(shade)
 
 
 func _horse(root: Node3D, pos: Vector3, mat: StandardMaterial3D) -> void:
-	_box(root, Vector3(0.55, 0.60, 1.70), pos + Vector3(0, 1.20, 0), mat)
-	_box(root, Vector3(0.34, 0.42, 0.75), pos + Vector3(0, 1.75, -0.75), mat)
-	_box(root, Vector3(0.26, 0.28, 0.55), pos + Vector3(0, 1.95, -1.20), mat)
-	_box(root, Vector3(0.10, 0.45, 0.10), pos + Vector3(-0.14, 2.05, -0.55), mat)
-	_box(root, Vector3(0.10, 0.45, 0.10), pos + Vector3(0.14, 2.05, -0.55), mat)
+	_box(root, Vector3(0.55, 0.62, 1.75), pos + Vector3(0, 1.22, 0), mat)
+	_box(root, Vector3(0.36, 0.44, 0.70), pos + Vector3(0, 1.80, -0.80), mat)
+	_box(root, Vector3(0.26, 0.26, 0.58), pos + Vector3(0, 2.02, -1.28), mat)
+	_box(root, Vector3(0.10, 0.42, 0.10), pos + Vector3(-0.13, 2.10, -0.62), mat)
+	_box(root, Vector3(0.10, 0.42, 0.10), pos + Vector3(0.13, 2.10, -0.62), mat)
 	for dx in [-0.20, 0.20]:
-		for dz in [-0.62, 0.62]:
-			_box(root, Vector3(0.12, 0.95, 0.12), pos + Vector3(dx, 0.47, dz), mat)
+		for dz in [-0.65, 0.65]:
+			_box(root, Vector3(0.12, 0.98, 0.12), pos + Vector3(dx, 0.49, dz), mat)
 
 
 func _box(root: Node3D, size: Vector3, pos: Vector3, mat: StandardMaterial3D) -> void:
@@ -317,7 +410,7 @@ func _build_camera() -> void:
 	cam = Camera3D.new()
 	cam.fov = 48.0
 	cam.near = 0.1
-	cam.far = 500.0
+	cam.far = 800.0
 	add_child(cam)
 	cam.current = true
 	cam.position = Vector3(0, 3.0, 26.0)
@@ -329,11 +422,12 @@ func _run_capture() -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	var shots := [
 		[Vector3(0, 3.0, 26.0), Vector3(0, 1.6, -25.0)],   # wide over the field
-		[Vector3(-16.0, 1.5, -12.0), Vector3(-26.0, 2.6, -52.0)],  # low angle, banners and left army
+		[Vector3(-16.0, 1.5, -12.0), Vector3(-30.0, 2.6, -52.0)],  # low angle, banners and left army
 		[Vector3(6.0, 2.2, 17.0), Vector3(0, 1.2, 7.0)],   # the chariot
 		[Vector3(-42.0, 4.0, 6.0), Vector3(6.0, 1.4, -48.0)],  # side view of both armies
 		[Vector3(0, 20.0, 40.0), Vector3(0, 0.0, -30.0)],  # high establishing shot
-		[Vector3(0, 1.8, -30.0), Vector3(-14.0, 1.6, -56.0)],  # close to the army line
+		[Vector3(2.0, 1.7, -32.0), Vector3(-18.0, 1.6, -55.0)],  # close to the army line
+		[Vector3(-6.0, 2.4, 6.0), Vector3(95.0, 20.0, -250.0)],  # toward the rising sun
 	]
 	for i in range(shots.size()):
 		cam.position = shots[i][0]

@@ -1,4 +1,4 @@
-"""Arjuna v7 build module. Entry point: blender/build_arjuna.py."""
+"""Arjuna v8 build module. Entry point: blender/build_arjuna.py."""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -133,7 +133,7 @@ def build_trim(name, bnd, mat, width, target, snap=False, d=0.0, iters=3):
     cdata = bpy.data.curves.new(name, "CURVE")
     cdata.dimensions = "3D"
     cdata.bevel_depth = width
-    cdata.bevel_resolution = 3
+    cdata.bevel_resolution = 1
     cdata.use_fill_caps = True
     for ch in chains:
         ps = [p.copy() for p, _n in ch]
@@ -305,17 +305,17 @@ def grid(name, pt_fn, nu, nv, mat, gap, thick, axis_fn=None, bind=SP2, trim=True
 def prim(kind, name, mat, pos=(0, 0, 0), rot=None, scale=(1, 1, 1), bevel=0.0, **kw):
     bm = bmesh.new()
     if kind == "sphere":
-        bmesh.ops.create_uvsphere(bm, u_segments=kw.get("seg", 28), v_segments=kw.get("rings", 14), radius=1.0)
+        bmesh.ops.create_uvsphere(bm, u_segments=kw.get("seg", 18), v_segments=kw.get("rings", 10), radius=1.0)
     elif kind == "cyl":
         r1 = kw.get("r1", 1.0)
         r2 = kw.get("r2", r1)
-        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=kw.get("seg", 24),
+        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=kw.get("seg", 16),
                               radius1=r1, radius2=r2, depth=1.0)
     elif kind == "cube":
         bmesh.ops.create_cube(bm, size=1.0)
     elif kind == "torus":
         R_, r_ = kw.get("R", 1.0), kw.get("r", 0.1)
-        su, sv = kw.get("seg", 32), kw.get("mseg", 10)
+        su, sv = kw.get("seg", 24), kw.get("mseg", 6)
         vs, fs = [], []
         for i in range(su):
             a = 2 * math.pi * i / su
@@ -380,11 +380,12 @@ def seg_between(name, p0, p1, r, mat, kind="cyl", r2=None, bevel=0.0, seg=16):
                 seg=seg, bevel=bevel)
 
 
-def curve_tube(name, pts, radii, bevel, mat, bind=None, res=2):
+def curve_tube(name, pts, radii, bevel, mat, bind=None, res=2, ures=3):
     cdata = bpy.data.curves.new(name, "CURVE")
     cdata.dimensions = "3D"
     cdata.bevel_depth = bevel
     cdata.bevel_resolution = res
+    cdata.resolution_u = ures
     cdata.use_fill_caps = True
     sp = cdata.splines.new("NURBS")
     sp.points.add(len(pts) - 1)
@@ -393,6 +394,7 @@ def curve_tube(name, pts, radii, bevel, mat, bind=None, res=2):
         p.radius = r
     sp.use_endpoint_u = True
     sp.order_u = min(4, len(pts))
+    sp.resolution_u = ures
     ob = link(bpy.data.objects.new(name, cdata))
     ob.data.materials.append(mat)
     bpy.ops.object.select_all(action="DESELECT")

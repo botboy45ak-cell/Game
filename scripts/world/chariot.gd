@@ -1,11 +1,11 @@
 extends RefCounted
 
-## War chariot: a light two-wheel car with a curved front, side rails, gold trim,
+## War chariot: a light two-wheel car with a leaning front board, side rails, gold trim,
 ## a pole and yoke, a royal parasol, and two CC0 Quaternius horses (assets/animals/horse.glb,
 ## fetched by CI). If the horse file is missing, a primitive horse is built instead.
 
 const HORSE_PATH := "res://assets/animals/horse.glb"
-const HORSE_SCALE := 0.28
+const HORSE_SCALE := 0.26
 const WHEEL_R := 0.56
 
 
@@ -67,17 +67,24 @@ static func build(parent: Node3D, base: Vector3, rot_deg: float = 8.0) -> Node3D
 	_horse(root, Vector3(0.62, 0, -5.30), horse_mat, dark)
 
 	# Royal parasol over the charioteer.
-	_rod(root, Vector3(-0.52, 0.82, 0.58), Vector3(-0.52, 3.36, 0.58), 0.04, gold)
+	_rod(root, Vector3(-0.52, 0.82, 0.58), Vector3(-0.52, 2.92, 0.58), 0.04, gold)
 	var shade := MeshInstance3D.new()
 	var shade_mesh := CylinderMesh.new()
 	shade_mesh.top_radius = 0.04
-	shade_mesh.bottom_radius = 0.86
+	shade_mesh.bottom_radius = 0.75
 	shade_mesh.height = 0.24
 	shade_mesh.radial_segments = 18
 	shade.mesh = shade_mesh
 	shade.material_override = gold
-	shade.position = Vector3(-0.52, 3.40, 0.58)
+	shade.position = Vector3(-0.52, 2.96, 0.58)
 	root.add_child(shade)
+
+	# Ribs from the apex down to the rim.
+	var apex := Vector3(-0.52, 3.10, 0.58)
+	for i in range(8):
+		var a := TAU * float(i) / 8.0
+		var rim := Vector3(-0.52 + cos(a) * 0.74, 2.90, 0.58 + sin(a) * 0.74)
+		_rod(root, apex, rim, 0.015, gold)
 
 	return root
 

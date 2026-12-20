@@ -1,6 +1,6 @@
 # Third-party notices
 
-## Arjuna model base and hair (assets/characters/arjuna_v8.glb; earlier v7)
+## Arjuna model base and hair (assets/characters/arjuna_v9.glb; earlier v8 and v7)
 
 - Asset: Quaternius **Universal Base Characters** kit, Standard (free) edition.
 - Author: Quaternius (https://quaternius.com).
@@ -19,8 +19,8 @@
   the body mesh is slimmed and the legs are lengthened, the arms are posed and the pose is
   baked into the rest pose, the hair materials are darkened and the brows are slimmed, the
   skin textures are resized to 1024 px JPEG inside the GLB, and all armor, cloth, straps,
-  sandals, bow, quiver and hair pieces marked `Topknot*`, `BackHair`, `SideLock*`,
-  `LooseStrand*` are built procedurally from scratch.
+  ornaments, sandals, bow, quiver and hair pieces marked `Topknot*`, `BackLock*`,
+  `SideLock*`, `LooseStrand*` are built procedurally from scratch.
 
 ## Legacy base body (assets/characters/base_human_knight.glb, not used by the preview scene)
 

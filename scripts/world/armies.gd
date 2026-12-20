@@ -2,7 +2,7 @@ extends RefCounted
 
 ## Builds one army in ranks.
 ## Soldiers are the rigged CC0 Quaternius base character (assets/characters/base_human_knight.glb),
-## tinted in the team colour, with a spear and a shield, breathing on the Idle clip.
+## tinted in the team colour, with a steel helmet, a spear and a shield, breathing on the Idle clip.
 ## Both armies face each other across the field: side 1.0 looks toward -X, side -1.0 toward +X.
 
 const SOLDIER_PATH := "res://assets/characters/base_human_knight.glb"
@@ -54,9 +54,16 @@ static func _tint(node: Node3D, color: Color) -> void:
 				copy.roughness = 0.65
 				copy.resource_name = mat.resource_name
 				mi.set_surface_override_material(i, copy)
+			elif mat_name.contains("skin"):
+				# The base head is very bright under the dawn sun; keep it a warm tan.
+				var skin := mat.duplicate() as StandardMaterial3D
+				skin.albedo_color = Color(0.40, 0.29, 0.20)
+				skin.albedo_texture = null
+				skin.roughness = 0.85
+				mi.set_surface_override_material(i, skin)
 
 
-# A spear in the right hand and a shield on the left arm.
+# A steel helmet, a spear in the right hand and a shield on the left arm.
 static func _gear(soldier: Node3D, metal: Color, cloth: Color) -> void:
 	var metal_mat := StandardMaterial3D.new()
 	metal_mat.albedo_color = metal
@@ -88,6 +95,27 @@ static func _gear(soldier: Node3D, metal: Color, cloth: Color) -> void:
 	tip.material_override = metal_mat
 	tip.position = Vector3(0.30, 2.38, 0.11)
 	soldier.add_child(tip)
+
+	# A simple steel helmet over the bare head, with a small crest.
+	var helmet := MeshInstance3D.new()
+	var helmet_mesh := SphereMesh.new()
+	helmet_mesh.radius = 0.155
+	helmet_mesh.height = 0.30
+	helmet_mesh.radial_segments = 10
+	helmet_mesh.rings = 5
+	helmet.mesh = helmet_mesh
+	helmet.material_override = metal_mat
+	helmet.position = Vector3(0, 1.68, 0.0)
+	helmet.scale = Vector3(1.0, 0.95, 1.05)
+	soldier.add_child(helmet)
+
+	var crest := MeshInstance3D.new()
+	var crest_mesh := BoxMesh.new()
+	crest_mesh.size = Vector3(0.04, 0.10, 0.26)
+	crest.mesh = crest_mesh
+	crest.material_override = cloth_mat
+	crest.position = Vector3(0, 1.85, 0.0)
+	soldier.add_child(crest)
 
 	var shield := MeshInstance3D.new()
 	var shield_mesh := BoxMesh.new()

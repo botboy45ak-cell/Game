@@ -1,6 +1,6 @@
 # Third-party notices
 
-## Arjuna model base and hair (assets/characters/arjuna_v7.glb)
+## Arjuna model base and hair (assets/characters/arjuna_v8.glb; earlier v7)
 
 - Asset: Quaternius **Universal Base Characters** kit, Standard (free) edition.
 - Author: Quaternius (https://quaternius.com).
@@ -15,10 +15,12 @@
   `packs-2` of `WaviestSun/atelier-packs` (checksum-pinned in
   `.github/workflows/design-arjuna.yml`). That mirror repository is MIT-licensed; the
   models inside are the Quaternius CC0 assets.
-- Changes made by this project (see `blender/build_arjuna.py`):
-  the body mesh is slimmed, the arms are posed and the pose is baked into the rest pose,
-  the hair materials are darkened, and all armor, cloth, bow, quiver and hair pieces marked
-  `Topknot*`, `SideLock*`, `BackLock*` are built procedurally from scratch.
+- Changes made by this project (see `blender/build_arjuna.py` and the modules it imports):
+  the body mesh is slimmed and the legs are lengthened, the arms are posed and the pose is
+  baked into the rest pose, the hair materials are darkened and the brows are slimmed, the
+  skin textures are resized to 1024 px JPEG inside the GLB, and all armor, cloth, straps,
+  sandals, bow, quiver and hair pieces marked `Topknot*`, `BackHair`, `SideLock*`,
+  `LooseStrand*` are built procedurally from scratch.
 
 ## Legacy base body (assets/characters/base_human_knight.glb, not used by the preview scene)
 

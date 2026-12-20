@@ -82,8 +82,22 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0 libasound2 libfontconfig1 > /dev/null
-          timeout 240 xvfb-run -a godot --path . --rendering-method gl_compatibility -- --capture || true
+          timeout 240 xvfb-run -a godot --path . --rendering-method gl_compatibility -- --capture 2>&1 | tee captures/godot-log.txt || true
           ls -la captures || true
+
+      - name: Commit preview frames back to the branch (for review)
+        if: always()
+        continue-on-error: true
+        run: |
+          if [ -d captures ] && ls captures/*.png > /dev/null 2>&1; then
+            mkdir -p design/renders
+            cp captures/* design/renders/
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add design/renders
+            git commit -m "Render preview frames from build ${{ github.run_number }} [skip ci]"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi
 
       - name: Upload preview frames
         if: always()

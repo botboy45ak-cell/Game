@@ -9,6 +9,7 @@ var anim: AnimationPlayer
 var anim_names: PackedStringArray = PackedStringArray()
 var index := 0
 var label: Label
+var cam: Camera3D
 
 
 func _ready() -> void:
@@ -23,6 +24,7 @@ func _ready() -> void:
 		anim_names = anim.get_animation_list()
 		_play(0)
 
+	_fit_model(model)
 	_build_bow(model)
 	_build_ui()
 
@@ -55,12 +57,48 @@ func _build_stage() -> void:
 	ground.material_override = gm
 	add_child(ground)
 
-	var cam := Camera3D.new()
-	cam.position = Vector3(0, 1.4, 3.4)
-	cam.fov = 45.0
+	cam = Camera3D.new()
+	cam.fov = 40.0
 	add_child(cam)
 	cam.current = true
-	cam.look_at(Vector3(0, 1.0, 0))
+	cam.position = Vector3(0, 1.3, 4.2)
+	cam.look_at(Vector3(0, 0.95, 0))
+
+
+func _fit_model(model: Node3D) -> void:
+	# Scale the model so it is about 1.85 units tall, stand it on the ground, and center it.
+	var box := _combined_aabb(model)
+	if box.size.y <= 0.001:
+		return
+	model.scale = Vector3.ONE * (1.85 / box.size.y)
+	box = _combined_aabb(model)
+	model.position.y -= box.position.y
+	box = _combined_aabb(model)
+	var c := box.get_center()
+	model.position.x -= c.x
+	model.position.z -= c.z
+
+
+func _combined_aabb(node: Node) -> AABB:
+	var result := AABB()
+	var first := true
+	for mi in _meshes(node):
+		var box: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+		if first:
+			result = box
+			first = false
+		else:
+			result = result.merge(box)
+	return result
+
+
+func _meshes(node: Node) -> Array:
+	var out: Array = []
+	if node is MeshInstance3D:
+		out.append(node)
+	for child in node.get_children():
+		out.append_array(_meshes(child))
+	return out
 
 
 func _find_player(node: Node) -> AnimationPlayer:

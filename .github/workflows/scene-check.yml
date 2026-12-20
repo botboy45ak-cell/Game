@@ -1,0 +1,86 @@
+name: Scene check (render any scene)
+
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: "Scene name under scenes/ without .tscn (kurukshetra, sarovar)"
+        required: false
+        default: "sarovar"
+  push:
+    paths:
+      - "scripts/lake_shore.gd"
+      - "scenes/sarovar.tscn"
+      - ".github/workflows/scene-check.yml"
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.4.1"
+
+jobs:
+  capture:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Install Godot engine
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip -d "$HOME/godot-bin"
+          mv "$HOME/godot-bin/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "$HOME/godot-bin/godot"
+          chmod +x "$HOME/godot-bin/godot"
+          echo "$HOME/godot-bin" >> "$GITHUB_PATH"
+
+      - name: Install virtual display and GL libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0 libasound2 libfontconfig1 > /dev/null
+
+      - name: Download CC0 assets (ground, sky, nature, horse)
+        run: bash tools/fetch_assets.sh
+
+      - name: Import project
+        run: godot --headless --path . --import || true
+
+      - name: Render scene frames
+        run: |
+          SCENE="${{ github.event.inputs.scene || 'sarovar' }}"
+          echo "SCENE=$SCENE" >> "$GITHUB_ENV"
+          mkdir -p captures
+          timeout 300 xvfb-run -a godot --path . "res://scenes/${SCENE}.tscn" --rendering-method gl_compatibility -- --capture 2>&1 | tee captures/scene-log.txt || true
+          ls -la captures || true
+          if ! ls captures/*.png > /dev/null 2>&1; then
+            echo "NO FRAMES RENDERED"
+            tail -60 captures/scene-log.txt
+            exit 1
+          fi
+
+      - name: Commit frames back to the branch
+        if: always()
+        run: |
+          if ls captures/*.png > /dev/null 2>&1; then
+            mkdir -p "design/scenes"
+            cp captures/*.png design/scenes/
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add design/scenes
+            git commit -m "Render $SCENE frames from build ${{ github.run_number }} [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+              if git push origin HEAD:"${GITHUB_REF_NAME}"; then break; fi
+              sleep 5
+            done
+          fi
+
+      - name: Upload frames
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scene-frames
+          path: captures/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,13 +1,13 @@
 ; Engine configuration file.
-; Godot 4.4 project: "Ash and Lira" (original prototype)
+; Godot 4.4 project: "Kurukshetra: The Bow and the Charioteer"
 
 config_version=5
 
 [application]
 
-config/name="Ash and Lira"
-config/description="Third-person action prototype for Android"
-run/main_scene="res://scenes/arjuna_preview.tscn"
+config/name="Kurukshetra: The Bow and the Charioteer"
+config/description="The Mahabharata war at Kurukshetra, played as Arjuna with Krishna at the reins."
+run/main_scene="res://scenes/chapter0.tscn"
 config/features=PackedStringArray("4.4", "Mobile")
 
 [display]

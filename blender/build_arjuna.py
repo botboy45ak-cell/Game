@@ -168,6 +168,7 @@ def pose_bow_stance():
     bow_lo, bow_hd = bow_up.children[0], bow_up.children[0].children[0]
     draw_lo, draw_hd = draw_up.children[0], draw_up.children[0].children[0]
     log("bow arm:", bow_up.name, bow_lo.name, bow_hd.name, "| draw arm:", draw_up.name, draw_lo.name, draw_hd.name)
+    names = (bow_hd.name, draw_hd.name)  # names survive armature_apply; Bone references do not
 
     bpy.context.view_layer.objects.active = arm
     arm.select_set(True)
@@ -186,14 +187,14 @@ def pose_bow_stance():
     aim(draw_lo, H - E, parent_o=o1)
 
     bpy.context.view_layer.update()
-    for nm in (bow_hd.name, draw_hd.name):
+    for nm in names:
         log("posed hand", nm, "armature-space:", tuple(round(v, 3) for v in arm.pose.bones[nm].matrix.translation))
     bpy.ops.pose.armature_apply()
     bpy.ops.object.mode_set(mode="OBJECT")
-    for nm in (bow_hd.name, draw_hd.name):
+    for nm in names:
         log("baked hand", nm, "rest head:", tuple(round(v, 3) for v in arm.data.bones[nm].head_local))
     log("pose baked into rest pose")
-    return bow_hd, draw_hd
+    return names
 
 
 def attach(obj, bone_name):
@@ -384,8 +385,9 @@ def build_armor():
         attach(ar, spine2_b.name)
 
 
-def build_bow(hand_b):
+def build_bow(hand_name):
     # Gandiva: a recurve bow in the plane facing the target, held by the bow hand.
+    hand_b = arm.data.bones[hand_name]
     grip = arm.matrix_world @ ((hand_b.head_local + hand_b.tail_local) / 2)
     pts = []
     for i in range(41):
@@ -456,7 +458,7 @@ def build_expression_keys(brows, mouth, mz):
 
 
 step("armor", build_armor)
-bow_obj_hand = bow_hand or bn("hand_l") or bn("hand")
+bow_obj_hand = bow_hand or bn("hand_l").name
 step("bow", build_bow, bow_obj_hand)
 face = step("face", build_face)
 brows, mouth_obj, mouth_z = face if face else ([], None, 0.0)

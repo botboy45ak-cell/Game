@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Ash and Lira"
 config/description="Third-person action prototype for Android"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/arjuna_preview.tscn"
 config/features=PackedStringArray("4.4", "Mobile")
 
 [display]

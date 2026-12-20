@@ -1,0 +1,138 @@
+extends Node3D
+
+## Preview of the hero base model. Tap NEXT to cycle through the animations.
+
+const MODEL_PATH := "res://assets/characters/base_human_knight.glb"
+const ARMOR_RED := Color(0.55, 0.07, 0.09)
+
+var anim: AnimationPlayer
+var anim_names: PackedStringArray = PackedStringArray()
+var index := 0
+var label: Label
+
+
+func _ready() -> void:
+	_build_stage()
+
+	var packed := load(MODEL_PATH) as PackedScene
+	var model := packed.instantiate() as Node3D
+	add_child(model)
+	anim = _find_player(model)
+	_recolor(model)
+	if anim != null:
+		anim_names = anim.get_animation_list()
+		_play(0)
+
+	_build_bow(model)
+	_build_ui()
+
+
+func _build_stage() -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.12, 0.1, 0.14)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.8, 0.75, 0.7)
+	env.ambient_light_energy = 0.6
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-45, -30, 0)
+	sun.light_energy = 1.8
+	sun.shadow_enabled = true
+	add_child(sun)
+
+	var ground := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(20, 20)
+	ground.mesh = plane
+	var gm := StandardMaterial3D.new()
+	gm.albedo_color = Color(0.3, 0.27, 0.22)
+	gm.roughness = 0.95
+	ground.material_override = gm
+	add_child(ground)
+
+	var cam := Camera3D.new()
+	cam.position = Vector3(0, 1.4, 3.4)
+	cam.fov = 45.0
+	add_child(cam)
+	cam.current = true
+	cam.look_at(Vector3(0, 1.0, 0))
+
+
+func _find_player(node: Node) -> AnimationPlayer:
+	if node is AnimationPlayer:
+		return node as AnimationPlayer
+	for child in node.get_children():
+		var found := _find_player(child)
+		if found != null:
+			return found
+	return null
+
+
+func _recolor(node: Node) -> void:
+	if node is MeshInstance3D:
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = ARMOR_RED
+		mat.roughness = 0.5
+		mat.metallic = 0.2
+		(node as MeshInstance3D).material_override = mat
+	for child in node.get_children():
+		_recolor(child)
+
+
+func _build_bow(_model: Node3D) -> void:
+	# Placeholder bow held in front of the character. It will be attached to the hand bone later.
+	var bow := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(0.05, 1.5, 0.05)
+	bow.mesh = box
+	bow.position = Vector3(0.55, 1.0, 0.25)
+	var gold := StandardMaterial3D.new()
+	gold.albedo_color = Color(0.85, 0.66, 0.25)
+	gold.metallic = 1.0
+	gold.roughness = 0.3
+	bow.material_override = gold
+	add_child(bow)
+
+
+func _build_ui() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+
+	label = Label.new()
+	label.position = Vector2(30, 24)
+	label.add_theme_font_size_override("font_size", 28)
+	layer.add_child(label)
+
+	var next := Button.new()
+	next.text = "NEXT ANIMATION"
+	next.custom_minimum_size = Vector2(260, 90)
+	next.size = Vector2(260, 90)
+	next.position = Vector2(1280 - 290, 720 - 120)
+	next.add_theme_font_size_override("font_size", 24)
+	next.pressed.connect(_next)
+	layer.add_child(next)
+	_update_label()
+
+
+func _next() -> void:
+	if anim_names.is_empty():
+		return
+	index = (index + 1) % anim_names.size()
+	_play(index)
+
+
+func _play(i: int) -> void:
+	anim.play(anim_names[i])
+	_update_label()
+
+
+func _update_label() -> void:
+	var name_text := "no animations"
+	if not anim_names.is_empty():
+		name_text = anim_names[index]
+	label.text = "Arjuna base model (preview)\n" + name_text

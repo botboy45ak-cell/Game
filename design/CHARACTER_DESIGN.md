@@ -179,3 +179,13 @@ All visual choices below are original to this game.
 - Build order: (1) rigged stylized base body with the ~60-joint humanoid rig,
   (2) Arjuna costume, (3) Krishna costume, (4) expression blendshapes,
   (5) idle and walk animations, (6) divine effects.
+
+## 11. Base model (sourced)
+
+- Base: Quaternius "Knight" (CC0), humanoid rig, 31 joints, 12 animations.
+- Stored at assets/characters/base_human_knight.glb (see assets/characters/SOURCE.md).
+- Preview scene: scenes/arjuna_preview.tscn (set as the main scene for now).
+- Not yet done: Arjuna's costume (v2 design), the Gandiva bow attached to the hand bone,
+  facial expressions (this base has no blendshapes), and Krishna's model.
+- Expression option: use Blender's Python module (bpy, available on PyPI) in CI to add
+  shape keys, then export the GLB. Not built yet.

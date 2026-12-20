@@ -6,6 +6,9 @@ extends "res://scripts/kurukshetra.gd"
 ## A tap moves to the next beat; each beat also moves on by itself.
 ## Run with `-- --capture` to save one review frame per beat into res://captures.
 
+const Characters := preload("res://scripts/world/characters.gd")
+const KRISHNA := "res://assets/characters/krishna_v1.glb"
+
 const SHOTS := [
 	{"pos": Vector3(-10.0, 11.0, 20.0), "look": Vector3(-16.0, 2.0, -50.0), "line": "Two armies. One field. One family."},
 	{"pos": Vector3(12.0, 1.2, -46.0), "look": Vector3(-26.0, 2.4, -56.0), "line": "On the other side stand the men who taught me to fight."},
@@ -35,10 +38,16 @@ func _ready() -> void:
 	Camp.build(self, Vector3(15.0, 0, 33.0), Color(0.60, 0.29, 0.23), -1.0)
 	Chariot.build(self, Vector3(0, 0, 8.0), 8.0)
 	_build_arjuna()
+	_build_krishna()
 	_build_cutscene_camera()
 	_build_subtitle()
 	if "--capture" in OS.get_cmdline_user_args():
 		_run_capture()
+
+
+func _build_krishna() -> void:
+	# Krishna stands on the car with the reins, facing the horses.
+	Characters.stand(self, KRISHNA, 1.86, Vector3(0.12, 0.84, 8.18), 188.0)
 
 
 func _build_cutscene_camera() -> void:

@@ -105,11 +105,11 @@ static func _rocks(parent: Node3D) -> void:
 	var names := ["rock_smallA.glb", "rock_smallB.glb", "rock_smallC.glb", "rock_smallD.glb", "rock_largeA.glb", "rock_largeB.glb"]
 	var found := 0
 	for i in range(names.size()):
-		var mesh := _load_mesh(NATURE + names[i])
+		var mesh := _load_mesh(NATURE + String(names[i]))
 		if mesh == null:
 			continue
 		found += 1
-		var big := names[i].begins_with("rock_large")
+		var big: bool = String(names[i]).begins_with("rock_large")
 		var count := 45 if big else 90
 		var s0 := 0.8 if big else 0.4
 		var s1 := 2.0 if big else 1.1

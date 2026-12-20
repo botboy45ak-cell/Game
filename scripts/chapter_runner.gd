@@ -2,7 +2,8 @@ extends Node3D
 
 ## Chapter runner: plays chapter 0, then 1, then 2 without a reload.
 ## Each chapter is its own scene. The runner watches the chapter's own state
-## and swaps the scene when that chapter ends. A short title card covers the swap.
+## and swaps the scene when that chapter ends. A short title card covers the swap,
+## and an end card closes the first three chapters.
 ## Run with `-- --capture` to save one frame per chapter into res://captures.
 
 const CHAPTERS := [
@@ -84,7 +85,9 @@ func _chapter_done() -> bool:
 	# Chapter 1: the Gita has ended.
 	if index == 1:
 		return String(current.get("stage")) == "end"
-	# Chapter 2 has no end condition yet, so it stays up.
+	# Chapter 2: Bhishma is down.
+	if index == 2:
+		return bool(current.get("finished"))
 	return false
 
 
@@ -101,8 +104,22 @@ func _process(delta: float) -> void:
 			fade.visible = false
 			title_card.visible = false
 		return
-	if _chapter_done() and index < CHAPTERS.size() - 1:
+	if not _chapter_done():
+		return
+	if index < CHAPTERS.size() - 1:
 		_start(index + 1)
+	else:
+		_finish_milestone()
+
+
+func _finish_milestone() -> void:
+	# End of the first playable slice.
+	index = CHAPTERS.size()
+	title_card.text = "End of the first three chapters\nMORE OF THE WAR IS COMING"
+	title_card.visible = true
+	fade.visible = true
+	fade.color.a = 0.8
+	card_time = 0.0
 
 
 func _run_capture() -> void:

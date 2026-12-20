@@ -33,6 +33,7 @@ func _ready() -> void:
 	arrow_root = Node3D.new()
 	add_child(arrow_root)
 	_build_camera()
+	_build_bow()
 	_build_hud()
 	if "--capture" in OS.get_cmdline_user_args():
 		_run_capture()
@@ -49,6 +50,62 @@ func _build_camera() -> void:
 	cam.current = true
 	cam.position = Vector3(0.0, 1.7, 2.0)
 	cam.look_at(TARGET_POS)
+
+
+func _build_bow() -> void:
+	# First-person bow: two limbs, a grip and the string, held in the lower right.
+	var bow := Node3D.new()
+	cam.add_child(bow)
+	bow.position = Vector3(0.40, -0.30, -0.62)
+	bow.rotation_degrees = Vector3(0.0, -18.0, 22.0)
+
+	var limb_mat := StandardMaterial3D.new()
+	limb_mat.albedo_color = Color(0.42, 0.28, 0.15)
+	limb_mat.roughness = 0.55
+
+	var upper := MeshInstance3D.new()
+	var upper_mesh := CylinderMesh.new()
+	upper_mesh.top_radius = 0.012
+	upper_mesh.bottom_radius = 0.016
+	upper_mesh.height = 0.52
+	upper.mesh = upper_mesh
+	upper.material_override = limb_mat
+	upper.position = Vector3(0.0, 0.26, 0.0)
+	upper.rotation_degrees = Vector3(0.0, 0.0, 9.0)
+	bow.add_child(upper)
+
+	var lower := MeshInstance3D.new()
+	var lower_mesh := CylinderMesh.new()
+	lower_mesh.top_radius = 0.016
+	lower_mesh.bottom_radius = 0.012
+	lower_mesh.height = 0.52
+	lower.mesh = lower_mesh
+	lower.material_override = limb_mat
+	lower.position = Vector3(0.0, -0.26, 0.0)
+	lower.rotation_degrees = Vector3(0.0, 0.0, -9.0)
+	bow.add_child(lower)
+
+	var string := MeshInstance3D.new()
+	var string_mesh := CylinderMesh.new()
+	string_mesh.top_radius = 0.003
+	string_mesh.bottom_radius = 0.003
+	string_mesh.height = 1.02
+	string.mesh = string_mesh
+	var string_mat := StandardMaterial3D.new()
+	string_mat.albedo_color = Color(0.90, 0.86, 0.76)
+	string.material_override = string_mat
+	string.position = Vector3(-0.10, 0.0, 0.0)
+	bow.add_child(string)
+
+	var hand := MeshInstance3D.new()
+	var hand_mesh := BoxMesh.new()
+	hand_mesh.size = Vector3(0.10, 0.13, 0.08)
+	hand.mesh = hand_mesh
+	var skin := StandardMaterial3D.new()
+	skin.albedo_color = Color(0.55, 0.38, 0.26)
+	hand.material_override = skin
+	hand.position = Vector3(0.0, -0.02, 0.04)
+	bow.add_child(hand)
 
 
 func _build_dummy() -> void:
@@ -194,7 +251,6 @@ func _release() -> void:
 	var shot_draw := draw
 	shots += 1
 	_spawn_arrow(shot_draw)
-	_resolve_shot(shot_draw)
 	draw = 0.0
 	_refresh_draw_bar()
 	_update_readout()
@@ -220,17 +276,24 @@ func _resolve_shot(shot_draw: float) -> void:
 func _spawn_arrow(shot_draw: float) -> void:
 	var arrow := MeshInstance3D.new()
 	var shaft := CylinderMesh.new()
-	shaft.top_radius = 0.02
-	shaft.bottom_radius = 0.02
-	shaft.height = 1.0
+	shaft.top_radius = 0.015
+	shaft.bottom_radius = 0.015
+	shaft.height = 0.9
 	arrow.mesh = shaft
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.82, 0.74, 0.55)
 	arrow.material_override = mat
+	var start := cam.global_transform * Vector3(0.32, -0.16, -0.75)
 	var point := _aim_point(shot_draw)
-	arrow.position = point
-	arrow.rotation_degrees = Vector3(90, 0, 0)
+	arrow.position = start
 	arrow_root.add_child(arrow)
+	arrow.look_at(point, Vector3.UP)
+	# The arrow flies, then the hit is counted where it lands.
+	var flight_time := 0.28
+	var tween := create_tween()
+	tween.tween_property(arrow, "position", point, flight_time).set_trans(Tween.TRANS_LINEAR)
+	tween.tween_callback(_resolve_shot.bind(shot_draw))
+	tween.tween_callback(_update_readout)
 
 
 func _run_capture() -> void:
@@ -251,13 +314,15 @@ func _run_capture() -> void:
 	cam.look_at(TARGET_POS)
 	await get_tree().create_timer(0.2).timeout
 	await _save(dir, "chapter2_02")
-	# 4. Loose the arrow at full pull: a hit.
+	# 4. Loose the arrow at full pull: catch it in the air, then where it lands.
 	draw = 1.0
 	cam.position = Vector3(0.0, 1.7, 2.0)
 	cam.look_at(TARGET_POS)
 	_release()
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.12).timeout
 	await _save(dir, "chapter2_03")
+	await get_tree().create_timer(0.4).timeout
+	await _save(dir, "chapter2_04")
 	# 5. Short pull: wind pushes it wide, a miss.
 	draw = 0.5
 	cam.position = Vector3(6.0, 1.7, 2.0)
@@ -265,8 +330,8 @@ func _run_capture() -> void:
 	cam.position = Vector3(0.0, 1.7, 2.0)
 	cam.look_at(TARGET_POS)
 	_release()
-	await get_tree().create_timer(0.3).timeout
-	await _save(dir, "chapter2_04")
+	await get_tree().create_timer(0.45).timeout
+	await _save(dir, "chapter2_05")
 	get_tree().quit()
 
 

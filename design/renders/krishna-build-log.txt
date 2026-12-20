@@ -1,0 +1,139 @@
+[krishna] base dir /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE
+22:11:36 | INFO: Data are loaded, start creating Blender stuff
+22:11:36 | INFO: Blender create Mesh node Face
+22:11:36 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+22:11:36 | INFO: Blender create Mesh node Face.001
+22:11:36 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+22:11:36 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+22:11:36 | INFO: glTF import finished in 0.09s
+[krishna] armature bones 65 body verts 7281 eyes Eyes
+[krishna] pose baked
+[krishna] smile verts 204
+[krishna] eyes enlarged 1.06 1.09
+[krishna] blue eyes applied, texture nodes swapped: 1
+[krishna] landmarks: pelvis 0.949 neck 1.52 arm_r [-0.212, 0.065, 1.456] [-0.302, -0.125, 1.046] arm_l [0.212, 0.065, 1.455] [0.25, 0.005, 0.973]
+[krishna] skin texture (2048, 2048) median luminance 0.494
+[krishna] blue skin applied, texture nodes swapped: 1 -> /tmp/krishna_tex/krishna_skin_blue.png
+[krishna] shell Belt verts 190 z 0.982 1.087 y -0.083 0.117
+[krishna] shell BeltEdge verts 92 z 1.014 1.065 y -0.079 0.116
+[krishna] shell Sandals_-1 verts 228 z -0.007 0.083 y -0.033 0.126
+[krishna] shell HeelCup_-1 verts 46 z 0.01 0.087 y 0.095 0.126
+[krishna] shell Sandals_1 verts 228 z -0.007 0.083 y -0.033 0.126
+[krishna] shell HeelCup_1 verts 46 z 0.01 0.087 y 0.095 0.126
+[krishna] earring r [-0.079, 0.015, 1.661]
+[krishna] earring l [0.079, 0.015, 1.661]
+[krishna] garland flowers 363 leaves 20
+[krishna] crown frame rx 0.087 ry 0.101 cy 0.009
+[krishna] feather 0 top z 1.951
+[krishna] feather 1 top z 1.995
+[krishna] feather 2 top z 2.021
+[krishna] feather 3 top z 2.021
+[krishna] feather 4 top z 1.995
+[krishna] feather 5 top z 1.951
+22:11:48 | INFO: Data are loaded, start creating Blender stuff
+22:11:48 | INFO: Blender create Mesh node Plane.002
+22:11:48 | INFO: glTF import finished in 0.04s
+[krishna] hair cap top 1.84
+[krishna] bone-parented props skinned: 113
+[krishna] body top before crown 1.81
+/home/runner/work/Game/Game/blender/build_krishna.py:37: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:42.999  render           | Saved: '/home/runner/work/Game/Game/design/renders/krishna_v1_front.png'
+[krishna] RENDERED krishna_v1_front.png
+01:12.655  render           | Saved: '/home/runner/work/Game/Game/design/renders/krishna_v1_threequarter.png'
+[krishna] RENDERED krishna_v1_threequarter.png
+01:42.087  render           | Saved: '/home/runner/work/Game/Game/design/renders/krishna_v1_back.png'
+[krishna] RENDERED krishna_v1_back.png
+02:07.810  render           | Saved: '/home/runner/work/Game/Game/design/renders/krishna_v1_side.png'
+[krishna] RENDERED krishna_v1_side.png
+02:35.301  render           | Saved: '/home/runner/work/Game/Game/design/renders/krishna_v1_face.png'
+[krishna] RENDERED krishna_v1_face.png
+[krishna] merged 168 meshes into 28 objects
+[krishna] decimate Dhoti 1690 -> 846
+[krishna] decimate Dhoti_trim 8224 -> 4176
+[krishna] decimate DhotiHemLine 12224 -> 6438
+[krishna] decimate DhotiPleats 1738 -> 871
+[krishna] decimate BeltMedalGem 519 -> 268
+[krishna] decimate FluteNode_0 528 -> 265
+[krishna] decimate Sandals_-1 912 -> 462
+[krishna] decimate FootStrap_-1_0 782 -> 404
+[krishna] decimate GarlandWhite 9412 -> 4887
+[krishna] decimate GarlandOrange 9464 -> 4914
+[krishna] decimate GarlandLeaves 1040 -> 540
+[krishna] decimate Feather_0 714 -> 360
+[krishna] decimate FeatherEye_0_Outer 1044 -> 555
+[krishna] decimate HairCap 3269 -> 1768
+[krishna] decimate FaceLock_-1 2160 -> 1158
+[krishna] verts 63778 -> 37970
+[krishna] texture Krishna_Skin_Blue (2048, 2048) -> (1024, 1024) jpeg 51907
+[krishna] texture T_Hair_1_BaseColor (2048, 2048) -> (2048, 2048) jpeg 106086
+[krishna] texture T_Hair_1_BaseColor.001 (2048, 2048) -> (2048, 2048) jpeg 106086
+[krishna] texture T_Hair_1_Normal (2048, 2048) -> (2048, 2048) jpeg 172915
+[krishna] texture T_Hair_1_Normal.png (2048, 2048) -> (1024, 1024) jpeg 172915
+[krishna] texture T_Superhero_Male_Dark (2048, 2048) -> (2048, 2048) jpeg 70758
+[krishna] texture T_Superhero_Male_Normal (2048, 2048) -> (2048, 2048) jpeg 129348
+[krishna] texture T_Superhero_Male_Roughness (2048, 2048) -> (2048, 2048) jpeg 163002
+INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+22:14:13 | INFO: Starting glTF 2.0 export
+22:14:13 | INFO: Extracting primitive: BeltEdge
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+22:14:13 | INFO: Extracting primitive: BeltMedalGem
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: Brow_-1
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: Dhoti
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: Dhoti_trim
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: DhotiHemLine
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: DhotiPleats
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: Face.002
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: FaceLock_-1
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: Feather_0
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: FeatherEye_0_Heart
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: FeatherEye_0_Mid
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: FeatherEye_0_Outer
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: FeatherQuill_0
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: Flute
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: FluteNode_0
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: FluteThread_0
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: FootStrap_-1_0
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: GarlandLeaves
+22:14:13 | INFO: Primitives created: 1
+22:14:13 | INFO: Extracting primitive: GarlandOrange
+22:14:14 | INFO: Primitives created: 1
+22:14:14 | INFO: Extracting primitive: GarlandWhite
+22:14:14 | INFO: Primitives created: 1
+22:14:14 | INFO: Extracting primitive: Plane.002
+22:14:14 | INFO: Primitives created: 1
+22:14:14 | INFO: Extracting primitive: Sandals_-1
+22:14:14 | INFO: Primitives created: 1
+22:14:14 | INFO: Extracting primitive: Sole_-1
+22:14:14 | INFO: Primitives created: 1
+22:14:14 | INFO: Extracting primitive: Sphere.005_Retopology.001
+22:14:14 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+22:14:14 | INFO: Primitives created: 1
+22:14:14 | INFO: Extracting primitive: Tilak
+22:14:14 | INFO: Primitives created: 1
+22:14:14 | INFO: Extracting primitive: TilakDot
+22:14:14 | INFO: Primitives created: 1
+22:14:14 | INFO: Finished glTF 2.0 export in 0.6128575801849365 s
+
+[krishna] EXPORTED assets/characters/krishna_v1.glb
+[krishna] GLB size MB 2.94 | meshes 27 | verts 38000 | materials 27 | images [('T_Eye_Normal', 'image/png', 0.02), ('krishna_eyes', 'image/png', 0.04), ('T_Superhero_Male_Normal', 'image/jpeg', 0.21), ('Krishna_Skin_Blue', 'image/jpeg', 0.05), ('T_Superhero_Male_Roughness', 'image/jpeg', 0.32)]
+[krishna] GLB bounds gltf-xyz min [-0.355, -0.015, -0.244] max [0.306, 2.021, 0.275] | height 2.036 | feet y -0.015
+[krishna] HEIGHT CHECK 2.036 in [1.90, 2.06]: True

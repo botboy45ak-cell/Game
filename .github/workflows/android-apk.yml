@@ -77,6 +77,23 @@ jobs:
           godot --headless --path . --export-debug "Android" build/android/AshAndLira.apk
           test -f build/android/AshAndLira.apk
 
+      - name: Render preview frames (cloud check, not required)
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0 libasound2 libfontconfig1 > /dev/null
+          timeout 240 xvfb-run -a godot --path . --rendering-method gl_compatibility -- --capture || true
+          ls -la captures || true
+
+      - name: Upload preview frames
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-frames
+          path: captures/
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:

@@ -27,6 +27,8 @@ func _ready() -> void:
 	_fit_model(model)
 	_build_bow(model)
 	_build_ui()
+	if "--capture" in OS.get_cmdline_user_args():
+		_run_capture()
 
 
 func _build_stage() -> void:
@@ -174,3 +176,22 @@ func _update_label() -> void:
 	if not anim_names.is_empty():
 		name_text = anim_names[index]
 	label.text = "Arjuna base model (preview)\n" + name_text
+
+
+func _run_capture() -> void:
+	# Render-check mode (used by CI): saves one frame per animation, then quits.
+	var dir := ProjectSettings.globalize_path("res://captures")
+	DirAccess.make_dir_recursive_absolute(dir)
+	var box := _combined_aabb(get_child(get_child_count() - 1))
+	print("CAPTURE model aabb pos=", box.position, " size=", box.size)
+	var count := mini(anim_names.size(), 6)
+	for i in range(count):
+		index = i
+		_play(i)
+		await get_tree().create_timer(0.8).timeout
+		await RenderingServer.frame_post_draw
+		var img := get_viewport().get_texture().get_image()
+		var file := "%s/frame_%02d.png" % [dir, i]
+		img.save_png(file)
+		print("CAPTURE saved ", file, " anim=", anim_names[i])
+	get_tree().quit()

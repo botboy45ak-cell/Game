@@ -1,0 +1,11 @@
+/home/runner/work/Game/Game/blender/build_arjuna.py:24: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/home/runner/work/Game/Game/blender/build_arjuna.py:258: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+Traceback (most recent call last):
+  File "/home/runner/work/Game/Game/blender/build_arjuna.py", line 324, in <module>
+    set_keys({}, {})
+  File "/home/runner/work/Game/Game/blender/build_arjuna.py", line 317, in set_keys
+    if k.name != "Basis":
+       ^^^^^^
+AttributeError: 'str' object has no attribute 'name'

@@ -40,7 +40,8 @@ func _build_sky_and_light() -> void:
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.7
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = 1.0
 	env.fog_enabled = true
@@ -80,7 +81,7 @@ func _build_ground() -> void:
 	plane.size = Vector2(2000.0, 2000.0)
 	ground.mesh = plane
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.40, 0.36, 0.24)
+	mat.albedo_color = Color(0.33, 0.29, 0.18)
 	mat.roughness = 1.0
 	ground.material_override = mat
 	add_child(ground)
@@ -91,7 +92,7 @@ func _build_ground() -> void:
 	track_plane.size = Vector2(7.0, 220.0)
 	track.mesh = track_plane
 	var track_mat := StandardMaterial3D.new()
-	track_mat.albedo_color = Color(0.51, 0.43, 0.30)
+	track_mat.albedo_color = Color(0.44, 0.37, 0.25)
 	track_mat.roughness = 1.0
 	track.material_override = track_mat
 	track.position = Vector3(0, 0.02, -30.0)
@@ -101,9 +102,9 @@ func _build_ground() -> void:
 # ---------------------------------------------------------------- far hills
 func _build_hills() -> void:
 	var rows := [
-		[150.0, Color(0.44, 0.39, 0.39), 22.0, 30.0],
-		[210.0, Color(0.55, 0.47, 0.44), 30.0, 40.0],
-		[280.0, Color(0.67, 0.56, 0.50), 40.0, 52.0],
+		[150.0, Color(0.33, 0.27, 0.26), 22.0, 30.0],
+		[210.0, Color(0.42, 0.34, 0.31), 30.0, 40.0],
+		[280.0, Color(0.54, 0.42, 0.36), 40.0, 52.0],
 	]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 20261220
@@ -179,6 +180,29 @@ func _build_scrub() -> void:
 	var bush_node := MultiMeshInstance3D.new()
 	bush_node.multimesh = bm
 	add_child(bush_node)
+
+	# Low green scrub patches to break the desert feel.
+	var patch := SphereMesh.new()
+	patch.radius = 1.0
+	patch.height = 2.0
+	var patch_mat := StandardMaterial3D.new()
+	patch_mat.albedo_color = Color(0.27, 0.30, 0.15)
+	patch_mat.roughness = 1.0
+	patch.material = patch_mat
+	var pm := MultiMesh.new()
+	pm.transform_format = MultiMesh.TRANSFORM_3D
+	pm.mesh = patch
+	pm.instance_count = 70
+	var rng3 := RandomNumberGenerator.new()
+	rng3.seed = 1234
+	for i in range(pm.instance_count):
+		var pos := Vector3(rng3.randf_range(-75.0, 75.0), -0.05, rng3.randf_range(-90.0, 20.0))
+		var w := rng3.randf_range(3.0, 8.0)
+		var d := rng3.randf_range(2.0, 5.0)
+		pm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(w, 0.06, d)), pos))
+	var patch_node := MultiMeshInstance3D.new()
+	patch_node.multimesh = pm
+	add_child(patch_node)
 
 
 # ---------------------------------------------------------------- armies
@@ -426,7 +450,7 @@ func _run_capture() -> void:
 		[Vector3(6.0, 2.2, 17.0), Vector3(0, 1.2, 7.0)],   # the chariot
 		[Vector3(-42.0, 4.0, 6.0), Vector3(6.0, 1.4, -48.0)],  # side view of both armies
 		[Vector3(0, 20.0, 40.0), Vector3(0, 0.0, -30.0)],  # high establishing shot
-		[Vector3(2.0, 1.7, -32.0), Vector3(-18.0, 1.6, -55.0)],  # close to the army line
+		[Vector3(8.0, 1.7, -30.0), Vector3(-16.0, 1.6, -55.0)],  # close to the army line
 		[Vector3(-6.0, 2.4, 6.0), Vector3(95.0, 20.0, -250.0)],  # toward the rising sun
 	]
 	for i in range(shots.size()):

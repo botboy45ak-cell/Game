@@ -110,33 +110,46 @@ static func _wheel(root: Node3D, pos: Vector3, wood: StandardMaterial3D, gold: S
 
 
 static func _horse(root: Node3D, pos: Vector3, mat: StandardMaterial3D, dark: StandardMaterial3D) -> void:
+	# Barrel of the body, lying along Z.
 	var body := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()
-	capsule.radius = 0.30
-	capsule.height = 1.7
+	capsule.radius = 0.34
+	capsule.height = 1.55
 	body.mesh = capsule
 	body.material_override = mat
-	body.position = pos + Vector3(0, 1.30, 0)
+	body.position = pos + Vector3(0, 1.15, 0)
 	body.rotation_degrees = Vector3(90, 0, 0)
 	root.add_child(body)
 
+	# Chest, slightly thicker at the front.
+	var chest := MeshInstance3D.new()
+	var chest_mesh := SphereMesh.new()
+	chest_mesh.radius = 0.36
+	chest_mesh.height = 0.72
+	chest.mesh = chest_mesh
+	chest.material_override = mat
+	chest.position = pos + Vector3(0, 1.18, -0.62)
+	root.add_child(chest)
+
+	# Neck leaning forward and up (negative X rotation tilts the top toward -Z).
 	var neck := MeshInstance3D.new()
 	var neck_cap := CapsuleMesh.new()
-	neck_cap.radius = 0.17
-	neck_cap.height = 0.95
+	neck_cap.radius = 0.15
+	neck_cap.height = 0.92
 	neck.mesh = neck_cap
 	neck.material_override = mat
-	neck.position = pos + Vector3(0, 1.85, -0.80)
-	neck.rotation_degrees = Vector3(38, 0, 0)
+	neck.position = pos + Vector3(0, 1.72, -0.72)
+	neck.rotation_degrees = Vector3(-38, 0, 0)
 	root.add_child(neck)
 
+	# Head at the top of the neck.
 	var head := MeshInstance3D.new()
 	var head_mesh := BoxMesh.new()
-	head_mesh.size = Vector3(0.20, 0.24, 0.52)
+	head_mesh.size = Vector3(0.20, 0.24, 0.50)
 	head.mesh = head_mesh
 	head.material_override = mat
-	head.position = pos + Vector3(0, 2.16, -1.22)
-	head.rotation_degrees = Vector3(14, 0, 0)
+	head.position = pos + Vector3(0, 2.06, -1.04)
+	head.rotation_degrees = Vector3(-12, 0, 0)
 	root.add_child(head)
 
 	for dx in [-0.08, 0.08]:
@@ -145,20 +158,33 @@ static func _horse(root: Node3D, pos: Vector3, mat: StandardMaterial3D, dark: St
 		ear_mesh.size = Vector3(0.05, 0.16, 0.05)
 		ear.mesh = ear_mesh
 		ear.material_override = dark
-		ear.position = pos + Vector3(dx, 2.30, -1.10)
+		ear.position = pos + Vector3(dx, 2.18, -0.90)
 		root.add_child(ear)
 
-	for dx in [-0.18, 0.18]:
-		for dz in [-0.62, 0.62]:
+	# Tail.
+	var tail := MeshInstance3D.new()
+	var tail_mesh := CylinderMesh.new()
+	tail_mesh.top_radius = 0.04
+	tail_mesh.bottom_radius = 0.11
+	tail_mesh.height = 0.75
+	tail_mesh.radial_segments = 6
+	tail.mesh = tail_mesh
+	tail.material_override = dark
+	tail.position = pos + Vector3(0, 1.02, 0.86)
+	tail.rotation_degrees = Vector3(-28, 0, 0)
+	root.add_child(tail)
+
+	for dx in [-0.19, 0.19]:
+		for dz in [-0.58, 0.58]:
 			var leg := MeshInstance3D.new()
 			var leg_mesh := CylinderMesh.new()
-			leg_mesh.top_radius = 0.055
-			leg_mesh.bottom_radius = 0.075
-			leg_mesh.height = 1.02
+			leg_mesh.top_radius = 0.075
+			leg_mesh.bottom_radius = 0.095
+			leg_mesh.height = 0.92
 			leg_mesh.radial_segments = 6
 			leg.mesh = leg_mesh
 			leg.material_override = mat
-			leg.position = pos + Vector3(dx, 0.51, dz)
+			leg.position = pos + Vector3(dx, 0.46, dz)
 			root.add_child(leg)
 
 

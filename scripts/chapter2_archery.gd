@@ -7,6 +7,7 @@ extends "res://scripts/kurukshetra.gd"
 
 const TARGET_POS := Vector3(0.0, 1.0, -16.0)
 const TARGET_RADIUS := 1.1
+const HIT_RADIUS := 0.55
 const WIND := 2.6
 
 var arrow_root: Node3D
@@ -205,13 +206,13 @@ func _aim_point(shot_draw: float) -> Vector3:
 	var forward := -cam.global_transform.basis.z
 	var dist := origin.distance_to(TARGET_POS)
 	var point := origin + forward * dist
-	point.x += WIND * (1.0 - shot_draw) * (dist / 30.0)
+	point.x += WIND * (1.0 - shot_draw) * (dist / 16.0)
 	return point
 
 
 func _resolve_shot(shot_draw: float) -> void:
 	var point := _aim_point(shot_draw)
-	var on_target := Vector2(point.x - TARGET_POS.x, point.y - TARGET_POS.y).length() <= TARGET_RADIUS
+	var on_target := Vector2(point.x - TARGET_POS.x, point.y - TARGET_POS.y).length() <= HIT_RADIUS
 	if on_target:
 		hits += 1
 
@@ -257,7 +258,7 @@ func _run_capture() -> void:
 	_release()
 	await get_tree().create_timer(0.3).timeout
 	await _save(dir, "chapter2_03")
-	# 5. Short pull from the side: wind pushes it wide, a miss.
+	# 5. Short pull: wind pushes it wide, a miss.
 	draw = 0.5
 	cam.position = Vector3(6.0, 1.7, 2.0)
 	cam.look_at(TARGET_POS)

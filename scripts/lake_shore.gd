@@ -1,7 +1,7 @@
 extends Node3D
 
 ## Sarovar at dawn: the lake where the exile chapters open.
-## Still water, a sand bank with reeds and boulders, low mist and far hills.
+## Straight sand bank, still water, reeds, boulders, trees and far hills.
 ## Arjuna stands on the bank, facing the water.
 ## Run with `-- --capture` to save review frames into res://captures (used by CI).
 
@@ -75,48 +75,43 @@ func _build_sky_and_light() -> void:
 func _build_water() -> void:
 	var water := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(1200.0, 1200.0)
+	plane.size = Vector2(1400.0, 700.0)
 	plane.subdivide_width = 8
 	plane.subdivide_depth = 8
 	water.mesh = plane
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.13, 0.24, 0.28)
-	mat.roughness = 0.06
-	mat.metallic = 0.55
-	mat.metallic_specular = 0.9
+	mat.albedo_color = Color(0.05, 0.14, 0.18)
+	mat.roughness = 0.18
+	mat.metallic = 0.10
+	mat.metallic_specular = 0.55
 	water.material_override = mat
-	water.position = Vector3(0, 0.0, 0)
+	water.position = Vector3(0, 0.05, -350.0)
 	add_child(water)
 
 
 func _build_bank() -> void:
+	# Straight sand bank: the water starts at z = 0 and the bank runs back from there.
 	var bank := MeshInstance3D.new()
-	var disc := CylinderMesh.new()
-	disc.top_radius = 34.0
-	disc.bottom_radius = 36.0
-	disc.height = 2.6
-	disc.radial_segments = 48
-	bank.mesh = disc
+	var slab := BoxMesh.new()
+	slab.size = Vector3(400.0, 3.0, 160.0)
+	bank.mesh = slab
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.42, 0.33, 0.20)
+	mat.albedo_color = Color(0.44, 0.35, 0.22)
 	mat.roughness = 1.0
 	bank.material_override = mat
-	bank.position = Vector3(0, -1.3, 30.0)
+	bank.position = Vector3(0, -0.6, 80.0)
 	add_child(bank)
 
 	# Wet sand lip where the bank meets the water.
 	var lip := MeshInstance3D.new()
-	var ring := TorusMesh.new()
-	ring.inner_radius = 30.0
-	ring.outer_radius = 34.6
-	ring.rings = 64
-	ring.ring_segments = 6
-	lip.mesh = ring
+	var strip := BoxMesh.new()
+	strip.size = Vector3(400.0, 0.06, 3.0)
+	lip.mesh = strip
 	var lip_mat := StandardMaterial3D.new()
-	lip_mat.albedo_color = Color(0.30, 0.25, 0.17)
-	lip_mat.roughness = 0.55
+	lip_mat.albedo_color = Color(0.28, 0.23, 0.16)
+	lip_mat.roughness = 0.5
 	lip.material_override = lip_mat
-	lip.position = Vector3(0, 0.06, 30.0)
+	lip.position = Vector3(0, 0.92, 0.4)
 	add_child(lip)
 
 
@@ -130,10 +125,8 @@ func _build_reeds() -> void:
 	tip.albedo_color = Color(0.46, 0.36, 0.18)
 	tip.roughness = 0.9
 
-	for cluster in range(26):
-		var angle := rng.randf_range(-1.15, 1.15)
-		var radius := rng.randf_range(30.4, 33.6)
-		var centre := Vector3(sin(angle) * radius, 0.05, 30.0 - cos(angle) * radius)
+	for cluster in range(30):
+		var centre := Vector3(rng.randf_range(-45.0, 45.0), 0.05, rng.randf_range(-1.2, 1.6))
 		var count := rng.randi_range(5, 11)
 		for i in range(count):
 			var h := rng.randf_range(0.7, 1.6)
@@ -171,10 +164,8 @@ func _build_rocks() -> void:
 	dry.albedo_color = Color(0.46, 0.40, 0.31)
 	dry.roughness = 0.95
 
-	for i in range(18):
-		var angle := rng.randf_range(-1.3, 1.3)
-		var radius := rng.randf_range(29.5, 34.0)
-		var pos := Vector3(sin(angle) * radius, 0.0, 30.0 - cos(angle) * radius)
+	for i in range(22):
+		var pos := Vector3(rng.randf_range(-55.0, 55.0), 0.9, rng.randf_range(-1.6, 4.0))
 		var size := rng.randf_range(0.35, 1.5)
 		var rock := MeshInstance3D.new()
 		var mesh := SphereMesh.new()
@@ -183,7 +174,7 @@ func _build_rocks() -> void:
 		mesh.radial_segments = 6
 		mesh.rings = 4
 		rock.mesh = mesh
-		rock.material_override = wet if radius < 31.0 else dry
+		rock.material_override = wet if pos.z < 0.6 else dry
 		rock.position = pos + Vector3(0, size * 0.25, 0)
 		rock.rotation_degrees = Vector3(rng.randf_range(-20.0, 20.0), rng.randf_range(0.0, 360.0), rng.randf_range(-20.0, 20.0))
 		rock.scale = Vector3(1.0, rng.randf_range(0.5, 0.9), rng.randf_range(0.8, 1.2))
@@ -203,13 +194,11 @@ func _build_trees() -> void:
 	leaves.albedo_color = Color(0.30, 0.38, 0.18)
 	leaves.roughness = 0.9
 
-	for i in range(9):
-		var angle := rng.randf_range(-1.1, 1.1)
-		var radius := rng.randf_range(32.0, 40.0)
+	for i in range(12):
 		var tree := packed.instantiate() as Node3D
 		if tree == null:
 			continue
-		tree.position = Vector3(sin(angle) * radius, 0.1, 30.0 - cos(angle) * radius)
+		tree.position = Vector3(rng.randf_range(-70.0, 70.0), 0.9, rng.randf_range(7.0, 26.0))
 		var s := rng.randf_range(1.6, 3.0)
 		tree.scale = Vector3(s, s, s)
 		tree.rotation_degrees = Vector3(0, rng.randf_range(0.0, 360.0), 0)
@@ -258,7 +247,7 @@ func _build_arjuna() -> void:
 	var hero := packed.instantiate() as Node3D
 	if hero == null:
 		return
-	hero.position = Vector3(1.0, 0.10, 4.6)
+	hero.position = Vector3(1.0, 0.92, 3.0)
 	hero.rotation_degrees = Vector3(0, 200.0, 0)
 	add_child(hero)
 
@@ -278,12 +267,12 @@ func _run_capture() -> void:
 	var dir := ProjectSettings.globalize_path("res://captures")
 	DirAccess.make_dir_recursive_absolute(dir)
 	var shots := [
-		[Vector3(2.0, 1.7, 9.0), Vector3(0.0, 1.3, 3.5)],      # Arjuna on the bank, back to camera
-		[Vector3(-3.0, 0.6, 2.0), Vector3(30.0, 1.0, -40.0)],  # low over the water, into the sun
-		[Vector3(26.0, 8.0, 30.0), Vector3(0.0, 0.5, -20.0)],  # wide of the whole shore
-		[Vector3(6.0, 0.35, 1.6), Vector3(6.0, 0.6, -6.0)],    # just above the waterline, reeds
-		[Vector3(0.0, 22.0, 40.0), Vector3(0.0, 0.0, -40.0)],  # high establishing
-		[Vector3(-14.0, 1.2, -6.0), Vector3(2.0, 0.9, 6.0)],   # from the water toward the bank
+		[Vector3(3.2, 2.0, 7.5), Vector3(0.4, 1.5, 1.2)],      # over his shoulder at the water
+		[Vector3(0.0, 1.5, 2.2), Vector3(26.0, 1.1, -70.0)],   # low, along the shore into the sun
+		[Vector3(34.0, 9.0, 26.0), Vector3(0.0, 0.6, -25.0)],  # wide of the shoreline
+		[Vector3(4.0, 0.95, 0.2), Vector3(8.0, 1.1, -10.0)],   # just above the waterline
+		[Vector3(0.0, 26.0, 44.0), Vector3(0.0, 0.0, -40.0)],  # high establishing
+		[Vector3(-16.0, 2.4, -10.0), Vector3(2.0, 1.2, 4.0)],  # from the water back to the bank
 	]
 	for i in range(shots.size()):
 		cam.position = shots[i][0]

@@ -46,8 +46,9 @@ func _ready() -> void:
 
 
 func _build_krishna() -> void:
-	# Krishna stands on the car with the reins, facing the horses.
-	Characters.stand(self, KRISHNA, 1.86, Vector3(0.12, 0.84, 8.18), 188.0)
+	# Krishna stands at the back of the car with the reins, facing the horses,
+	# clear of the parasol pole on his left.
+	Characters.stand(self, KRISHNA, 1.86, Vector3(0.0, 0.84, 8.35), 188.0)
 
 
 func _build_cutscene_camera() -> void:

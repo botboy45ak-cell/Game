@@ -1,4 +1,4 @@
-"""Arjuna v7 build module. Entry point: blender/build_arjuna.py."""
+"""Arjuna v8 build module. Entry point: blender/build_arjuna.py."""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,7 +11,7 @@ import traceback
 from mathutils import Euler, Matrix, Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
-VERSION = "v7"
+VERSION = "v8"
 QUICK = os.environ.get("QUICK") == "1"
 BASE_DIR = os.environ.get("BASE_DIR", "/tmp/qbase/extracted")
 OUT = os.environ.get("RENDER_OUT", "design/renders")
@@ -72,26 +72,38 @@ body_parent = body.parent
 
 
 # ---------------------------------------------------------------- slim the body
+def clamp01(t):
+    return 0.0 if t < 0.0 else 1.0 if t > 1.0 else t
+
+
 def slim_body():
+    """Lean athletic build: narrow waist and hips, thinner arms, narrower shoulders."""
     for v in body.data.vertices:
         x, y, z = v.co
         ax = abs(x)
         sx = 1.0 if x >= 0 else -1.0
-        if z > 1.30 and ax > 0.19:            # arms and deltoids: thinner cross-section
-            t = min(1.0, (ax - 0.19) / 0.05)
-            f = 1.0 - (1.0 - 0.76) * t
+        if z > 1.30 and ax > 0.19:            # arms and deltoids (T-pose): thinner cross-section
+            t = clamp01((ax - 0.19) / 0.05)
+            f = 1.0 - 0.30 * t
             y = 0.068 + (y - 0.068) * f
             z = 1.42 + (z - 1.42) * f
-            ax = 0.19 + (ax - 0.19) * 0.92
+            ax = 0.19 + (ax - 0.19) * 0.94
             x = sx * ax
-        elif 0.92 <= z <= 1.56 and ax <= 0.19:  # torso: less bulk, flatter chest
-            y *= 0.85
-            x *= 0.93
-        elif z < 0.95:                         # legs: slimmer
+        elif 0.84 <= z <= 1.62 and ax <= 0.22:  # torso, waist, hips, neck
+            k_waist = clamp01(1.0 - abs(z - 1.09) / 0.13)
+            k_hip = clamp01(1.0 - abs(z - 0.94) / 0.10)
+            xf = 0.88 - 0.05 * k_waist - 0.02 * k_hip
+            yf = 0.80 - 0.04 * k_waist - 0.03 * k_hip
+            # narrow the shoulders: pull the outer upper chest toward the neck
+            k_sh = clamp01((z - 1.34) / 0.12) * clamp01((ax - 0.07) / 0.09)
+            xf *= 1.0 - 0.10 * k_sh
+            x = sx * ax * xf
+            y *= yf
+        elif z < 0.84:                         # legs: slimmer
             cx = 0.114 * sx
             if ax > 0.02:
-                x = cx + (x - cx) * 0.89
-                y = 0.05 + (y - 0.05) * 0.89
+                x = cx + (x - cx) * 0.86
+                y = 0.05 + (y - 0.05) * 0.86
         v.co = (x, y, z)
     body.data.update()
 
@@ -151,6 +163,26 @@ def pose_relaxed():
 
 
 step("pose", pose_relaxed)
+
+
+def soften_face():
+    """Lift the mouth corners a little for a calm, slight smile."""
+    n = 0
+    for v in body.data.vertices:
+        x, y, z = v.co
+        if y < -0.03 and 1.600 < z < 1.660 and 0.008 < abs(x) < 0.050:
+            d = ((abs(x) - 0.029) / 0.013) ** 2 + ((z - 1.632) / 0.011) ** 2 + ((y + 0.088) / 0.035) ** 2
+            w = math.exp(-d)
+            if w > 0.05:
+                v.co.z += 0.0042 * w
+                v.co.x += 0.0016 * w * (1.0 if x > 0 else -1.0)
+                v.co.y += 0.0014 * w
+                n += 1
+    body.data.update()
+    log("smile verts", n)
+
+
+step("smile", soften_face)
 
 
 def bh(name):
@@ -244,20 +276,21 @@ def pr_mat(name, color, rough=0.5, metal=0.0, coat=0.0, bump=0.0, bump_scale=40.
 
 
 M = {
-    "red": pr_mat("red_lacquer", (0.33, 0.012, 0.017), rough=0.28, coat=0.7, bump=0.06, bump_scale=30),
-    "red_dark": pr_mat("red_lacquer_dark", (0.22, 0.008, 0.012), rough=0.32, coat=0.6, bump=0.06, bump_scale=30),
-    "gold": pr_mat("gold_trim", (0.92, 0.64, 0.22), rough=0.26, metal=1.0, bump=0.035, bump_scale=45),
-    "leather": pr_mat("leather", (0.13, 0.065, 0.035), rough=0.62, bump=0.30, bump_scale=35),
-    "leather_dark": pr_mat("leather_dark", (0.07, 0.04, 0.025), rough=0.66, bump=0.30, bump_scale=35),
-    "cloth": pr_mat("cloth_dark", (0.055, 0.045, 0.05), rough=0.88, bump=0.45, bump_scale=180),
-    "crimson_cloth": pr_mat("cloth_crimson", (0.36, 0.025, 0.03), rough=0.82, bump=0.45, bump_scale=180),
-    "hair": pr_mat("hair", (0.022, 0.014, 0.011), rough=0.52, bump=0.25, bump_scale=90),
-    "bow": pr_mat("bow_lacquer", (0.028, 0.022, 0.02), rough=0.32, coat=0.5, bump=0.10, bump_scale=50),
-    "string": pr_mat("bow_string", (0.52, 0.48, 0.40), rough=0.7),
-    "wood": pr_mat("arrow_wood", (0.30, 0.17, 0.07), rough=0.6),
-    "fletch_red": pr_mat("fletch_red", (0.48, 0.03, 0.035), rough=0.75),
-    "fletch_cream": pr_mat("fletch_cream", (0.82, 0.75, 0.58), rough=0.75),
-    "sole": pr_mat("boot_sole", (0.025, 0.02, 0.018), rough=0.85),
+    "red": pr_mat("red_lacquer", (0.27, 0.010, 0.014), rough=0.33, coat=0.55, bump=0.10, bump_scale=38),
+    "red_dark": pr_mat("red_lacquer_dark", (0.17, 0.007, 0.010), rough=0.38, coat=0.45, bump=0.10, bump_scale=38),
+    "gold": pr_mat("steel_trim", (0.42, 0.44, 0.46), rough=0.42, metal=1.0, bump=0.035, bump_scale=45),
+    "leather": pr_mat("leather", (0.105, 0.052, 0.030), rough=0.62, bump=0.30, bump_scale=35),
+    "leather_dark": pr_mat("leather_dark", (0.055, 0.032, 0.020), rough=0.66, bump=0.30, bump_scale=35),
+    "cloth": pr_mat("cloth_dark", (0.045, 0.038, 0.040), rough=0.90, bump=0.45, bump_scale=180),
+    "crimson_cloth": pr_mat("cloth_crimson", (0.30, 0.020, 0.025), rough=0.85, bump=0.45, bump_scale=180),
+    "hair": pr_mat("hair", (0.018, 0.012, 0.010), rough=0.50, bump=0.25, bump_scale=90),
+    "brow": pr_mat("brow_hair", (0.030, 0.020, 0.015), rough=0.62, bump=0.25, bump_scale=90),
+    "bow": pr_mat("bow_lacquer", (0.024, 0.020, 0.019), rough=0.34, coat=0.45, bump=0.12, bump_scale=55),
+    "string": pr_mat("bow_string", (0.70, 0.66, 0.56), rough=0.65),
+    "wood": pr_mat("arrow_wood", (0.28, 0.16, 0.07), rough=0.6),
+    "fletch_red": pr_mat("fletch_red", (0.30, 0.030, 0.035), rough=0.78),
+    "fletch_cream": pr_mat("fletch_dark", (0.13, 0.10, 0.085), rough=0.78),
+    "sole": pr_mat("sandal_sole", (0.030, 0.024, 0.020), rough=0.85),
     "ground": pr_mat("ground", (0.38, 0.33, 0.27), rough=0.95),
 }
 R, RD, G = M["red"], M["red_dark"], M["gold"]

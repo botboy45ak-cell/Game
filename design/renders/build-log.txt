@@ -1,408 +1,409 @@
 [arjuna] base dir /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE
-16:16:11 | INFO: Data are loaded, start creating Blender stuff
-16:16:11 | INFO: Blender create Mesh node Face
-16:16:11 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
-16:16:11 | INFO: Blender create Mesh node Face.001
-16:16:11 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
-16:16:11 | INFO: Blender create Mesh node Sphere.005_Retopology.004
-16:16:11 | INFO: glTF import finished in 0.05s
+17:16:34 | INFO: Data are loaded, start creating Blender stuff
+17:16:34 | INFO: Blender create Mesh node Face
+17:16:34 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+17:16:34 | INFO: Blender create Mesh node Face.001
+17:16:35 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+17:16:35 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+17:16:35 | INFO: glTF import finished in 0.09s
 [arjuna] armature bones 65 body verts 7281
 [arjuna] relaxed pose baked
+[arjuna] smile verts 134
 [arjuna] landmarks: pelvis 0.949 neck 1.52 arm_l [0.212, 0.065, 1.455] [0.261, 0.024, 0.969]
-[arjuna] shell Gorget verts 319 z 1.466 1.592 y -0.082 0.123
-[arjuna] shell GorgetBase verts 39 z 1.436 1.506 y -0.076 0.007
-[arjuna] shell CuirassLower verts 377 z 1.06 1.257 y -0.098 0.124
-[arjuna] shell CuirassMid verts 333 z 1.201 1.381 y -0.107 0.137
-[arjuna] shell CuirassUpper verts 395 z 1.314 1.529 y -0.106 0.144
-[arjuna] shell Belt verts 230 z 0.966 1.088 y -0.091 0.126
-[arjuna] shell Sash verts 118 z 0.997 1.068 y -0.086 0.125
-[arjuna] shell Shorts verts 448 z 0.44 0.824 y -0.061 0.133
-[arjuna] shell ThighPlate_-1 verts 97 z 0.592 0.905 y -0.062 0.056
-[arjuna] shell KneeGuard_-1 verts 70 z 0.464 0.615 y -0.025 0.065
-[arjuna] shell ThighPlate_1 verts 97 z 0.592 0.905 y -0.062 0.056
-[arjuna] shell KneeGuard_1 verts 70 z 0.464 0.615 y -0.025 0.065
-[arjuna] shell Greaves verts 276 z 0.132 0.51 y -0.006 0.084
-[arjuna] shell Boots verts 990 z -0.004 0.189 y -0.099 0.127
-[arjuna] shell Pauldron_1_0 verts 117 z 1.399 1.532 y -0.032 0.144
-[arjuna] shell Pauldron_1_1 verts 122 z 1.314 1.457 y -0.029 0.144
-[arjuna] shell Pauldron_1_2 verts 80 z 1.24 1.374 y 0.018 0.128
-[arjuna] shell Bracer verts 203 z 0.972 1.192 y -0.016 0.115
-[arjuna] shell Pauldron_-1_0 verts 117 z 1.399 1.532 y -0.032 0.144
-[arjuna] shell Pauldron_-1_1 verts 122 z 1.314 1.457 y -0.029 0.144
-[arjuna] shell Pauldron_-1_2 verts 80 z 1.24 1.374 y 0.018 0.128
-[arjuna] shell ArmWrap_0 verts 49 z 1.094 1.17 y 0.024 0.104
-[arjuna] shell ArmWrap_1 verts 36 z 1.063 1.107 y 0.019 0.088
-[arjuna] shell ArmWrap_2 verts 62 z 1.006 1.071 y 0.002 0.074
-[arjuna] shell ForearmGuard verts 28 z 1.036 1.139 y 0.018 0.099
+[arjuna] shell Gorget verts 333 z 1.461 1.592 y -0.065 0.119
+[arjuna] shell GorgetBase verts 41 z 1.436 1.506 y -0.072 0.006
+[arjuna] shell CuirassLower verts 359 z 1.06 1.257 y -0.092 0.119
+[arjuna] shell CuirassMid verts 311 z 1.203 1.382 y -0.1 0.129
+[arjuna] shell CuirassUpper verts 379 z 1.314 1.532 y -0.1 0.141
+[arjuna] shell Belt verts 230 z 0.966 1.088 y -0.081 0.115
+[arjuna] shell Sash verts 118 z 0.997 1.068 y -0.078 0.114
+[arjuna] shell Shorts verts 486 z 0.44 0.824 y -0.057 0.13
+[arjuna] shell ThighPlate_-1 verts 348 z 0.592 0.905 y -0.061 0.058
+[arjuna] shell KneeGuard_-1 verts 71 z 0.464 0.615 y -0.023 0.066
+[arjuna] shell ThighPlate_1 verts 348 z 0.592 0.905 y -0.061 0.058
+[arjuna] shell KneeGuard_1 verts 71 z 0.464 0.615 y -0.023 0.066
+[arjuna] shell Greaves verts 278 z 0.132 0.51 y -0.004 0.083
+[arjuna] shell Boots verts 990 z -0.004 0.189 y -0.094 0.124
+[arjuna] shell Pauldron_1_0 verts 109 z 1.399 1.532 y -0.03 0.141
+[arjuna] shell Pauldron_1_1 verts 118 z 1.314 1.453 y -0.027 0.141
+[arjuna] shell Pauldron_1_2 verts 80 z 1.234 1.372 y 0.022 0.123
+[arjuna] shell Bracer verts 177 z 0.974 1.185 y -0.01 0.11
+[arjuna] shell Pauldron_-1_0 verts 109 z 1.399 1.532 y -0.03 0.141
+[arjuna] shell Pauldron_-1_1 verts 118 z 1.314 1.453 y -0.027 0.141
+[arjuna] shell Pauldron_-1_2 verts 80 z 1.234 1.372 y 0.022 0.123
+[arjuna] shell ArmWrap_0 verts 53 z 1.087 1.162 y 0.025 0.105
+[arjuna] shell ArmWrap_1 verts 36 z 1.055 1.098 y 0.02 0.084
+[arjuna] shell ArmWrap_2 verts 54 z 0.996 1.062 y 0.003 0.07
+[arjuna] shell ForearmGuard verts 26 z 1.027 1.132 y 0.018 0.094
 [arjuna] hair sources {'Hair_SimpleParted': 'Rigged to Head Bone', 'Hair_Long': 'Rigged to Head Bone', 'Hair_Beard': 'Rigged to Head Bone', 'Eyebrows_Regular': 'Rigged to Head Bone'}
-16:16:13 | INFO: Data are loaded, start creating Blender stuff
-16:16:13 | INFO: Blender create Mesh node Plane.002
-16:16:13 | INFO: glTF import finished in 0.03s
-16:16:13 | INFO: Data are loaded, start creating Blender stuff
-16:16:13 | INFO: Blender create Mesh node Plane.006
-16:16:13 | INFO: glTF import finished in 0.03s
-16:16:13 | INFO: Data are loaded, start creating Blender stuff
-16:16:13 | INFO: Blender create Mesh node Cube.001
-16:16:13 | INFO: glTF import finished in 0.02s
+17:16:37 | INFO: Data are loaded, start creating Blender stuff
+17:16:37 | INFO: Blender create Mesh node Plane.002
+17:16:37 | INFO: glTF import finished in 0.06s
+17:16:37 | INFO: Data are loaded, start creating Blender stuff
+17:16:37 | INFO: Blender create Mesh node Plane.006
+17:16:37 | INFO: glTF import finished in 0.04s
+17:16:37 | INFO: Data are loaded, start creating Blender stuff
+17:16:37 | INFO: Blender create Mesh node Cube.001
+17:16:37 | INFO: glTF import finished in 0.04s
 [arjuna] head top 1.81 hair cap top 1.84
 [arjuna] head bone [0.0, 0.017, 1.6]
 /home/runner/work/Game/Game/blender/build_arjuna.py:31: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   world.use_nodes = True
-00:19.394  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v7_front.png'
-[arjuna] RENDERED arjuna_v7_front.png
-00:37.122  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v7_threequarter.png'
-[arjuna] RENDERED arjuna_v7_threequarter.png
-00:55.517  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v7_back.png'
-[arjuna] RENDERED arjuna_v7_back.png
-01:11.741  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v7_side.png'
-[arjuna] RENDERED arjuna_v7_side.png
-01:31.345  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v7_face.png'
-[arjuna] RENDERED arjuna_v7_face.png
+00:31.071  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v8_front.png'
+[arjuna] RENDERED arjuna_v8_front.png
+00:59.526  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v8_threequarter.png'
+[arjuna] RENDERED arjuna_v8_threequarter.png
+01:28.723  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v8_back.png'
+[arjuna] RENDERED arjuna_v8_back.png
+01:54.046  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v8_side.png'
+[arjuna] RENDERED arjuna_v8_side.png
+02:24.820  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v8_face.png'
+[arjuna] RENDERED arjuna_v8_face.png
 INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-16:17:42 | INFO: Starting glTF 2.0 export
-16:17:43 | INFO: Extracting primitive: ArmWrap_0
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ArmWrap_0_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ArmWrap_1
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ArmWrap_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ArmWrap_2
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ArmWrap_2_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Belt
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Belt_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Boots
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Bracer
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Bracer_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ChestRidge
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: CuirassLower
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
-16:17:43 | INFO: Extracting primitive: CuirassLower_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: CuirassMid
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: CuirassMid_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: CuirassUpper
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: CuirassUpper_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Face.002
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ForearmGuard
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ForearmGuard_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Gorget
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Gorget_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GorgetBase
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GorgetBase_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Greaves
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Greaves_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: KneeGuard_-1
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: KneeGuard_-1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: KneeGuard_1
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: KneeGuard_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Neckline_-1.0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Neckline_1.0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_-1_0
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_-1_0_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_-1_1
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_-1_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_-1_2
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_-1_2_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_1_0
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_1_0_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_1_1
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_1_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_1_2
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Pauldron_1_2_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: QuiverStrap
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Sash
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Sash_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Shorts
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Shorts_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Sphere.005_Retopology.001
-16:17:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ThighPlate_-1
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ThighPlate_-1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ThighPlate_1
-16:17:43 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: ThighPlate_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BootCuffs_-1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BootCuffs_-1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BootCuffs_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BootCuffs_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Buckle
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BuckleGem
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BuckleWing_-1.0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BuckleWing_1.0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_0_-1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_0_-1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_0_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_0_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_1_-1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_1_-1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_1_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_1_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_2_-1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_2_-1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_2_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: GreaveStrap_2_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Kilt
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Kilt_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Tabard
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Tabard_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: TabardSun
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Tasset_-1_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Tasset_-1_0_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Tasset_-1_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Tasset_-1_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Tasset_1_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Tasset_1_0_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Tasset_1_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Tasset_1_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: TassetSide_-1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: TassetSide_-1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: TassetSide_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: TassetSide_1_trim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Arrow_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Arrow_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Arrow_2
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Arrow_3
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Arrow_4
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BowGrip
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BowString
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BowTip_-1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BowTip_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BowWrap_-1_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BowWrap_-1_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BowWrap_1_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BowWrap_1_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_0_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_0_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_0_2
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_1_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_1_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_1_2
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_2_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_2_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_2_2
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_3_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_3_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_3_2
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_4_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_4_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Fletch_4_2
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Gandiva
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Nock_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Nock_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Nock_2
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Nock_3
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Nock_4
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Quiver
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: QuiverBand
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: QuiverMouth
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: QuiverRim
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: QuiverRimLow
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BackLock_-1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BackLock_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Plane.006
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Cube.001
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Plane.002
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SideLock_-1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SideLock_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: TopknotBun
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: TopknotGather
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: TopknotTie
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: TopknotWrap
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: PauldronBoss_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SunDisc
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SunRay_0
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SunRay_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SunRay_2
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SunRay_3
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SunRay_4
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SunRay_5
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SunRay_6
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SunRay_7
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: SunRing
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: PauldronBoss_-1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BootToe_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Sole_1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: BootToe_-1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Extracting primitive: Sole_-1
-16:17:43 | INFO: Primitives created: 1
-16:17:43 | INFO: Finished glTF 2.0 export in 0.4154391288757324 s
+17:18:59 | INFO: Starting glTF 2.0 export
+17:18:59 | INFO: Extracting primitive: ArmWrap_0
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ArmWrap_0_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ArmWrap_1
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ArmWrap_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ArmWrap_2
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ArmWrap_2_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Belt
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Belt_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Boots
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Bracer
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Bracer_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ChestRidge
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: CuirassLower
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+17:18:59 | INFO: Extracting primitive: CuirassLower_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: CuirassMid
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: CuirassMid_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: CuirassUpper
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: CuirassUpper_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Face.002
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ForearmGuard
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ForearmGuard_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Gorget
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Gorget_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GorgetBase
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GorgetBase_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Greaves
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Greaves_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: KneeGuard_-1
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: KneeGuard_-1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: KneeGuard_1
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: KneeGuard_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Neckline_-1.0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Neckline_1.0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_-1_0
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_-1_0_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_-1_1
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_-1_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_-1_2
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_-1_2_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_1_0
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_1_0_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_1_1
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_1_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_1_2
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Pauldron_1_2_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: QuiverStrap
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Sash
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Sash_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Shorts
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Shorts_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Sphere.005_Retopology.001
+17:18:59 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ThighPlate_-1
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ThighPlate_-1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ThighPlate_1
+17:18:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: ThighPlate_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BootCuffs_-1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BootCuffs_-1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BootCuffs_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BootCuffs_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Buckle
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BuckleGem
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BuckleWing_-1.0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BuckleWing_1.0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_0_-1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_0_-1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_0_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_0_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_1_-1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_1_-1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_1_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_1_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_2_-1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_2_-1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_2_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: GreaveStrap_2_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Kilt
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Kilt_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Tabard
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Tabard_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: TabardSun
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Tasset_-1_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Tasset_-1_0_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Tasset_-1_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Tasset_-1_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Tasset_1_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Tasset_1_0_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Tasset_1_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Tasset_1_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: TassetSide_-1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: TassetSide_-1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: TassetSide_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: TassetSide_1_trim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Arrow_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Arrow_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Arrow_2
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Arrow_3
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Arrow_4
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BowGrip
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BowString
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BowTip_-1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BowTip_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BowWrap_-1_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BowWrap_-1_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BowWrap_1_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BowWrap_1_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_0_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_0_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_0_2
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_1_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_1_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_1_2
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_2_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_2_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_2_2
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_3_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_3_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_3_2
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_4_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_4_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Fletch_4_2
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Gandiva
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Nock_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Nock_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Nock_2
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Nock_3
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Nock_4
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Quiver
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: QuiverBand
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: QuiverMouth
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: QuiverRim
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: QuiverRimLow
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BackLock_-1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BackLock_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Plane.006
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Cube.001
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Plane.002
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SideLock_-1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SideLock_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: TopknotBun
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: TopknotGather
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: TopknotTie
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: TopknotWrap
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: PauldronBoss_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SunDisc
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SunRay_0
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SunRay_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SunRay_2
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SunRay_3
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SunRay_4
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SunRay_5
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SunRay_6
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SunRay_7
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: SunRing
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: PauldronBoss_-1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BootToe_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Sole_1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: BootToe_-1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Extracting primitive: Sole_-1
+17:18:59 | INFO: Primitives created: 1
+17:18:59 | INFO: Finished glTF 2.0 export in 0.6926984786987305 s
 
-[arjuna] EXPORTED assets/characters/arjuna_v7.glb
+[arjuna] EXPORTED assets/characters/arjuna_v8.glb

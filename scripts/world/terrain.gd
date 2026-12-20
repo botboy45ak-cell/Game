@@ -1,15 +1,19 @@
 extends RefCounted
 
-## Procedural ground, far hills, scrub patches and rocks for the Kurukshetra plain.
+## Ground, hills, grass, rocks and trees for the Kurukshetra plain.
+## Grass, rocks and trees use the CC0 Kenney Nature Kit models, copied into
+## assets/nature by CI. If they are missing, simple primitives are used instead.
 
 const GROUND_TEX := "res://assets/textures/dry_mud_field_diff_1k.jpg"
+const NATURE := "res://assets/nature/"
 
 
 static func build(parent: Node3D) -> void:
 	_ground(parent)
 	_hills(parent)
-	_scrub(parent)
+	_grass(parent)
 	_rocks(parent)
+	_trees(parent)
 
 
 static func _ground(parent: Node3D) -> void:
@@ -77,98 +81,98 @@ static func _hills(parent: Node3D) -> void:
 			parent.add_child(hill)
 
 
-static func _scrub(parent: Node3D) -> void:
-	var tuft := CylinderMesh.new()
-	tuft.top_radius = 0.0
-	tuft.bottom_radius = 0.10
-	tuft.height = 0.5
-	tuft.radial_segments = 3
-	var tuft_mat := StandardMaterial3D.new()
-	tuft_mat.albedo_color = Color(0.55, 0.47, 0.27)
-	tuft_mat.roughness = 1.0
-	tuft.material = tuft_mat
-
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = tuft
-	mm.instance_count = 1500
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 771
-	for i in range(mm.instance_count):
-		var pos := Vector3(rng.randf_range(-70.0, 70.0), 0.0, rng.randf_range(-80.0, 25.0))
-		var s := rng.randf_range(0.7, 1.5)
-		var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(s, s, s))
-		mm.set_instance_transform(i, Transform3D(basis, pos))
-	var node := MultiMeshInstance3D.new()
-	node.multimesh = mm
-	parent.add_child(node)
-
-	var bush := SphereMesh.new()
-	bush.radius = 0.6
-	bush.height = 0.9
-	var bush_mat := StandardMaterial3D.new()
-	bush_mat.albedo_color = Color(0.30, 0.31, 0.19)
-	bush_mat.roughness = 1.0
-	bush.material = bush_mat
-	var bm := MultiMesh.new()
-	bm.transform_format = MultiMesh.TRANSFORM_3D
-	bm.mesh = bush
-	bm.instance_count = 160
-	var rng2 := RandomNumberGenerator.new()
-	rng2.seed = 991
-	for i in range(bm.instance_count):
-		var pos := Vector3(rng2.randf_range(-65.0, 65.0), 0.15, rng2.randf_range(-80.0, 20.0))
-		var s := rng2.randf_range(0.5, 1.2)
-		bm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(s, s * 0.7, s)), pos))
-	var bush_node := MultiMeshInstance3D.new()
-	bush_node.multimesh = bm
-	parent.add_child(bush_node)
-
-	# Low dry-green scrub patches, the kind that cover the Kurukshetra plain.
-	var patch := SphereMesh.new()
-	patch.radius = 1.0
-	patch.height = 2.0
-	var patch_mat := StandardMaterial3D.new()
-	patch_mat.albedo_color = Color(0.28, 0.31, 0.16)
-	patch_mat.roughness = 1.0
-	patch.material = patch_mat
-	var pm := MultiMesh.new()
-	pm.transform_format = MultiMesh.TRANSFORM_3D
-	pm.mesh = patch
-	pm.instance_count = 90
-	var rng3 := RandomNumberGenerator.new()
-	rng3.seed = 1234
-	for i in range(pm.instance_count):
-		var pos := Vector3(rng3.randf_range(-80.0, 80.0), -0.05, rng3.randf_range(-95.0, 20.0))
-		var w := rng3.randf_range(3.0, 9.0)
-		var d := rng3.randf_range(2.0, 6.0)
-		pm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(w, 0.05, d)), pos))
-	var patch_node := MultiMeshInstance3D.new()
-	patch_node.multimesh = pm
-	parent.add_child(patch_node)
+static func _grass(parent: Node3D) -> void:
+	var big := _load_mesh(NATURE + "grass_large.glb")
+	var small := _load_mesh(NATURE + "plant_bushSmall.glb")
+	if big != null:
+		_scatter(parent, big, 700, 70.0, 25.0, 0.6, 1.4, 0.0, 553)
+	if small != null:
+		_scatter(parent, small, 260, 65.0, 20.0, 0.5, 1.2, 0.0, 887)
+	if big == null and small == null:
+		var tuft := CylinderMesh.new()
+		tuft.top_radius = 0.0
+		tuft.bottom_radius = 0.10
+		tuft.height = 0.5
+		tuft.radial_segments = 3
+		var tuft_mat := StandardMaterial3D.new()
+		tuft_mat.albedo_color = Color(0.45, 0.42, 0.24)
+		tuft_mat.roughness = 1.0
+		tuft.material = tuft_mat
+		_scatter(parent, tuft, 900, 70.0, 25.0, 0.7, 1.4, 0.0, 771)
 
 
 static func _rocks(parent: Node3D) -> void:
-	var rock := SphereMesh.new()
-	rock.radius = 0.5
-	rock.height = 0.7
-	rock.radial_segments = 5
-	rock.rings = 3
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.40, 0.36, 0.30)
-	mat.roughness = 1.0
-	rock.material = mat
+	var names := ["rock_smallA.glb", "rock_smallB.glb", "rock_smallC.glb", "rock_smallD.glb", "rock_largeA.glb", "rock_largeB.glb"]
+	var found := 0
+	for i in range(names.size()):
+		var mesh := _load_mesh(NATURE + names[i])
+		if mesh == null:
+			continue
+		found += 1
+		var big := names[i].begins_with("rock_large")
+		var count := 45 if big else 90
+		var s0 := 0.8 if big else 0.4
+		var s1 := 2.0 if big else 1.1
+		_scatter(parent, mesh, count, 68.0, 20.0, s0, s1, 0.0, 300 + i)
+	if found == 0:
+		var rock := SphereMesh.new()
+		rock.radius = 0.5
+		rock.height = 0.7
+		rock.radial_segments = 5
+		rock.rings = 3
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(0.40, 0.36, 0.30)
+		mat.roughness = 1.0
+		rock.material = mat
+		_scatter(parent, rock, 220, 70.0, 22.0, 0.25, 0.8, 0.05, 5531)
+
+
+static func _trees(parent: Node3D) -> void:
+	var mesh := _load_mesh(NATURE + "tree_simple.glb")
+	if mesh == null:
+		return
+	_scatter(parent, mesh, 9, 55.0, 8.0, 1.4, 2.4, 0.0, 4242, Vector2(-70.0, -30.0))
+
+
+# Scatters `count` copies of a mesh over a rectangle. z_min/z_max narrow the band.
+static func _scatter(parent: Node3D, mesh: Mesh, count: int, half_x: float, half_z: float, s0: float, s1: float, y: float, seed_value: int, z_band: Vector2 = Vector2(-80.0, 25.0)) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = rock
-	mm.instance_count = 220
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 5531
-	for i in range(mm.instance_count):
-		var pos := Vector3(rng.randf_range(-70.0, 70.0), 0.05, rng.randf_range(-85.0, 22.0))
-		var s := rng.randf_range(0.25, 0.8)
-		var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(s, s * 0.6, s))
-		mm.set_instance_transform(i, Transform3D(basis, pos))
+	mm.mesh = mesh
+	mm.instance_count = count
+	for i in range(count):
+		var x := rng.randf_range(-half_x, half_x)
+		var z := rng.randf_range(z_band.x, z_band.y)
+		var s := rng.randf_range(s0, s1)
+		var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(s, s, s))
+		mm.set_instance_transform(i, Transform3D(basis, Vector3(x, y, z)))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = mm
 	parent.add_child(node)
+
+
+static func _load_mesh(path: String) -> Mesh:
+	if not ResourceLoader.exists(path):
+		return null
+	var packed := load(path) as PackedScene
+	if packed == null:
+		return null
+	var root := packed.instantiate()
+	var found := _find_mesh(root)
+	var mesh: Mesh = null
+	if found != null:
+		mesh = found.mesh
+	root.queue_free()
+	return mesh
+
+
+static func _find_mesh(node: Node) -> MeshInstance3D:
+	if node is MeshInstance3D:
+		return node as MeshInstance3D
+	for child in node.get_children():
+		var hit := _find_mesh(child)
+		if hit != null:
+			return hit
+	return null

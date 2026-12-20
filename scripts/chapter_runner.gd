@@ -3,7 +3,7 @@ extends Node3D
 ## Chapter runner: plays chapter 0, then 1, then 2 without a reload.
 ## Each chapter is its own scene. The runner watches the chapter's own state
 ## and swaps the scene when that chapter ends. A short title card covers the swap,
-## and an end card closes the first three chapters.
+## an end card closes the first three chapters, and the top left corner pauses.
 ## Run with `-- --capture` to save one frame per chapter into res://captures.
 
 const CHAPTERS := [
@@ -19,9 +19,14 @@ var fade: ColorRect
 var card_time := 0.0
 var card_holds := 2.4
 
+var pause_panel: Control
+var paused := false
+
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_overlay()
+	_build_pause()
 	_start(0)
 	if "--capture" in OS.get_cmdline_user_args():
 		_run_capture()
@@ -50,6 +55,83 @@ func _build_overlay() -> void:
 	fade.visible = false
 	layer.add_child(fade)
 	layer.move_child(fade, 0)
+
+
+func _build_pause() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 10
+	add_child(layer)
+	pause_panel = Control.new()
+	pause_panel.process_mode = Node.PROCESS_MODE_ALWAYS
+	pause_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pause_panel.visible = false
+	layer.add_child(pause_panel)
+
+	var dim := ColorRect.new()
+	dim.color = Color(0.04, 0.03, 0.03, 0.72)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pause_panel.add_child(dim)
+
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.offset_left = -200.0
+	box.offset_right = 200.0
+	box.offset_top = -140.0
+	box.offset_bottom = 140.0
+	box.add_theme_constant_override("separation", 18)
+	pause_panel.add_child(box)
+
+	var title := Label.new()
+	title.text = "Paused"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 38)
+	title.add_theme_color_override("font_color", Color(0.97, 0.93, 0.84))
+	box.add_child(title)
+
+	var resume := Button.new()
+	resume.text = "Resume"
+	resume.custom_minimum_size = Vector2(400.0, 64.0)
+	resume.add_theme_font_size_override("font_size", 28)
+	resume.pressed.connect(_toggle_pause)
+	box.add_child(resume)
+
+	var restart := Button.new()
+	restart.text = "Start again"
+	restart.custom_minimum_size = Vector2(400.0, 64.0)
+	restart.add_theme_font_size_override("font_size", 28)
+	restart.pressed.connect(_restart)
+	box.add_child(restart)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if "--capture" in OS.get_cmdline_user_args():
+		return
+	var pos := Vector2.ZERO
+	var tapped := false
+	if event is InputEventScreenTouch:
+		tapped = event.pressed
+		pos = event.position
+	elif event is InputEventMouseButton:
+		tapped = event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+		pos = event.position
+	if not tapped:
+		return
+	# The top left square is the pause control; a tap anywhere resumes.
+	if (pos.x < 96.0 and pos.y < 96.0) or paused:
+		_toggle_pause()
+
+
+func _toggle_pause() -> void:
+	paused = not paused
+	pause_panel.visible = paused
+	get_tree().paused = paused
+
+
+func _restart() -> void:
+	paused = false
+	pause_panel.visible = false
+	get_tree().paused = false
+	_start(0)
 
 
 func _start(new_index: int) -> void:
@@ -134,6 +216,13 @@ func _run_capture() -> void:
 		# Let the chapter build its world, then take the frame.
 		await get_tree().create_timer(1.6).timeout
 		await _save(dir, "story_%02d" % i)
+	# Pause card on the last frame, so the control is checked too.
+	paused = true
+	pause_panel.visible = true
+	await get_tree().create_timer(0.3).timeout
+	await _save(dir, "story_pause")
+	paused = false
+	pause_panel.visible = false
 	get_tree().quit()
 
 

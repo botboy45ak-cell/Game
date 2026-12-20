@@ -64,7 +64,11 @@ jobs:
             git config user.email "github-actions@users.noreply.github.com"
             git add design/world
             git commit -m "Render Kurukshetra world frames from build ${{ github.run_number }} [skip ci]"
-            git push origin HEAD:"${GITHUB_REF_NAME}"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+              if git push origin HEAD:"${GITHUB_REF_NAME}"; then break; fi
+              sleep 5
+            done
           fi
 
       - name: Upload world frames

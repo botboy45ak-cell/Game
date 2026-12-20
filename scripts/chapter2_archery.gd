@@ -3,7 +3,8 @@ extends "res://scripts/kurukshetra.gd"
 ## Chapter 2 archery blockout: aim, draw, wind, release.
 ## A dummy stands on the field. The player holds to draw, aims with the view,
 ## and releases. Wind pushes the arrow sideways, so the shot is read before it
-## leaves the bow. Run with `-- --capture` to save review frames into res://captures.
+## leaves the bow. Four clean hits and Bhishma goes down.
+## Run with `-- --capture` to save review frames into res://captures.
 ## The first-person bow and hands are left out on purpose: the real ones come with
 ## Arjuna's arm rig, and a stand-in mesh read worse than an empty frame.
 
@@ -11,6 +12,7 @@ const TARGET_POS := Vector3(0.0, 1.0, -16.0)
 const TARGET_RADIUS := 1.1
 const HIT_RADIUS := 0.55
 const WIND := 2.6
+const HITS_TO_FALL := 4
 
 var arrow_root: Node3D
 var draw := 0.0
@@ -23,6 +25,9 @@ var draw_bar: ColorRect
 var draw_bar_bg: ColorRect
 var readout: Label
 var wind_arrow: Label
+var end_card: Label
+var dummy: Node3D
+var finished := false
 var state := "aim"
 
 
@@ -79,6 +84,7 @@ func _build_dummy() -> void:
 	body.material_override = straw
 	body.position = TARGET_POS
 	add_child(body)
+	dummy = body
 
 	var ring := MeshInstance3D.new()
 	var ring_mesh := CylinderMesh.new()
@@ -162,6 +168,21 @@ func _build_hud() -> void:
 	readout.offset_right = 600.0
 	readout.offset_bottom = 60.0
 	layer.add_child(readout)
+
+	end_card = Label.new()
+	end_card.text = "Bhishma falls."
+	end_card.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	end_card.add_theme_font_size_override("font_size", 40)
+	end_card.add_theme_color_override("font_color", Color(0.97, 0.93, 0.84))
+	end_card.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.03))
+	end_card.add_theme_constant_override("outline_size", 10)
+	end_card.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	end_card.offset_left = -400.0
+	end_card.offset_right = 400.0
+	end_card.offset_top = 150.0
+	end_card.offset_bottom = 230.0
+	end_card.visible = false
+	layer.add_child(end_card)
 	_update_readout()
 
 
@@ -216,6 +237,20 @@ func _resolve_shot(shot_draw: float) -> void:
 	var on_target := Vector2(point.x - TARGET_POS.x, point.y - TARGET_POS.y).length() <= HIT_RADIUS
 	if on_target:
 		hits += 1
+		if hits >= HITS_TO_FALL and not finished:
+			_bhishma_falls()
+
+
+func _bhishma_falls() -> void:
+	finished = true
+	end_card.visible = true
+	if dummy == null:
+		return
+	# The dummy goes over backwards and settles on the ground.
+	var fall := create_tween()
+	fall.set_parallel(true)
+	fall.tween_property(dummy, "rotation_degrees", Vector3(0.0, 0.0, 78.0), 1.2).set_trans(Tween.TRANS_QUAD)
+	fall.tween_property(dummy, "position", TARGET_POS + Vector3(0.0, -0.55, -0.5), 1.2).set_trans(Tween.TRANS_QUAD)
 
 
 func _spawn_arrow(shot_draw: float) -> void:
@@ -277,6 +312,14 @@ func _run_capture() -> void:
 	_release()
 	await get_tree().create_timer(0.45).timeout
 	await _save(dir, "chapter2_05")
+	# 6. Four hits: Bhishma goes down.
+	hits = HITS_TO_FALL - 1
+	draw = 1.0
+	cam.position = Vector3(0.0, 1.7, 2.0)
+	cam.look_at(TARGET_POS)
+	_release()
+	await get_tree().create_timer(1.5).timeout
+	await _save(dir, "chapter2_06")
 	get_tree().quit()
 
 

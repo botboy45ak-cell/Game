@@ -121,15 +121,20 @@ func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 
-	reticle = Control.new()
+	reticle = Label.new()
+	reticle.text = "+"
+	reticle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	reticle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	reticle.add_theme_font_size_override("font_size", 40)
+	reticle.add_theme_color_override("font_color", Color(0.98, 0.95, 0.88, 0.95))
+	reticle.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.03))
+	reticle.add_theme_constant_override("outline_size", 6)
 	reticle.set_anchors_preset(Control.PRESET_CENTER)
+	reticle.offset_left = -30.0
+	reticle.offset_right = 30.0
+	reticle.offset_top = -30.0
+	reticle.offset_bottom = 30.0
 	layer.add_child(reticle)
-	for angle in [0, 90, 180, 270]:
-		var tick := ColorRect.new()
-		tick.color = Color(0.96, 0.93, 0.86, 0.9)
-		tick.size = Vector2(2, 16) if angle % 180 == 0 else Vector2(16, 2)
-		tick.position = Vector2(-1, -26) if angle == 0 else (Vector2(-1, 10) if angle == 180 else (Vector2(-26, -1) if angle == 270 else Vector2(10, -1)))
-		reticle.add_child(tick)
 
 	draw_bar_bg = ColorRect.new()
 	draw_bar_bg.color = Color(0.06, 0.05, 0.04, 0.6)
@@ -356,13 +361,20 @@ func _run_capture() -> void:
 	await get_tree().create_timer(1.5).timeout
 	await _save(dir, "chapter2_06")
 	# 7. Drag to aim: the same full pull now lands beside him.
+	# Put him back up first, so this frame shows a live target.
+	hits = 0
+	finished = false
+	end_card.visible = false
+	dummy.rotation_degrees = Vector3.ZERO
+	dummy.position = TARGET_POS
+	_update_readout()
 	aim_yaw = 7.0
 	aim_pitch = 2.0
 	_apply_aim()
 	draw = 1.0
 	_refresh_draw_bar()
 	_release()
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.12).timeout
 	await _save(dir, "chapter2_07")
 	get_tree().quit()
 

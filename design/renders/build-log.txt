@@ -18,130 +18,199 @@
 [arjuna]     /tmp/qbase/extracted/Universal Base Characters[Standard]/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Long.gltf
 [arjuna]     /tmp/qbase/extracted/Universal Base Characters[Standard]/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_SimpleParted.gltf
 [arjuna] importing /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf
-13:25:40 | INFO: Data are loaded, start creating Blender stuff
-13:25:40 | INFO: Blender create Mesh node Face
-13:25:40 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
-13:25:40 | INFO: Blender create Mesh node Face.001
-13:25:40 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
-13:25:40 | INFO: Blender create Mesh node Sphere.005_Retopology.004
-13:25:40 | INFO: glTF import finished in 0.09s
+13:34:38 | INFO: Data are loaded, start creating Blender stuff
+13:34:38 | INFO: Blender create Mesh node Face
+13:34:38 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+13:34:38 | INFO: Blender create Mesh node Face.001
+13:34:38 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+13:34:38 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+13:34:38 | INFO: glTF import finished in 0.09s
 [arjuna] armature: Armature bones: 65
 [arjuna] bones: ['root', 'pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head', 'clavicle_l', 'upperarm_l', 'lowerarm_l', 'hand_l', 'index_01_l', 'index_02_l', 'index_03_l', 'index_04_leaf_l', 'middle_01_l', 'middle_02_l', 'middle_03_l', 'middle_04_leaf_l', 'pinky_01_l', 'pinky_02_l', 'pinky_03_l', 'pinky_04_leaf_l', 'ring_01_l', 'ring_02_l', 'ring_03_l', 'ring_04_leaf_l', 'thumb_01_l', 'thumb_02_l', 'thumb_03_l', 'thumb_04_leaf_l', 'clavicle_r', 'upperarm_r', 'lowerarm_r', 'hand_r', 'index_01_r', 'index_02_r', 'index_03_r', 'index_04_leaf_r', 'middle_01_r', 'middle_02_r', 'middle_03_r', 'middle_04_leaf_r', 'pinky_01_r', 'pinky_02_r', 'pinky_03_r', 'pinky_04_leaf_r', 'ring_01_r', 'ring_02_r', 'ring_03_r', 'ring_04_leaf_r', 'thumb_01_r', 'thumb_02_r', 'thumb_03_r', 'thumb_04_leaf_r', 'thigh_l', 'calf_l', 'foot_l', 'ball_l', 'ball_leaf_l', 'thigh_r', 'calf_r', 'foot_r', 'ball_r', 'ball_leaf_r']
 [arjuna] meshes: [('Eyes', 556), ('SuperHero_Male', 7281)]
 [arjuna] body height: 1.81
 /home/runner/work/Game/Game/blender/build_arjuna.py:100: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m.use_nodes = True
-[arjuna] bow arm: upperarm_l lowerarm_l hand_l | draw arm: upperarm_r lowerarm_r hand_r
-[arjuna] posed hand hand_l armature-space: (0.571, -0.21, 1.288)
-[arjuna] posed hand hand_r armature-space: (-0.279, 0.037, 1.521)
-[arjuna] baked hand hand_l rest head: (0.571, -0.21, 1.288)
-[arjuna] baked hand hand_r rest head: (-0.279, 0.037, 1.521)
-[arjuna] pose baked into rest pose
-[arjuna] head centre: (0.0, 0.016, 1.641) head length: 0.14
-[arjuna] spine z: 1.072 neck z: 1.52 pelvis z: 0.949
-[arjuna] eye line z: 1.698 eye front y: -0.081 eye half-width: 0.049 head top: 1.81
-/home/runner/work/Game/Game/blender/build_arjuna.py:471: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+[arjuna] relaxed pose baked
+[arjuna] eye z 1.698 pelvis z 0.949 neck z 1.52 top 1.81
+/home/runner/work/Game/Game/blender/build_arjuna.py:503: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   world.use_nodes = True
-00:07.047  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v5_front.png'
-[arjuna] RENDERED arjuna_v5_front.png
-00:12.601  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v5_threequarter.png'
-[arjuna] RENDERED arjuna_v5_threequarter.png
-00:19.586  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v5_back.png'
-[arjuna] RENDERED arjuna_v5_back.png
-00:31.086  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v5_face_neutral.png'
-[arjuna] RENDERED arjuna_v5_face_neutral.png
-00:42.432  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v5_face_doubt.png'
-[arjuna] RENDERED arjuna_v5_face_doubt.png
-00:53.793  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v5_face_determination.png'
-[arjuna] RENDERED arjuna_v5_face_determination.png
-01:05.134  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v5_face_serenity.png'
-[arjuna] RENDERED arjuna_v5_face_serenity.png
-01:16.475  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v5_face_awe.png'
-[arjuna] RENDERED arjuna_v5_face_awe.png
+00:07.721  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v6_front.png'
+[arjuna] RENDERED arjuna_v6_front.png
+00:13.873  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v6_threequarter.png'
+[arjuna] RENDERED arjuna_v6_threequarter.png
+00:20.948  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v6_back.png'
+[arjuna] RENDERED arjuna_v6_back.png
+00:35.369  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v6_face_neutral.png'
+[arjuna] RENDERED arjuna_v6_face_neutral.png
+00:49.709  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v6_face_doubt.png'
+[arjuna] RENDERED arjuna_v6_face_doubt.png
+01:03.999  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v6_face_determination.png'
+[arjuna] RENDERED arjuna_v6_face_determination.png
+01:18.288  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v6_face_serenity.png'
+[arjuna] RENDERED arjuna_v6_face_serenity.png
+01:32.603  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v6_face_awe.png'
+[arjuna] RENDERED arjuna_v6_face_awe.png
 INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-13:26:56 | INFO: Starting glTF 2.0 export
-13:26:56 | INFO: Extracting primitive: Face.001
-13:26:56 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Sphere.005_Retopology.004
-13:26:56 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.012
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.013
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Torus
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Plane
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cylinder.003
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cylinder.004
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cylinder.005
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cylinder.006
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cylinder.007
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.002
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.004
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.006
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.008
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.010
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.001
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.003
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.005
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.007
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.009
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.011
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cylinder.002
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Sphere.002
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.014
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.015
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Torus.003
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Sphere.004
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cube.016
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Sphere.003
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Sphere.005
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Sphere
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Torus.001
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cylinder
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: BowString
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Gandiva
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Sphere.001
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Torus.002
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Extracting primitive: Cylinder.001
-13:26:56 | INFO: Primitives created: 1
-13:26:56 | INFO: Finished glTF 2.0 export in 0.19485211372375488 s
+13:36:10 | INFO: Starting glTF 2.0 export
+13:36:10 | INFO: Extracting primitive: Face.001
+13:36:10 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+13:36:10 | INFO: Primitives created: 1
+13:36:10 | INFO: Extracting primitive: Sphere.005_Retopology.004
+13:36:10 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.004
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.011
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.014
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.015
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.016
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.017
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.018
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.019
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.012
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.013
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.002
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.004
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.006
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.008
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.001
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.003
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.005
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.007
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.009
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.010
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.012
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.013
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.014
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.015
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.016
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: BowString
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Gandiva
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.001
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.002
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.003
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.011
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Sphere
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.026
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.027
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Sphere.001
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Sphere.002
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.021
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Sphere.004
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Sphere.003
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.028
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Sphere.005
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.001
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.002
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.003
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.013
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.015
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.016
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.004
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.014
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.005
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.006
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.007
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.008
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.017
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.019
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.020
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.009
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.018
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cylinder.010
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.020
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.021
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.005
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.006
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.007
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.024
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.011
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.022
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.023
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.008
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.009
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.010
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Cube.025
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Extracting primitive: Torus.012
+13:36:11 | INFO: Primitives created: 1
+13:36:11 | INFO: Finished glTF 2.0 export in 0.2554607391357422 s
 
-[arjuna] EXPORTED assets/characters/arjuna_v5.glb
+[arjuna] EXPORTED assets/characters/arjuna_v6.glb

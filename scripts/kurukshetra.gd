@@ -2,12 +2,13 @@ extends Node3D
 
 ## Kurukshetra plain: the first real world scene for the game.
 ## Dawn light, dry earth, two armies facing each other, banners and war chariots,
-## with Arjuna standing beside his chariot.
+## with Arjuna standing beside his chariot and the war camp behind the lines.
 ## Run with `-- --capture` to save review frames into res://captures (used by CI).
 
 const Terrain := preload("res://scripts/world/terrain.gd")
 const Armies := preload("res://scripts/world/armies.gd")
 const Chariot := preload("res://scripts/world/chariot.gd")
+const Camp := preload("res://scripts/world/camp.gd")
 
 const ARMY_Z := -55.0
 const HDRI := "res://assets/hdri/kiara_2_sunrise_1k.hdr"
@@ -22,6 +23,8 @@ func _ready() -> void:
 	Armies.build(self, Vector3(-30.0, 0, ARMY_Z), Color(0.18, 0.28, 0.52), Color(0.80, 0.64, 0.30), 12, 6, 1.6, 1.0)
 	Armies.build(self, Vector3(12.0, 0, ARMY_Z), Color(0.48, 0.15, 0.13), Color(0.82, 0.78, 0.70), 12, 6, 1.6, -1.0)
 	_build_banners()
+	Camp.build(self, Vector3(-7.0, 0, 34.0), Color(0.72, 0.62, 0.46), 1.0)
+	Camp.build(self, Vector3(15.0, 0, 33.0), Color(0.60, 0.29, 0.23), -1.0)
 	Chariot.build(self, Vector3(0, 0, 8.0), 8.0)
 	Chariot.build(self, Vector3(-40.0, 0, -38.0), -20.0)
 	_build_arjuna()
@@ -174,6 +177,7 @@ func _run_capture() -> void:
 		[Vector3(-2.0, 2.6, -14.0), Vector3(70.0, 14.0, -220.0)],  # toward the rising sun
 		[Vector3(2.0, 1.6, -2.0), Vector3(0, 1.1, 7.0)],  # chariot from the horses' side
 		[Vector3(3.4, 1.8, 12.9), Vector3(1.45, 1.15, 10.4)],  # Arjuna beside the chariot
+		[Vector3(2.0, 6.5, 52.0), Vector3(2.0, 1.2, 33.0)],  # the war camp behind the lines
 	]
 	for i in range(shots.size()):
 		cam.position = shots[i][0]

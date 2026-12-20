@@ -1,0 +1,47 @@
+name: Design Arjuna (Blender in the cloud)
+
+on:
+  push:
+    paths:
+      - "blender/**"
+      - ".github/workflows/design-arjuna.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  design:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Blender Python module (bpy) and its system libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxi6 libxxf86vm1 libxkbcommon0 libsm6 libgl1 libxfixes3 libxext6 > /dev/null
+          python -m pip install --upgrade pip
+          python -m pip install bpy==5.0.1
+
+      - name: Build Arjuna and render review images
+        run: python blender/build_arjuna.py
+
+      - name: Commit model and renders back to the branch
+        if: always()
+        run: |
+          git add design/renders assets/characters || true
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+          else
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git commit -m "Arjuna v4 procedural design: model and renders from build ${{ github.run_number }} [skip ci]"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi

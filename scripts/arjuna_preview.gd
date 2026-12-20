@@ -1,10 +1,10 @@
 extends Node3D
 
-## Preview of the Arjuna character model (assets/characters/arjuna_v7.glb).
+## Preview of the Arjuna character model (assets/characters/arjuna_v8.glb).
 ## If the model has animations, NEXT cycles through them. If it has none,
 ## the model turns slowly so every side can be checked.
 
-const MODEL_PATH := "res://assets/characters/arjuna_v7.glb"
+const MODEL_PATH := "res://assets/characters/arjuna_v8.glb"
 
 var model: Node3D
 var anim: AnimationPlayer
@@ -154,7 +154,7 @@ func _update_label() -> void:
 	var name_text := "static model (no animations yet)"
 	if not anim_names.is_empty():
 		name_text = anim_names[index]
-	label.text = "Arjuna v7 (preview)\n" + name_text
+	label.text = "Arjuna v8 (preview)\n" + name_text
 
 
 func _run_capture() -> void:

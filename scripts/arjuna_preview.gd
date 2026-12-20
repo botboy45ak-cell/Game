@@ -10,7 +10,6 @@ var anim_names: PackedStringArray = PackedStringArray()
 var index := 0
 var label: Label
 var cam: Camera3D
-var model_root: Node3D
 
 
 func _ready() -> void:
@@ -19,7 +18,6 @@ func _ready() -> void:
 	var packed := load(MODEL_PATH) as PackedScene
 	var model := packed.instantiate() as Node3D
 	add_child(model)
-	model_root = model
 	anim = _find_player(model)
 	_recolor(model)
 	if anim != null:
@@ -126,55 +124,19 @@ func _recolor(node: Node) -> void:
 		_recolor(child)
 
 
-func _find_skeleton(node: Node) -> Skeleton3D:
-	if node is Skeleton3D:
-		return node as Skeleton3D
-	for child in node.get_children():
-		var found := _find_skeleton(child)
-		if found != null:
-			return found
-	return null
-
-
-func _build_bow(model: Node3D) -> void:
-	# Bow held in the right hand: attached to the palm bone when it exists.
-	var bow_root := Node3D.new()
-	var skel := _find_skeleton(model)
-	if skel != null and skel.find_bone("Palm.R") != -1:
-		var ba := BoneAttachment3D.new()
-		ba.bone_name = "Palm.R"
-		skel.add_child(ba)
-		ba.add_child(bow_root)
-		# The bow inherits the model's fit scale through the skeleton; undo it so the bow is about 1 m.
-		bow_root.scale = Vector3.ONE / model.scale.x
-	else:
-		add_child(bow_root)
-		bow_root.position = Vector3(0.55, 1.0, 0.25)
-
+func _build_bow(_model: Node3D) -> void:
+	# Placeholder bow held in front of the character. It will be attached to the hand bone later.
+	var bow := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(0.05, 1.5, 0.05)
+	bow.mesh = box
+	bow.position = Vector3(0.55, 1.0, 0.25)
 	var gold := StandardMaterial3D.new()
 	gold.albedo_color = Color(0.85, 0.66, 0.25)
 	gold.metallic = 1.0
 	gold.roughness = 0.3
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color(0.25, 0.14, 0.07)
-	wood.roughness = 0.7
-
-	# Bow limb (curved-looking as two angled pieces) and the string.
-	bow_root.add_child(_bar(Vector3(0.0, 0.42, 0.0), Vector3(0.05, 0.6, 0.05), -0.25, wood))
-	bow_root.add_child(_bar(Vector3(0.0, -0.42, 0.0), Vector3(0.05, 0.6, 0.05), 0.25, wood))
-	bow_root.add_child(_bar(Vector3(0.0, 0.0, 0.0), Vector3(0.07, 0.12, 0.07), 0.0, gold))
-	bow_root.add_child(_bar(Vector3(-0.1, 0.0, 0.0), Vector3(0.01, 1.0, 0.01), 0.0, gold))
-
-
-func _bar(pos: Vector3, size: Vector3, rot_z: float, mat: Material) -> MeshInstance3D:
-	var mi := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = size
-	mi.mesh = box
-	mi.position = pos
-	mi.rotation.z = rot_z
-	mi.material_override = mat
-	return mi
+	bow.material_override = gold
+	add_child(bow)
 
 
 func _build_ui() -> void:
@@ -220,7 +182,7 @@ func _run_capture() -> void:
 	# Render-check mode (used by CI): saves one frame per animation, then quits.
 	var dir := ProjectSettings.globalize_path("res://captures")
 	DirAccess.make_dir_recursive_absolute(dir)
-	var box := _combined_aabb(model_root)
+	var box := _combined_aabb(get_child(get_child_count() - 1))
 	print("CAPTURE model aabb pos=", box.position, " size=", box.size)
 	var count := mini(anim_names.size(), 6)
 	for i in range(count):

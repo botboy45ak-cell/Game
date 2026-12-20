@@ -423,16 +423,16 @@ def build_face():
     mz = ez - 0.072
     mouth = shape("cube", "Mouth", (0, fy(mz) - 0.003, mz), (0.020, 0.005, 0.0045), m=M["lips"])
     attach(mouth, head_name)
-    bz = ez - 0.120
-    beard = shape("sphere", "Beard", (0, fy(bz) + 0.004, bz), (0.040, 0.026, 0.045), m=M["hair"])
+    bz = ez - 0.105
+    beard = shape("sphere", "Beard", (0, ey + 0.012, bz), (0.030, 0.010, 0.036), m=M["hair"])
     attach(beard, head_name)
     tilak = shape("sphere", "Tilak", (0, fy(ez + 0.058) - 0.002, ez + 0.058), (0.0075, 0.004, 0.0075), m=M["tilak"])
     attach(tilak, head_name)
-    cap = shape("sphere", "HairCap", (0, ey + 0.055, body_top - 0.075), (0.112, 0.120, 0.095), m=M["hair"])
+    cap = shape("sphere", "HairCap", (0, ey + 0.120, body_top - 0.030), (0.105, 0.125, 0.080), m=M["hair"])
     attach(cap, head_name)
-    knot = shape("sphere", "TopknotBun", (0, ey + 0.120, body_top - 0.005), (0.040, 0.040, 0.046), m=M["hair"])
+    knot = shape("sphere", "TopknotBun", (0, ey + 0.175, body_top - 0.025), (0.040, 0.040, 0.046), m=M["hair"])
     attach(knot, head_name)
-    band = shape("torus", "Circlet", (0, ey + 0.075, body_top - 0.060), (0.093, 0.098, 0.050), m=G)
+    band = shape("torus", "Circlet", (0, ey + 0.085, body_top - 0.020), (0.092, 0.098, 0.040), m=G)
     attach(band, head_name)
     return brow_objs, mouth, mz
 

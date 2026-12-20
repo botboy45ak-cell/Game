@@ -1,14 +1,14 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
-// Still lake water: slow ripples in the vertex, soft noise in the colour and a
+// Still lake water: slow ripples in the vertex, fine noise in the colour and a
 // shallow-angle sheen so the far water takes the sky's colour instead of a mirror.
 
-uniform vec3 deep_color : source_color = vec3(0.03, 0.09, 0.13);
-uniform vec3 shallow_color : source_color = vec3(0.08, 0.20, 0.23);
-uniform vec3 sheen_color : source_color = vec3(0.70, 0.66, 0.58);
+uniform vec3 deep_color : source_color = vec3(0.02, 0.07, 0.10);
+uniform vec3 shallow_color : source_color = vec3(0.05, 0.14, 0.17);
+uniform vec3 sheen_color : source_color = vec3(0.52, 0.58, 0.66);
 uniform float ripple = 0.04;
-uniform float sheen = 0.40;
+uniform float sheen = 0.28;
 
 varying vec3 world_pos;
 
@@ -34,20 +34,20 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 uv = world_pos.xz * 0.07;
+	vec2 uv = world_pos.xz * 0.55;
 	float n1 = noise(uv + vec2(TIME * 0.10, 0.0));
-	float n2 = noise(uv * 2.3 - vec2(0.0, TIME * 0.12));
+	float n2 = noise(uv * 3.1 - vec2(0.0, TIME * 0.12));
 	float w = n1 * 0.6 + n2 * 0.4;
 
 	float facing = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
 	float fres = pow(1.0 - facing, 2.5);
 
-	ALBEDO = mix(deep_color, shallow_color, w);
-	ROUGHNESS = mix(0.10, 0.38, w);
+	ALBEDO = mix(deep_color, shallow_color, w * 0.55);
+	ROUGHNESS = mix(0.14, 0.26, w);
 	METALLIC = 0.0;
-	SPECULAR = 0.55;
+	SPECULAR = 0.22;
 	EMISSION = sheen_color * fres * sheen;
 
-	vec3 tilt = vec3((n1 - 0.5) * 0.35, 0.0, (n2 - 0.5) * 0.35);
+	vec3 tilt = vec3((n1 - 0.5) * 0.16, 0.0, (n2 - 0.5) * 0.16);
 	NORMAL = normalize(NORMAL + tilt);
 }

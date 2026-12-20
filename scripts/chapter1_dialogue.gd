@@ -3,7 +3,7 @@ extends "res://scripts/kurukshetra.gd"
 ## Chapter 1: "The Song of Duty".
 ## A playable conversation between Krishna and Arjuna over the finished field.
 ## Three exchanges, three answers each. Every answer moves one focus stat:
-## duty, devotion or knowledge.
+## duty, devotion or knowledge. A tap moves the talk on unless the answers are up.
 ## Run with `-- --capture` to save review frames into res://captures.
 
 const EXCHANGES := [
@@ -230,6 +230,21 @@ func _process(delta: float) -> void:
 		return
 	stage_timer += delta
 	if stage_timer >= STAGE_TIME:
+		_advance()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if "--capture" in OS.get_cmdline_user_args():
+		return
+	var tapped := false
+	if event is InputEventScreenTouch:
+		tapped = event.pressed
+	elif event is InputEventMouseButton:
+		tapped = event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	if not tapped:
+		return
+	# A tap moves the talk on, unless the three answers are up.
+	if stage != "choice":
 		_advance()
 
 

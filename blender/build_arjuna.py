@@ -1,20 +1,20 @@
 """
-Arjuna v8: archer prince built on a CC0 rigged base body
+Arjuna v9: archer prince built on a CC0 rigged base body
 (Quaternius "Universal Base Characters" Standard kit, fetched and checksum-verified by CI).
 
 Pipeline (headless Blender via bpy, run in CI and locally):
   1. Import the base body (mesh + humanoid armature + original face/skin textures).
-  2. Slim the Superhero body toward a lean, athletic archer build (narrow waist and hips).
+  2. Slim the Superhero body toward a lean archer build.
   3. Pose the arms into a relaxed hanging pose and bake the pose into the rest pose,
      so the mesh and the skeleton are both relaxed (no T-pose).
   4. Build armor that FITS the real body surface: every plate is cut from a copy of
-     the body mesh, pushed off the skin by a gap, solidified, and edged with a steel
-     trim that follows the plate boundary. Weights are copied so the armor follows the rig.
-  5. Add shaped pieces (short kilt, layered tassets, tabard, bare shins with leather
-     straps, sandals, leather wraps, bow, quiver, topknot, hair locks).
+     the body mesh, pushed off the skin by a gap, solidified, and edged with a dull
+     steel trim that follows the plate boundary. Weights are copied so the armor
+     follows the rig. Fine engraved lotus petals and a sun disc decorate the plates.
+  5. Add shaped pieces (kilt, flat lapped tassets, tabard, bow, quiver, topknot, hair locks).
   6. Import the CC0 hair cap, beard and brows from the same kit.
-  7. Finalize proportions (legs a little longer), render review images.
-  8. Merge meshes by material, decimate, shrink the textures, export the GLB.
+  7. Lengthen the legs, merge meshes by material, shrink textures, render review images
+     and export assets/characters/arjuna_v9.glb.
 
 Coordinates: meters, Z up, feet at z=0, character faces -Y (camera side).
 """

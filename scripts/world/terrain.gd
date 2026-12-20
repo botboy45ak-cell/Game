@@ -48,9 +48,8 @@ static func _ground(parent: Node3D) -> void:
 
 static func _hills(parent: Node3D) -> void:
 	var rows := [
-		[150.0, Color(0.33, 0.27, 0.26), 22.0, 30.0],
-		[210.0, Color(0.42, 0.34, 0.31), 30.0, 40.0],
-		[280.0, Color(0.54, 0.42, 0.36), 40.0, 52.0],
+		[130.0, Color(0.30, 0.26, 0.25), 14.0, 26.0],
+		[185.0, Color(0.40, 0.34, 0.32), 20.0, 34.0],
 	]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 20261220
@@ -62,7 +61,7 @@ static func _hills(parent: Node3D) -> void:
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = col
 		mat.roughness = 1.0
-		for i in range(18):
+		for i in range(14):
 			var hill := MeshInstance3D.new()
 			var sphere := SphereMesh.new()
 			sphere.radius = 1.0

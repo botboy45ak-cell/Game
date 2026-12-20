@@ -1,4 +1,4 @@
-"""Arjuna v8 build module. Entry point: blender/build_arjuna.py."""
+"""Arjuna v9 build module. Entry point: blender/build_arjuna.py."""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,7 +11,7 @@ import traceback
 from mathutils import Euler, Matrix, Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
-VERSION = "v8"
+VERSION = "v9"
 QUICK = os.environ.get("QUICK") == "1"
 BASE_DIR = os.environ.get("BASE_DIR", "/tmp/qbase/extracted")
 OUT = os.environ.get("RENDER_OUT", "design/renders")
@@ -253,7 +253,7 @@ def pr_mat(name, color, rough=0.5, metal=0.0, coat=0.0, bump=0.0, bump_scale=40.
     b.inputs["Metallic"].default_value = metal
     try:
         b.inputs["Coat Weight"].default_value = coat
-        b.inputs["Coat Roughness"].default_value = 0.08
+        b.inputs["Coat Roughness"].default_value = 0.35
     except Exception:
         pass
     if bump > 0:
@@ -276,16 +276,16 @@ def pr_mat(name, color, rough=0.5, metal=0.0, coat=0.0, bump=0.0, bump_scale=40.
 
 
 M = {
-    "red": pr_mat("red_lacquer", (0.27, 0.010, 0.014), rough=0.33, coat=0.55, bump=0.10, bump_scale=38),
-    "red_dark": pr_mat("red_lacquer_dark", (0.17, 0.007, 0.010), rough=0.38, coat=0.45, bump=0.10, bump_scale=38),
-    "gold": pr_mat("steel_trim", (0.42, 0.44, 0.46), rough=0.42, metal=1.0, bump=0.035, bump_scale=45),
+    "red": pr_mat("red_lacquer", (0.27, 0.010, 0.014), rough=0.52, coat=0.12, bump=0.16, bump_scale=38),
+    "red_dark": pr_mat("red_lacquer_dark", (0.17, 0.007, 0.010), rough=0.56, coat=0.10, bump=0.16, bump_scale=38),
+    "gold": pr_mat("steel_trim", (0.34, 0.35, 0.36), rough=0.62, metal=0.85, bump=0.05, bump_scale=45),
     "leather": pr_mat("leather", (0.105, 0.052, 0.030), rough=0.62, bump=0.30, bump_scale=35),
     "leather_dark": pr_mat("leather_dark", (0.055, 0.032, 0.020), rough=0.66, bump=0.30, bump_scale=35),
     "cloth": pr_mat("cloth_dark", (0.045, 0.038, 0.040), rough=0.90, bump=0.45, bump_scale=180),
     "crimson_cloth": pr_mat("cloth_crimson", (0.30, 0.020, 0.025), rough=0.85, bump=0.45, bump_scale=180),
     "hair": pr_mat("hair", (0.018, 0.012, 0.010), rough=0.50, bump=0.25, bump_scale=90),
     "brow": pr_mat("brow_hair", (0.030, 0.020, 0.015), rough=0.62, bump=0.25, bump_scale=90),
-    "bow": pr_mat("bow_lacquer", (0.024, 0.020, 0.019), rough=0.34, coat=0.45, bump=0.12, bump_scale=55),
+    "bow": pr_mat("bow_lacquer", (0.024, 0.020, 0.019), rough=0.44, coat=0.20, bump=0.14, bump_scale=55),
     "string": pr_mat("bow_string", (0.70, 0.66, 0.56), rough=0.65),
     "wood": pr_mat("arrow_wood", (0.28, 0.16, 0.07), rough=0.6),
     "fletch_red": pr_mat("fletch_red", (0.30, 0.030, 0.035), rough=0.78),

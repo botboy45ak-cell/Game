@@ -61,6 +61,11 @@ jobs:
           mkdir -p captures
           timeout 300 xvfb-run -a godot --path . res://scenes/kurukshetra.tscn --rendering-method gl_compatibility -- --capture 2>&1 | tee captures/world-log.txt || true
           ls -la captures || true
+          if ! ls captures/world_*.png > /dev/null 2>&1; then
+            echo "NO FRAMES RENDERED"
+            tail -60 captures/world-log.txt
+            exit 1
+          fi
 
       - name: Commit world frames back to the branch
         if: always()

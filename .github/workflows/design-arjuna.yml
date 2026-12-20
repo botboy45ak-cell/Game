@@ -31,7 +31,11 @@ jobs:
           python -m pip install bpy==5.0.1
 
       - name: Build Arjuna and render review images
-        run: python blender/build_arjuna.py
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p design/renders
+          python -u blender/build_arjuna.py 2>&1 | tee design/renders/build-log.txt
 
       - name: Commit model and renders back to the branch
         if: always()

@@ -43,6 +43,16 @@ jobs:
           curl -fsSL -o assets/hdri/kiara_2_sunrise_1k.hdr https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kiara_2_sunrise_1k.hdr
           ls -la assets/textures assets/hdri
 
+      - name: Download CC0 nature models (Kenney Nature Kit)
+        run: |
+          mkdir -p assets/nature
+          curl -fsSL -o /tmp/nature.zip "https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/kenney_nature-kit.zip"
+          unzip -q -o /tmp/nature.zip -d /tmp/nature
+          for f in grass_large plant_bushSmall rock_smallA rock_smallB rock_smallC rock_smallD rock_largeA rock_largeB tree_simple; do
+            cp "/tmp/nature/Models/GLTF format/$f.glb" assets/nature/
+          done
+          ls -la assets/nature
+
       - name: Import project
         run: godot --headless --path . --import || true
 

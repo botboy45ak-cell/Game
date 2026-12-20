@@ -193,5 +193,17 @@ All visual choices below are original to this game.
   arm, leather wraps on the right); dark kilt with red tabard and red tassets; red greaves
   with leather straps; boots; topknot, hair cap, side locks, beard and brows; quiver with
   arrows and the recurve Gandiva bow carried on the back. The preview scene uses this model.
+- Arjuna v8 (assets/characters/arjuna_v8.glb, renders in design/renders/arjuna_v8_*.png):
+  leaner athletic build (narrow waist and hips, longer legs, thinner arms); steel trim on the
+  deep red lacquer plates; scalloped lapped breastplate rows; narrower two-lame pauldrons;
+  bare upper arms and bare shins with criss-cross leather straps; simple leather sandals with
+  thin soles; short dark cloth kilt ending mid-thigh, skinned to the body so it follows the
+  legs, with three lapped rows of red tassets on the front and sides and the pointed tabard;
+  red bracer with steel sun emblem on the left arm and leather wraps on the right; deeper
+  recurve Gandiva bow at the left side of the back with recurved tips, steel fittings and a
+  taut string; dark quiver with dark-fletched arrows over the left shoulder; topknot, hair
+  cap, long back hair, two loose strands by the ears, softer brows, beard and a slight smile.
+  The GLB is about 2.2 MB (parts merged by material and decimated, kit textures resized to
+  1024 px JPEG). The preview scene uses this model.
 - Not yet done: animation clips (idle, walk, draw bow), facial expression blendshapes,
   Krishna's model, and swapping the preview for the playable scene.

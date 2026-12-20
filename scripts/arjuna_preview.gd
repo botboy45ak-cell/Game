@@ -145,6 +145,8 @@ func _build_bow(model: Node3D) -> void:
 		ba.bone_name = "Palm.R"
 		skel.add_child(ba)
 		ba.add_child(bow_root)
+		# The bow inherits the model's fit scale through the skeleton; undo it so the bow is about 1 m.
+		bow_root.scale = Vector3.ONE / model.scale.x
 	else:
 		add_child(bow_root)
 		bow_root.position = Vector3(0.55, 1.0, 0.25)

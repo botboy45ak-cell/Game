@@ -406,5 +406,5 @@ def build_head():
 
 for nm, fn in (("torso", build_torso), ("belt and kilt", build_belt_and_kilt), ("legs", build_legs),
                ("arms", build_arms), ("back gear", build_back)):
-    step(nm, head := build_head)
+    step(nm, fn)
 step("head", build_head)

@@ -1,81 +1,18 @@
-# Kurukshetra game: full production plan (quality first)
+# Kurukshetra game production plan
 
-Repo: github.com/botboy45ak-cell/Game (public) | Branch: `arena/83d40965-game` | Engine: Godot 4.4, Android first.
-Owner: Anmol. Heavy Blender / Godot builds run on GitHub Actions (free for this public repo). The repo is the source of truth.
+Goal: a Godot 4.4 Android game, "Kurukshetra: The Bow and the Charioteer", a Mahabharata retelling with Arjuna as the player and Krishna as the guide. Milestone 1 is chapters 0 to 2.
 
-## 1. Quality bar (nothing is "done" unless it passes)
+## Lanes
 
-- Characters: side-by-side check against the approved concept art (`design/arjuna_v2.png`,
-  `design/krishna_v3.png`). No T-pose, no floating armor, no boxy blocks. Layered costume,
-  trim, emblems, face, hair, bow/quiver as in the concept. Checked on a real render.
-- Scenes/maps: checked on a real in-game screenshot (not a claim). Bright, clear, readable,
-  no missing pieces, no dark frames.
-- Gameplay: every milestone ships as an APK and is playable on Anmol's phone.
-- Assets: only CC0 or clearly licensed; add THIRD_PARTY_NOTICES entries.
-- One piece at a time, small enough to finish, commit, verify, move on.
+- Lane A: Arjuna model (Code chat "Arjuna character model v7"). v8 done and in the world. v9 polish running.
+- Lane B: Krishna (spec written: design/KRISHNA_SPEC.md). Build starts in a new Code chat as soon as the Arjuna chat is free (only one chat can run at a time).
+- Lane C: world scene (this loop): terrain, sky, armies, chariot, hero placement, review frames from CI.
+- Lane D: cast beyond Krishna (Bhishma, Karna, Duryodhana, Bhima, Abhimanyu, soldiers).
+- Lane E: gameplay (chapters 0 to 2, dialogue, bow, chariot driving).
 
-## 2. What exists (2026-12-20)
+## Status 2026-12-20 23:35 IST
 
-- Godot prototype "Ash and Lira" (old story code: main.gd, player.gd, enemy.gd, hud.gd).
-- Design docs: `design/GAME_DESIGN.md` (Kurukshetra story, 8 chapters), `design/CHARACTER_DESIGN.md` (cast, rig, expressions, movement).
-- Concept art: arjuna_v2/v3, krishna_v2/v3.
-- Arjuna model pipeline: `blender/build_arjuna.py` + `design-arjuna.yml` CI -> renders + GLB. v6 is bad; a Code chat is fixing it (Arjuna v7). Do NOT edit those two files while that chat runs.
-- APK CI: `android-apk.yml` builds `AshAndLira.apk` on every push to the branch.
-- Story decision: build the Mahabharata game described in the design docs (Arjuna + Krishna). The old Ash and Lira name/story is being replaced.
-
-## 3. Cast (in build order)
-
-1. Arjuna (player) - Code chat now.
-2. Krishna (guide): blue skin, dark wavy hair, peacock-feather crown, yellow silk dhoti with gold border, flower garland, armlets/necklace, flute.
-3. Bhishma (boss, ch.2): silver-white armor, white beard, bow, chariot.
-4. Karna (ch.5): gold armor, sun-banner, bow/spear.
-5. Duryodhana (ch.6): dark red/black mace armor.
-6. Bhima (ch.6 ally): heavy build, mace.
-7. Abhimanyu (ch.3): young, lighter armor.
-8. Common soldiers (Kaurava / Pandava ranks): low-poly, instanced for armies.
-Each: concept spec -> build script -> CI render check -> GLB in `assets/characters/`.
-
-## 4. Maps / scenes
-
-- Kurukshetra plain (dawn, noon, dusk): flat ground, dry grass, distant hills, two armies, banners, chariots, dust, sun as timer.
-- Pandava camp (chapter 0/1): tents, fires, chariots.
-- River / lake (ch.5 Karna wheel, ch.6 Duryodhana lake).
-- Chariot cockpit view (ch.4, ch.0 with Krishna).
-Order: plain first, then camp, then lake.
-
-## 5. Animations (shared humanoid rig)
-
-- Locomotion: idle, walk, run, sprint, strafe, turn, jump start/air/land.
-- Combat: 3-hit sword combo, heavy strike, block, dodge roll, hit, death; bow draw, hold, release, reload.
-- Krishna: flute, reins, teaching gesture, walk beside, blessing; divine float.
-- Expressions: doubt, determination, grief, anger, joy, serenity, awe (shape keys on face).
-- Plan: reuse CC0 Quaternius animations where possible, add Kimodo later if a GPU is available (not required).
-
-## 6. Milestone 1 slice (chapters 0-2)
-
-- Ch.0: walk-and-talk on the plain between the armies, camera control, Krishna dialogue.
-- Ch.1: Gita dialogue with 3 answers, camera sweeps, resolve beat.
-- Ch.2: Bhishma archery duel: hold to draw, aim, wind, release; Bhishma falls.
-- Shared: touch controls, HUD (health, arrow, sun timer), real APK.
-
-## 7. Lanes (parallel work, avoid file clashes)
-
-- Lane A (Code chat): Arjuna final v7. Do not touch build_arjuna.py / design-arjuna.yml while it runs.
-- Lane B: Krishna (spec -> build_krishna.py -> design-krishna.yml -> renders).
-- Lane C: world/maps (Godot scenes for plain/camp/lake + screenshot check workflow).
-- Lane D: cast beyond Krishna (Bhishma, Karna, others, soldiers).
-- Lane E: animations and expressions.
-- Lane F: chapter gameplay M1 (dialogue, archery duel, HUD).
-- Lane G: polish, audio, phone test, release.
-
-## 8. Work loop
-
-One piece at a time, small enough to finish in one go. Verify with a real render or screenshot, commit, then start the next piece.
-
-## 9. Status
-
-- [x] Plan committed to repo
-- [ ] Krishna: spec + build script + first CI render
-- [ ] World: Kurukshetra plain scene in Godot with screenshot check
-- [ ] Bhishma model
-- [ ] M1 gameplay loop
+- Arjuna v8: 2.21 MB GLB, red lacquer plates with steel trim, short kilt with tassets, bare shins with leather straps, sandals, topknot, beard, recurve bow and quiver on the back. Renders checked: design/renders/arjuna_v8_*.png. In the world scene beside the chariot: design/world/world_08.png.
+- Arjuna v9 (running): flatter tassets, engraved plates, diagonal quiver, wider hair, open-toed sandals, duller steel.
+- World: dry plain with Poly Haven ground and dawn HDRI, Kenney grass, rocks and trees in flat dry colours, low hills, fog blended horizon, two armies of the rigged CC0 base character in blue and red with spears, shields and helmets, two chariots with the CC0 Quaternius horse on the Walk clip, Arjuna v8 standing by the main chariot.
+- Next world tasks: bigger helmet that sits on the soldier's head (radius about 0.22 at y about 1.6), army grid 9x5 for phone speed, a better chariot body (the cart is still a plain box), then Krishna in the scene when his model lands.

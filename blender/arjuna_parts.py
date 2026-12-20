@@ -378,19 +378,18 @@ def build_head():
     attach(prim("torus", "TopknotWrap", HAIR, pos=(kx, ky + 0.002, kz + 0.034), R=0.035, r=0.012, seg=18),
            HEAD_BONE)
 
-    # Long hair falling down the back to the shoulder blades.
-    ypts = ((0.0, 0.078), (0.25, 0.104), (0.45, 0.124), (0.75, 0.130), (1.0, 0.112))
-
-    def hair_back(u, v):
-        half = 0.074 * (1.0 - 0.60 * v ** 2.4)
-        x = (u * 2 - 1) * half
-        z = 1.790 - v * (1.790 - 1.460)
-        bulge = 0.014 * (1.0 - (u * 2 - 1) ** 2)
-        y = interp(v, ypts) + bulge + 0.006 * math.sin(x * 60.0 + v * 4.0) * v
-        return Vector((x, y, z))
-
-    grid("BackHair", hair_back, 8, 10, HAIR, gap=0.0, thick=0.016, bind=HEAD_BONE, trim=False,
-         axis_fn=lambda c: Vector((0.0, 0.02, c.z)))
+    # Long hair falling down the back to the shoulder blades: overlapping tapered locks.
+    for k in range(-2, 3):
+        x0 = k * 0.022
+        long_ = 1.0 - 0.045 * abs(k)
+        pts = [(x0, 0.074, 1.800),
+               (x0 * 1.15 + 0.004, 0.098, 1.735),
+               (x0 * 1.25 - 0.004, 0.122, 1.650),
+               (x0 * 1.30 + 0.005, 0.132, 1.570),
+               (x0 * 1.25, 0.122, 1.500),
+               (x0 * 1.15 + 0.004, 0.112, 1.800 - (1.800 - 1.500) * long_ - 0.040 * long_)]
+        curve_tube(f"BackLock_{k}", pts, [0.7, 1.0, 1.05, 1.0, 0.8, 0.3], 0.022, HAIR, bind=HEAD_BONE,
+                   res=1, ures=3)
 
     # Side locks (thicker clump) and two loose thin strands falling by the ears.
     for sx in (-1.0, 1.0):

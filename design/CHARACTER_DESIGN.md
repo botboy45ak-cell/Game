@@ -205,5 +205,13 @@ All visual choices below are original to this game.
   cap, long back hair, two loose strands by the ears, softer brows, beard and a slight smile.
   The GLB is about 2.2 MB (parts merged by material and decimated, kit textures resized to
   1024 px JPEG). The preview scene uses this model.
+- Arjuna v9 (assets/characters/arjuna_v9.glb, renders in design/renders/arjuna_v9_*.png):
+  flatter, less glossy lacquer (no plastic shine); engraved lotus-petal lines on the breastplate,
+  pauldrons and tassets and a small steel sun disc on the chest; flat hanging tassets with
+  straight seams, chamfered square-ish lower corners and a slightly uneven lower edge, front
+  and sides only, narrower at the sides; the pointed tabard hangs close to the plates; the
+  quiver lies more diagonally across the back so the back hair shows; the back hair is three
+  wide locks that merge at the topknot root; open-toed sandals with bare toes and a strap over
+  the toes; duller steel trim. The GLB is about 2.3 MB. The preview scene uses this model.
 - Not yet done: animation clips (idle, walk, draw bow), facial expression blendshapes,
   Krishna's model, and swapping the preview for the playable scene.

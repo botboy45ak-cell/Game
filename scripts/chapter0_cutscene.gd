@@ -3,6 +3,7 @@ extends "res://scripts/kurukshetra.gd"
 ## Chapter 0 cutscene: "The Field Between Armies".
 ## Uses the finished Kurukshetra world and plays nine camera beats from
 ## design/CHAPTERS_0-2.md with their spoken line on screen.
+## A tap moves to the next beat; each beat also moves on by itself.
 ## Run with `-- --capture` to save one review frame per beat into res://captures.
 
 const SHOTS := [
@@ -18,6 +19,7 @@ const SHOTS := [
 ]
 
 var subtitle: Label
+var hint: Label
 var shot_index := 0
 var shot_timer := 0.0
 const SHOT_TIME := 3.0
@@ -78,15 +80,46 @@ func _build_subtitle() -> void:
 	subtitle.offset_bottom = -70.0
 	layer.add_child(subtitle)
 
+	hint = Label.new()
+	hint.text = "tap to continue"
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	hint.add_theme_font_size_override("font_size", 20)
+	hint.add_theme_color_override("font_color", Color(0.92, 0.86, 0.74, 0.8))
+	hint.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.03))
+	hint.add_theme_constant_override("outline_size", 6)
+	hint.anchor_left = 1.0
+	hint.anchor_right = 1.0
+	hint.offset_left = -300.0
+	hint.offset_right = -40.0
+	hint.offset_top = 30.0
+	hint.offset_bottom = 60.0
+	layer.add_child(hint)
+
 
 func _process(delta: float) -> void:
 	if "--capture" in OS.get_cmdline_user_args():
 		return
 	shot_timer += delta
 	if shot_timer >= SHOT_TIME and shot_index < SHOTS.size() - 1:
-		shot_timer = 0.0
-		shot_index += 1
-		_place_shot(shot_index)
+		_next_shot()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if "--capture" in OS.get_cmdline_user_args():
+		return
+	var tapped := false
+	if event is InputEventScreenTouch:
+		tapped = event.pressed
+	elif event is InputEventMouseButton:
+		tapped = event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	if tapped and shot_index < SHOTS.size() - 1:
+		_next_shot()
+
+
+func _next_shot() -> void:
+	shot_index += 1
+	shot_timer = 0.0
+	_place_shot(shot_index)
 
 
 func _run_capture() -> void:

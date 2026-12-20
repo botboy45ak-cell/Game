@@ -1,10 +1,12 @@
 extends Node3D
 
-## Preview of the hero base model. Tap NEXT to cycle through the animations.
+## Preview of the Arjuna character model (assets/characters/arjuna_v7.glb).
+## If the model has animations, NEXT cycles through them. If it has none,
+## the model turns slowly so every side can be checked.
 
-const MODEL_PATH := "res://assets/characters/base_human_knight.glb"
-const ARMOR_RED := Color(0.55, 0.07, 0.09)
+const MODEL_PATH := "res://assets/characters/arjuna_v7.glb"
 
+var model: Node3D
 var anim: AnimationPlayer
 var anim_names: PackedStringArray = PackedStringArray()
 var index := 0
@@ -16,19 +18,22 @@ func _ready() -> void:
 	_build_stage()
 
 	var packed := load(MODEL_PATH) as PackedScene
-	var model := packed.instantiate() as Node3D
+	model = packed.instantiate() as Node3D
 	add_child(model)
 	anim = _find_player(model)
-	_recolor(model)
 	if anim != null:
 		anim_names = anim.get_animation_list()
 		_play(0)
 
 	_fit_model(model)
-	_build_bow(model)
 	_build_ui()
 	if "--capture" in OS.get_cmdline_user_args():
 		_run_capture()
+
+
+func _process(delta: float) -> void:
+	if anim_names.is_empty() and model != null and not ("--capture" in OS.get_cmdline_user_args()):
+		model.rotate_y(delta * 0.6)
 
 
 func _build_stage() -> void:
@@ -67,18 +72,18 @@ func _build_stage() -> void:
 	cam.look_at(Vector3(0, 0.95, 0))
 
 
-func _fit_model(model: Node3D) -> void:
+func _fit_model(m: Node3D) -> void:
 	# Scale the model so it is about 1.85 units tall, stand it on the ground, and center it.
-	var box := _combined_aabb(model)
+	var box := _combined_aabb(m)
 	if box.size.y <= 0.001:
 		return
-	model.scale = Vector3.ONE * (1.85 / box.size.y)
-	box = _combined_aabb(model)
-	model.position.y -= box.position.y
-	box = _combined_aabb(model)
+	m.scale = Vector3.ONE * (1.85 / box.size.y)
+	box = _combined_aabb(m)
+	m.position.y -= box.position.y
+	box = _combined_aabb(m)
 	var c := box.get_center()
-	model.position.x -= c.x
-	model.position.z -= c.z
+	m.position.x -= c.x
+	m.position.z -= c.z
 
 
 func _combined_aabb(node: Node) -> AABB:
@@ -111,32 +116,6 @@ func _find_player(node: Node) -> AnimationPlayer:
 		if found != null:
 			return found
 	return null
-
-
-func _recolor(node: Node) -> void:
-	if node is MeshInstance3D:
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = ARMOR_RED
-		mat.roughness = 0.5
-		mat.metallic = 0.2
-		(node as MeshInstance3D).material_override = mat
-	for child in node.get_children():
-		_recolor(child)
-
-
-func _build_bow(_model: Node3D) -> void:
-	# Placeholder bow held in front of the character. It will be attached to the hand bone later.
-	var bow := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = Vector3(0.05, 1.5, 0.05)
-	bow.mesh = box
-	bow.position = Vector3(0.55, 1.0, 0.25)
-	var gold := StandardMaterial3D.new()
-	gold.albedo_color = Color(0.85, 0.66, 0.25)
-	gold.metallic = 1.0
-	gold.roughness = 0.3
-	bow.material_override = gold
-	add_child(bow)
 
 
 func _build_ui() -> void:
@@ -172,18 +151,30 @@ func _play(i: int) -> void:
 
 
 func _update_label() -> void:
-	var name_text := "no animations"
+	var name_text := "static model (no animations yet)"
 	if not anim_names.is_empty():
 		name_text = anim_names[index]
-	label.text = "Arjuna base model (preview)\n" + name_text
+	label.text = "Arjuna v7 (preview)\n" + name_text
 
 
 func _run_capture() -> void:
-	# Render-check mode (used by CI): saves one frame per animation, then quits.
+	# Render-check mode (used by CI): saves review frames, then quits.
 	var dir := ProjectSettings.globalize_path("res://captures")
 	DirAccess.make_dir_recursive_absolute(dir)
-	var box := _combined_aabb(get_child(get_child_count() - 1))
+	var box := _combined_aabb(model)
 	print("CAPTURE model aabb pos=", box.position, " size=", box.size)
+	if anim_names.is_empty():
+		# No animation clips: save three turntable frames instead.
+		for i in range(3):
+			model.rotation_degrees.y = i * 120.0
+			await get_tree().create_timer(0.6).timeout
+			await RenderingServer.frame_post_draw
+			var img := get_viewport().get_texture().get_image()
+			var file := "%s/frame_%02d.png" % [dir, i]
+			img.save_png(file)
+			print("CAPTURE saved ", file, " turn=", i * 120)
+		get_tree().quit()
+		return
 	var count := mini(anim_names.size(), 6)
 	for i in range(count):
 		index = i

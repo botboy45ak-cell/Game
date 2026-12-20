@@ -185,7 +185,13 @@ All visual choices below are original to this game.
 - Base: Quaternius "Knight" (CC0), humanoid rig, 31 joints, 12 animations.
 - Stored at assets/characters/base_human_knight.glb (see assets/characters/SOURCE.md).
 - Preview scene: scenes/arjuna_preview.tscn (set as the main scene for now).
-- Not yet done: Arjuna's costume (v2 design), the Gandiva bow attached to the hand bone,
-  facial expressions (this base has no blendshapes), and Krishna's model.
-- Expression option: use Blender's Python module (bpy, available on PyPI) in CI to add
-  shape keys, then export the GLB. Not built yet.
+- Superseded for the Arjuna character by the Universal Base Characters kit (CC0), slimmed
+  and posed in blender/build_arjuna.py. See THIRD_PARTY_NOTICES.md.
+- Arjuna v7 (assets/characters/arjuna_v7.glb, renders in design/renders/arjuna_v7_*.png):
+  relaxed standing pose baked into the rest pose; armor cut from the body surface with gold
+  piping (gorget, layered breastplate, pauldrons, belt, bracers with sun emblem on the left
+  arm, leather wraps on the right); dark kilt with red tabard and red tassets; red greaves
+  with leather straps; boots; topknot, hair cap, side locks, beard and brows; quiver with
+  arrows and the recurve Gandiva bow carried on the back. The preview scene uses this model.
+- Not yet done: animation clips (idle, walk, draw bow), facial expression blendshapes,
+  Krishna's model, and swapping the preview for the playable scene.

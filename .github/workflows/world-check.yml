@@ -1,0 +1,67 @@
+name: World check (Kurukshetra plain)
+
+on:
+  push:
+    paths:
+      - "scripts/kurukshetra.gd"
+      - "scenes/kurukshetra.tscn"
+      - ".github/workflows/world-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.4.1"
+
+jobs:
+  capture:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Install Godot engine
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip -d "$HOME/godot-bin"
+          mv "$HOME/godot-bin/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "$HOME/godot-bin/godot"
+          chmod +x "$HOME/godot-bin/godot"
+          echo "$HOME/godot-bin" >> "$GITHUB_PATH"
+
+      - name: Install virtual display and GL libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0 libasound2 libfontconfig1 > /dev/null
+
+      - name: Import project
+        run: godot --headless --path . --import || true
+
+      - name: Render world review frames
+        run: |
+          mkdir -p captures
+          timeout 300 xvfb-run -a godot --path . res://scenes/kurukshetra.tscn --rendering-method gl_compatibility -- --capture 2>&1 | tee captures/world-log.txt || true
+          ls -la captures || true
+
+      - name: Commit world frames back to the branch
+        if: always()
+        run: |
+          if ls captures/world_*.png > /dev/null 2>&1; then
+            mkdir -p design/world
+            cp captures/world_*.png design/world/
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add design/world
+            git commit -m "Render Kurukshetra world frames from build ${{ github.run_number }} [skip ci]"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi
+
+      - name: Upload world frames
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-frames
+          path: captures/
+          if-no-files-found: ignore
+          retention-days: 14

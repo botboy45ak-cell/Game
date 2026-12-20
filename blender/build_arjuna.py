@@ -313,10 +313,10 @@ def render(name, w, h):
 
 
 def set_keys(mouth_vals, brow_vals):
-    for k, v in brows.data.shape_keys.key_blocks.items():
+    for k in brows.data.shape_keys.key_blocks:
         if k.name != "Basis":
             k.value = brow_vals.get(k.name, 0.0)
-    for k, v in mouth.data.shape_keys.key_blocks.items():
+    for k in mouth.data.shape_keys.key_blocks:
         if k.name != "Basis":
             k.value = mouth_vals.get(k.name, 0.0)
 

@@ -6,7 +6,7 @@ extends RefCounted
 ## If that file is missing, a simple primitive horse is built instead.
 
 const HORSE_PATH := "res://assets/animals/horse.glb"
-const HORSE_SCALE := 0.34
+const HORSE_SCALE := 0.28
 
 
 static func build(parent: Node3D, base: Vector3, rot_deg: float = 8.0) -> Node3D:
@@ -44,12 +44,12 @@ static func build(parent: Node3D, base: Vector3, rot_deg: float = 8.0) -> Node3D
 		_wheel(root, Vector3(x, 0.68, 0.2), wood, gold)
 
 	# Shaft and yoke toward the horses.
-	_box(root, Vector3(0.10, 0.10, 3.6), Vector3(0, 0.98, -3.0), wood)
-	_box(root, Vector3(1.5, 0.10, 0.10), Vector3(0, 0.98, -4.7), gold)
+	_box(root, Vector3(0.10, 0.10, 4.4), Vector3(0, 0.98, -3.1), wood)
+	_box(root, Vector3(1.4, 0.10, 0.10), Vector3(0, 0.98, -5.2), gold)
 
-	# Two horses.
-	_horse(root, Vector3(-0.70, 0, -5.9), horse_mat, dark)
-	_horse(root, Vector3(0.70, 0, -5.9), horse_mat, dark)
+	# Two horses, scaled to the cart and standing at the end of the shaft.
+	_horse(root, Vector3(-0.62, 0, -5.3), horse_mat, dark)
+	_horse(root, Vector3(0.62, 0, -5.3), horse_mat, dark)
 
 	# Royal parasol.
 	var pole := MeshInstance3D.new()

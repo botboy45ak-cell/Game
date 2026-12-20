@@ -4,6 +4,8 @@ extends "res://scripts/kurukshetra.gd"
 ## A dummy stands on the field. The player holds to draw, aims with the view,
 ## and releases. Wind pushes the arrow sideways, so the shot is read before it
 ## leaves the bow. Run with `-- --capture` to save review frames into res://captures.
+## The first-person bow and hands are left out on purpose: the real ones come with
+## Arjuna's arm rig, and a stand-in mesh read worse than an empty frame.
 
 const TARGET_POS := Vector3(0.0, 1.0, -16.0)
 const TARGET_RADIUS := 1.1
@@ -33,7 +35,6 @@ func _ready() -> void:
 	arrow_root = Node3D.new()
 	add_child(arrow_root)
 	_build_camera()
-	_build_bow()
 	_build_hud()
 	if "--capture" in OS.get_cmdline_user_args():
 		_run_capture()
@@ -50,63 +51,6 @@ func _build_camera() -> void:
 	cam.current = true
 	cam.position = Vector3(0.0, 1.7, 2.0)
 	cam.look_at(TARGET_POS)
-
-
-func _build_bow() -> void:
-	# First-person bow: two limbs, a grip and the string, held in the lower right.
-	var bow := Node3D.new()
-	cam.add_child(bow)
-	bow.position = Vector3(0.62, -0.34, -1.05)
-	bow.rotation_degrees = Vector3(0.0, -22.0, 14.0)
-	bow.scale = Vector3(0.85, 0.85, 0.85)
-
-	var limb_mat := StandardMaterial3D.new()
-	limb_mat.albedo_color = Color(0.42, 0.28, 0.15)
-	limb_mat.roughness = 0.55
-
-	var upper := MeshInstance3D.new()
-	var upper_mesh := CylinderMesh.new()
-	upper_mesh.top_radius = 0.012
-	upper_mesh.bottom_radius = 0.016
-	upper_mesh.height = 0.52
-	upper.mesh = upper_mesh
-	upper.material_override = limb_mat
-	upper.position = Vector3(0.0, 0.26, 0.0)
-	upper.rotation_degrees = Vector3(0.0, 0.0, 9.0)
-	bow.add_child(upper)
-
-	var lower := MeshInstance3D.new()
-	var lower_mesh := CylinderMesh.new()
-	lower_mesh.top_radius = 0.016
-	lower_mesh.bottom_radius = 0.012
-	lower_mesh.height = 0.52
-	lower.mesh = lower_mesh
-	lower.material_override = limb_mat
-	lower.position = Vector3(0.0, -0.26, 0.0)
-	lower.rotation_degrees = Vector3(0.0, 0.0, -9.0)
-	bow.add_child(lower)
-
-	var string := MeshInstance3D.new()
-	var string_mesh := CylinderMesh.new()
-	string_mesh.top_radius = 0.003
-	string_mesh.bottom_radius = 0.003
-	string_mesh.height = 1.02
-	string.mesh = string_mesh
-	var string_mat := StandardMaterial3D.new()
-	string_mat.albedo_color = Color(0.90, 0.86, 0.76)
-	string.material_override = string_mat
-	string.position = Vector3(-0.10, 0.0, 0.0)
-	bow.add_child(string)
-
-	var hand := MeshInstance3D.new()
-	var hand_mesh := BoxMesh.new()
-	hand_mesh.size = Vector3(0.10, 0.13, 0.08)
-	hand.mesh = hand_mesh
-	var skin := StandardMaterial3D.new()
-	skin.albedo_color = Color(0.55, 0.38, 0.26)
-	hand.material_override = skin
-	hand.position = Vector3(0.0, -0.02, 0.04)
-	bow.add_child(hand)
 
 
 func _build_dummy() -> void:
@@ -284,7 +228,7 @@ func _spawn_arrow(shot_draw: float) -> void:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.82, 0.74, 0.55)
 	arrow.material_override = mat
-	var start := cam.global_transform * Vector3(0.30, -0.14, -1.00)
+	var start := cam.global_transform * Vector3(0.26, -0.12, -1.00)
 	var point := _aim_point(shot_draw)
 	arrow.position = start
 	arrow_root.add_child(arrow)

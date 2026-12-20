@@ -1,18 +1,20 @@
 """
-Arjuna v7: archer prince built on a CC0 rigged base body
+Arjuna v8: archer prince built on a CC0 rigged base body
 (Quaternius "Universal Base Characters" Standard kit, fetched and checksum-verified by CI).
 
 Pipeline (headless Blender via bpy, run in CI and locally):
   1. Import the base body (mesh + humanoid armature + original face/skin textures).
-  2. Slim the Superhero body toward a lean archer build.
+  2. Slim the Superhero body toward a lean, athletic archer build (narrow waist and hips).
   3. Pose the arms into a relaxed hanging pose and bake the pose into the rest pose,
      so the mesh and the skeleton are both relaxed (no T-pose).
   4. Build armor that FITS the real body surface: every plate is cut from a copy of
-     the body mesh, pushed off the skin by a gap, solidified, and edged with a gold
+     the body mesh, pushed off the skin by a gap, solidified, and edged with a steel
      trim that follows the plate boundary. Weights are copied so the armor follows the rig.
-  5. Add shaped pieces (kilt, tassets, tabard, bow, quiver, topknot, hair locks).
+  5. Add shaped pieces (short kilt, layered tassets, tabard, bare shins with leather
+     straps, sandals, leather wraps, bow, quiver, topknot, hair locks).
   6. Import the CC0 hair cap, beard and brows from the same kit.
-  7. Render review images and export assets/characters/arjuna_v7.glb.
+  7. Finalize proportions (legs a little longer), render review images.
+  8. Merge meshes by material, decimate, shrink the textures, export the GLB.
 
 Coordinates: meters, Z up, feet at z=0, character faces -Y (camera side).
 """
@@ -25,6 +27,10 @@ from arjuna_core import _bvh, _kd  # noqa: F401
 from arjuna_kit import *  # noqa: F401,F403
 from arjuna_parts import *  # noqa: F401,F403
 from arjuna_parts import build_torso, build_belt_and_kilt, build_legs, build_arms, build_back, build_head  # noqa: F401
+from arjuna_export import finalize, merge_and_simplify, shrink_images, export_model  # noqa: F401
+
+# ---------------------------------------------------------------- final proportions
+step("finalize", finalize)
 
 # ---------------------------------------------------------------- lighting, world, camera
 world = bpy.data.worlds.new("World")
@@ -93,18 +99,18 @@ gr = mesh_obj("GroundPlane", [(-6, -6, -0.011), (6, -6, -0.011), (6, 6, -0.011),
               M["ground"])
 
 W, H = (360, 500) if QUICK else (720, 1000)
-cz = 0.95
-look((0, -3.9, cz + 0.10), (0, 0, cz), 52)
+cz = 0.99
+look((0, -3.25, cz + 0.08), (0, 0, cz), 52)
 render(f"arjuna_{VERSION}_front.png", W, H)
-look((2.4, -3.0, cz + 0.35), (0, 0, cz), 52)
+look((2.05, -2.55, cz + 0.30), (0, 0, cz), 52)
 render(f"arjuna_{VERSION}_threequarter.png", W, H)
-look((0, 3.8, cz + 0.15), (0, 0, cz), 52)
+look((0, 3.20, cz + 0.12), (0, 0, cz), 52)
 render(f"arjuna_{VERSION}_back.png", W, H)
-look((-3.8, -0.6, cz + 0.10), (0, 0, cz), 52)
+look((-3.20, -0.55, cz + 0.08), (0, 0, cz), 52)
 render(f"arjuna_{VERSION}_side.png", W, H)
 FW = 400 if QUICK else 760
 head_c = max(v.co.z for v in body.data.vertices)
-look((0.55, -1.15, head_c - 0.12), (0, -0.02, head_c - 0.15), 85)
+look((0.50, -1.10, head_c - 0.13), (0, -0.02, head_c - 0.16), 85)
 render(f"arjuna_{VERSION}_face.png", FW, FW)
 
 # ---------------------------------------------------------------- export (without the ground plane)
@@ -112,11 +118,6 @@ bpy.data.objects.remove(gr, do_unlink=True)
 for o in list(scene.objects):
     if o.type == "LIGHT" or o.type == "CAMERA":
         bpy.data.objects.remove(o, do_unlink=True)
-bpy.ops.object.select_all(action="DESELECT")
-for o in scene.objects:
-    o.select_set(True)
-bpy.context.view_layer.objects.active = arm
-bpy.ops.export_scene.gltf(filepath=os.path.abspath(GLB), export_format="GLB", use_selection=True,
-                          export_morph=False, export_skins=True, export_animations=False,
-                          export_image_format="AUTO")
-log("EXPORTED", GLB)
+step("merge", merge_and_simplify)
+step("textures", shrink_images)
+step("export", export_model, GLB)

@@ -2,6 +2,11 @@ extends RefCounted
 
 ## Builds the war chariot with its two horses and parasol.
 ## Kept in its own file so the chariot can be improved without touching the whole world scene.
+## The horses are the CC0 Quaternius "Horse" model (assets/animals/horse.glb, fetched by CI).
+## If that file is missing, a simple primitive horse is built instead.
+
+const HORSE_PATH := "res://assets/animals/horse.glb"
+const HORSE_SCALE := 0.34
 
 
 static func build(parent: Node3D, base: Vector3, rot_deg: float = 8.0) -> Node3D:
@@ -43,8 +48,8 @@ static func build(parent: Node3D, base: Vector3, rot_deg: float = 8.0) -> Node3D
 	_box(root, Vector3(1.5, 0.10, 0.10), Vector3(0, 0.98, -4.7), gold)
 
 	# Two horses.
-	_horse(root, Vector3(-0.55, 0, -5.2), horse_mat, dark)
-	_horse(root, Vector3(0.55, 0, -5.2), horse_mat, dark)
+	_horse(root, Vector3(-0.70, 0, -5.9), horse_mat, dark)
+	_horse(root, Vector3(0.70, 0, -5.9), horse_mat, dark)
 
 	# Royal parasol.
 	var pole := MeshInstance3D.new()
@@ -110,6 +115,31 @@ static func _wheel(root: Node3D, pos: Vector3, wood: StandardMaterial3D, gold: S
 
 
 static func _horse(root: Node3D, pos: Vector3, mat: StandardMaterial3D, dark: StandardMaterial3D) -> void:
+	if ResourceLoader.exists(HORSE_PATH):
+		var packed := load(HORSE_PATH) as PackedScene
+		if packed != null:
+			var horse := packed.instantiate() as Node3D
+			if horse != null:
+				# The model faces +Z and is about 6.9 units tall; the chariot faces -Z.
+				horse.position = pos
+				horse.rotation_degrees = Vector3(0, 180, 0)
+				horse.scale = Vector3(HORSE_SCALE, HORSE_SCALE, HORSE_SCALE)
+				root.add_child(horse)
+				var ap := horse.find_child("AnimationPlayer", true, false) as AnimationPlayer
+				if ap != null:
+					for want in ["Walk", "Run", "Idle"]:
+						if ap.has_animation(want):
+							var anim := ap.get_animation(want)
+							if anim != null:
+								anim.loop_mode = Animation.LOOP_LINEAR
+								ap.play(want)
+								ap.seek(randf() * anim.length, true)
+							break
+				return
+	_primitive_horse(root, pos, mat, dark)
+
+
+static func _primitive_horse(root: Node3D, pos: Vector3, mat: StandardMaterial3D, dark: StandardMaterial3D) -> void:
 	# Barrel of the body, lying along Z.
 	var body := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()

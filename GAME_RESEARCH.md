@@ -99,3 +99,19 @@ Source notes: Unity terms from unity.com's official editor terms page. Unreal ro
 1. Do you have a PC that can run Unity 6 (8 GB RAM minimum, 16 GB better, and a dedicated graphics card)?
 2. Your phone's model and Android version, so we can set the target quality.
 3. Do you accept "very high-end for a phone" instead of PC-level photorealism?
+
+## H. Decision update (2026-12-20): Godot 4.4 with cloud APK builds
+
+Section G recommended Unity. That is superseded for this project because:
+- Unity's cloud builds (GameCI) need a Unity Personal license file, which must be created in Unity Hub on a computer. The user has only a phone.
+- Godot 4.4 is MIT-licensed and free. GitHub Actions can download the engine and export a debug APK with no secrets.
+- The build runs on GitHub's servers and publishes the APK to a public Release page that opens in a phone browser.
+
+Verified in this project:
+- Workflow `.github/workflows/android-apk.yml` runs on each push to `main` or `arena/**`.
+- Latest successful build: release `build-2`, APK `AshAndLira.apk` (about 27 MB).
+- The APK has not yet been tested on a real phone. Runtime bugs are possible.
+
+NVIDIA Kimodo (text-to-motion) was reviewed but is not used yet. It needs an NVIDIA GPU with about 17 GB of VRAM, or a CPU text encoder with under 3 GB. It also needs a Hugging Face token and access to a gated Llama model. Use it later on a GPU machine or cloud GPU, if available.
+
+Realistic visual target on a phone with Godot: stylized, high-end lighting and effects. It is not PC-level photorealism.

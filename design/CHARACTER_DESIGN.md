@@ -213,5 +213,28 @@ All visual choices below are original to this game.
   quiver lies more diagonally across the back so the back hair shows; the back hair is three
   wide locks that merge at the topknot root; open-toed sandals with bare toes and a strap over
   the toes; duller steel trim. The GLB is about 2.3 MB. The preview scene uses this model.
+- Krishna v1 (assets/characters/krishna_v1.glb, renders in design/renders/krishna_v1_*.png):
+  built by `blender/build_krishna.py` (modules `krishna_core.py`, `krishna_kit.py`,
+  `krishna_fit.py`, `krishna_parts.py`, `krishna_export.py`; CI workflow
+  `.github/workflows/design-krishna.yml`). Base body: the same CC0 Quaternius Universal
+  Base Characters Standard kit as Arjuna; the kit has no `Regular_Male`, so the
+  `Superhero_Male` body is used and slimmed further toward a lean build. Deep-blue skin
+  (the painted skin map recoloured, slightly glossy), calm face with a gentle closed smile,
+  lifted cheeks, larger eyes with cool white sclera and dark brown iris, soft arched dark
+  brows, thin white tilak with a red dot. Long dark wavy hair (kit cap plus wavy side,
+  cheek and back locks falling to the shoulder blades) under a tall gold kirita crown with
+  stepped tapering tiers, gold rims, bead row, a front crest with green and red gems and a
+  finial, and a fan of six peacock feathers with layered eye spots behind it. Saffron silk
+  dhoti with a pleated front panel and gold hem border, saffron angavastram draped over the
+  left shoulder and hanging down the back with gold borders, gold waist belt with beads and
+  a green-gem medallion, bamboo flute with gold bands and a red tassel tucked at the waist
+  sash, white and orange marigold garland with green leaves, gold necklace with green-gem
+  pendant, armlets, stacked bracelets, anklets and earrings, and brown sandals with gold
+  straps. Pose: right arm forward with a loose grip as if on the reins, left arm relaxed
+  beside the hip; the pose is baked into the rest pose. Size: GLB height about 2.04 m to
+  the feather tips (body about 1.84 m, same as Arjuna's head height), file about 3.0 MB
+  (parts merged by material and decimated, kit textures resized to 1024 px JPEG). Skinned to
+  the same 65-bone humanoid armature as Arjuna. Preview script:
+  `scripts/krishna_preview.gd`. No animation clips yet; no facial blendshapes yet.
 - Not yet done: animation clips (idle, walk, draw bow), facial expression blendshapes,
-  Krishna's model, and swapping the preview for the playable scene.
+  and swapping the preview for the playable scene.

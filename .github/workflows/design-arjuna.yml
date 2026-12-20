@@ -30,7 +30,27 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install bpy==5.0.1
 
+      - name: Fetch CC0 base body (Quaternius Universal Base Characters, checksum-pinned)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p /tmp/qbase && cd /tmp/qbase
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            if gh release download packs-2 -R WaviestSun/atelier-packs -p "Universal-Base-Characters-Standard.zip" --clobber; then ok=1; break; fi
+            sleep 8
+          done
+          test "$ok" = 1
+          echo "fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40  Universal-Base-Characters-Standard.zip" | sha256sum -c -
+          unzip -q Universal-Base-Characters-Standard.zip -d extracted
+          find extracted -iname "*.gltf" > list.txt
+          cat list.txt
+
       - name: Build Arjuna and render review images
+        env:
+          BASE_DIR: /tmp/qbase/extracted
         shell: bash
         run: |
           set -o pipefail

@@ -1,52 +1,123 @@
 """
-Procedural design model of Arjuna (stylized), built with Blender's Python API (bpy).
-Runs headless in the cloud build. Writes:
-  - assets/characters/arjuna_v4.glb  (model, with face shape keys)
-  - design/renders/arjuna_v4_*.png    (review renders: 3 full views + 5 expression close-ups)
-Coordinates: meters, Z up, feet at z=0, character faces -Y.
+Arjuna v5: archer prince built on a CC0 rigged base body (Quaternius Universal Base
+Characters, Standard, fetched and checksum-verified by the CI workflow).
+
+Pipeline (headless Blender via bpy, in CI):
+  1. Import the base glTF (mesh + humanoid armature).
+  2. Pose both arms for the bow stance and bake the pose into the rest pose.
+  3. Bind rigid armor, cloth, quiver, and the Gandiva bow to bones (they follow the rig).
+  4. Add expression shape keys to the brow, eye and mouth parts (blend-shape morph targets).
+  5. Render review images and export assets/characters/arjuna_v5.glb.
+
+Each optional section runs in its own step() so a failure is logged and the model still exports.
+Coordinates: meters, Z up, feet at z=0, character faces -Y (camera side).
 """
 import bpy
+import glob
 import math
 import os
-from mathutils import Vector
+import traceback
+from mathutils import Matrix, Quaternion, Vector
 
 QUICK = os.environ.get("QUICK") == "1"
+BASE_DIR = os.environ.get("BASE_DIR", "/tmp/qbase/extracted")
 OUT = "design/renders"
-GLB = "assets/characters/arjuna_v4.glb"
+GLB = "assets/characters/arjuna_v5.glb"
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(os.path.dirname(GLB), exist_ok=True)
+
+
+def log(*a):
+    print("[arjuna]", *a, flush=True)
+
+
+def step(name, fn, *args):
+    try:
+        return fn(*args)
+    except Exception:
+        log("STEP FAILED:", name)
+        traceback.print_exc()
+        return None
+
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def mat(name, color, rough=0.5, metal=0.0, emit=0.0):
+# ---------------------------------------------------------------- base model
+def find_gltf():
+    cands = sorted(glob.glob(os.path.join(BASE_DIR, "**", "*.gltf"), recursive=True))
+    log("gltf files found:", len(cands))
+    for c in cands[:60]:
+        log("   ", c)
+    for key in ("Regular_Male_FullBody", "Superhero_Male_FullBody"):
+        for c in cands:
+            if key in os.path.basename(c):
+                return c
+    if cands:
+        return cands[0]
+    raise SystemExit("no base model found under " + BASE_DIR)
+
+
+base_path = find_gltf()
+log("importing", base_path)
+bpy.ops.import_scene.gltf(filepath=base_path)
+scene_objs = list(bpy.context.scene.objects)
+arm = next(o for o in scene_objs if o.type == "ARMATURE")
+bodies = [o for o in scene_objs if o.type == "MESH"]
+for o in list(bodies):
+    if "brow" in o.name.lower():  # we model our own brows for expressions
+        bpy.data.objects.remove(o, do_unlink=True)
+        bodies.remove(o)
+log("armature:", arm.name, "bones:", len(arm.data.bones))
+log("bones:", [b.name for b in arm.data.bones])
+log("meshes:", [(o.name, len(o.data.vertices)) for o in bodies])
+
+bpy.ops.object.select_all(action="DESELECT")
+for o in scene_objs:
+    o.select_set(True)
+bpy.context.view_layer.objects.active = arm
+bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+top = max((o.matrix_world @ v.co).z for o in bodies for v in o.data.vertices)
+log("body height:", round(top, 3))
+
+
+def bn(name):
+    """Bone lookup: exact (case-insensitive) name first, then substring."""
+    for b in arm.data.bones:
+        if b.name.lower() == name:
+            return b
+    for b in arm.data.bones:
+        if name in b.name.lower():
+            return b
+    return None
+
+
+# ---------------------------------------------------------------- materials
+def new_mat(name, color, rough=0.5, metal=0.0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (color[0], color[1], color[2], 1.0)
     b.inputs["Roughness"].default_value = rough
     b.inputs["Metallic"].default_value = metal
-    if emit > 0:
-        b.inputs["Emission Color"].default_value = (color[0], color[1], color[2], 1.0)
-        b.inputs["Emission Strength"].default_value = emit
     return m
 
 
 M = {
-    "skin": mat("skin", (0.80, 0.55, 0.40), 0.55),
-    "hair": mat("hair", (0.03, 0.025, 0.02), 0.45),
-    "red": mat("red_lacquer", (0.58, 0.03, 0.04), 0.28),
-    "gold": mat("gold", (1.0, 0.74, 0.28), 0.22, 1.0),
-    "cloth": mat("cloth_dark", (0.09, 0.07, 0.08), 0.85),
-    "crimson": mat("cloth_crimson", (0.45, 0.04, 0.05), 0.8),
-    "leather": mat("leather", (0.22, 0.12, 0.06), 0.6),
-    "wood": mat("bow_wood", (0.28, 0.14, 0.06), 0.55),
-    "string": mat("string", (0.85, 0.82, 0.75), 0.6),
-    "white": mat("eye_white", (0.9, 0.88, 0.84), 0.3),
-    "iris": mat("iris", (0.05, 0.03, 0.02), 0.2),
-    "lips": mat("lips", (0.45, 0.16, 0.12), 0.5),
-    "tilak": mat("tilak", (0.75, 0.02, 0.02), 0.4),
-    "ground": mat("ground", (0.36, 0.31, 0.25), 0.95),
+    "skin": new_mat("skin", (0.80, 0.55, 0.40), 0.55),
+    "hair": new_mat("hair", (0.03, 0.025, 0.02), 0.45),
+    "red": new_mat("red_lacquer", (0.58, 0.03, 0.04), 0.28),
+    "gold": new_mat("gold", (1.0, 0.74, 0.28), 0.22, 1.0),
+    "cloth": new_mat("cloth_dark", (0.09, 0.07, 0.08), 0.85),
+    "crimson": new_mat("cloth_crimson", (0.45, 0.04, 0.05), 0.8),
+    "leather": new_mat("leather", (0.22, 0.12, 0.06), 0.6),
+    "wood": new_mat("bow_wood", (0.28, 0.14, 0.06), 0.55),
+    "string": new_mat("string", (0.85, 0.82, 0.75), 0.6),
+    "white": new_mat("eye_white", (0.9, 0.88, 0.84), 0.3),
+    "iris": new_mat("iris", (0.05, 0.03, 0.02), 0.2),
+    "lips": new_mat("lips", (0.45, 0.16, 0.12), 0.5),
+    "tilak": new_mat("tilak", (0.75, 0.02, 0.02), 0.4),
+    "ground": new_mat("ground", (0.36, 0.31, 0.25), 0.95),
 }
 
 
@@ -54,6 +125,90 @@ def smooth(o):
     if o.type == "MESH":
         for p in o.data.polygons:
             p.use_smooth = True
+
+
+for o in bodies:
+    o.data.materials.clear()
+    n = o.name.lower()
+    if "eye" in n:
+        o.data.materials.append(M["iris"])
+    elif "hair" in n:
+        o.data.materials.append(M["hair"])
+    else:
+        o.data.materials.append(M["skin"])
+    smooth(o)
+
+
+# ---------------------------------------------------------------- pose the bow stance
+def aim(b, target_dir, parent_o=None):
+    """Rotate bone b so its axis points along target_dir (armature space).
+    Returns the bone's posed armature-space orientation."""
+    rest_arm = b.matrix_local.to_quaternion()
+    p_rest = b.parent.matrix_local.to_quaternion() if b.parent else Quaternion()
+    if parent_o is None:
+        parent_o = p_rest
+    rest_dir = (b.tail_local - b.head_local).normalized()
+    o_new = rest_dir.rotation_difference(target_dir.normalized()) @ rest_arm
+    q = rest_arm.inverted() @ p_rest @ parent_o.inverted() @ o_new
+    pb = arm.pose.bones[b.name]
+    pb.rotation_mode = "QUATERNION"
+    pb.rotation_quaternion = q
+    bpy.context.view_layer.update()
+    return o_new
+
+
+def pose_bow_stance():
+    uppers = [b for b in arm.data.bones if "upper" in b.name.lower() and "arm" in b.name.lower()]
+    if len(uppers) < 2:
+        raise RuntimeError("upper arm bones not found")
+    bow_up = max(uppers, key=lambda b: b.head_local.x)  # character's left (+X) holds the bow
+    draw_up = min(uppers, key=lambda b: b.head_local.x)  # character's right draws the string
+    bow_lo, bow_hd = bow_up.children[0], bow_up.children[0].children[0]
+    draw_lo, draw_hd = draw_up.children[0], draw_up.children[0].children[0]
+    log("bow arm:", bow_up.name, bow_lo.name, bow_hd.name, "| draw arm:", draw_up.name, draw_lo.name, draw_hd.name)
+
+    bpy.context.view_layer.objects.active = arm
+    arm.select_set(True)
+    bpy.ops.object.mode_set(mode="POSE")
+
+    S = bow_up.head_local.copy()
+    E = S + Vector((0.22, -0.10, -0.08))
+    H = E + Vector((0.16, -0.20, -0.10))
+    o1 = aim(bow_up, E - S)
+    aim(bow_lo, H - E, parent_o=o1)
+
+    S = draw_up.head_local.copy()
+    E = S + Vector((-0.22, 0.06, -0.10))
+    H = E + Vector((0.28, -0.16, 0.30))
+    o1 = aim(draw_up, E - S)
+    aim(draw_lo, H - E, parent_o=o1)
+
+    bpy.ops.pose.armature_apply()
+    bpy.ops.object.mode_set(mode="OBJECT")
+    log("pose baked into rest pose")
+    return bow_hd, draw_hd
+
+
+def attach(obj, bone_name):
+    """Parent obj to a bone, keeping its current world placement."""
+    w = obj.matrix_world.copy()
+    obj.parent = arm
+    obj.parent_type = "BONE"
+    obj.parent_bone = bone_name
+    obj.matrix_parent_inverse = Matrix.Identity(4)
+    obj.matrix_basis = Matrix.Identity(4)
+    bpy.context.view_layer.update()
+    p = obj.matrix_world.copy()
+    obj.matrix_basis = p.inverted() @ w
+    bpy.context.view_layer.update()
+
+
+def apply_xf(o):
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    o.select_set(False)
 
 
 def shape(kind, name, loc, scale=(1, 1, 1), rot=(0, 0, 0), m=None, bevel=0.0):
@@ -74,136 +229,31 @@ def shape(kind, name, loc, scale=(1, 1, 1), rot=(0, 0, 0), m=None, bevel=0.0):
     o.rotation_euler = rot
     if m is not None:
         o.data.materials.append(m)
+    apply_xf(o)  # bake transforms: mesh coordinates are now world coordinates
     smooth(o)
     if bevel > 0:
         b = o.modifiers.new("bevel", "BEVEL")
         b.width = bevel
         b.segments = 3
+        bpy.context.view_layer.objects.active = o
+        o.select_set(True)
+        bpy.ops.object.modifier_apply(modifier=b.name)
+        o.select_set(False)
     return o
 
 
 def limb(p0, p1, r, name, m):
-    """A cylinder from point p0 to point p1 with radius r."""
-    a = Vector(p0)
-    b = Vector(p1)
+    a, b = Vector(p0), Vector(p1)
     d = b - a
-    length = d.length
     mid = (a + b) / 2
-    o = shape("cyl", name, tuple(mid), scale=(r, r, length), m=m)
+    o = shape("cyl", name, tuple(mid), scale=(r, r, d.length), m=m)
     o.rotation_mode = "QUATERNION"
     o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized())
+    apply_xf(o)
     return o
 
 
-def join(objs, name):
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in objs:
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = objs[0]
-    bpy.ops.object.join()
-    o = bpy.context.active_object
-    o.name = name
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    return o
-
-
-# ---------------- Body (stylized, proportions for ~1.85 m) ----------------
-S = M["skin"]
-shape("sphere", "Pelvis", (0, 0, 0.93), (0.165, 0.115, 0.12), m=S)
-shape("sphere", "Abdomen", (0, 0, 1.10), (0.170, 0.11, 0.14), m=S)
-shape("sphere", "Chest", (0, 0, 1.30), (0.215, 0.13, 0.17), m=S)
-shape("cyl", "Neck", (0, 0, 1.64), (0.055, 0.055, 0.12), m=S)
-
-for side, sx in (("L", -1), ("R", 1)):
-    shoulder = (0.24 * sx, 0.0, 1.50)
-    shape("sphere", f"Shoulder_{side}", shoulder, (0.07, 0.07, 0.07), m=S)
-    hip = (0.10 * sx, 0.0, 0.90)
-    knee = (0.11 * sx, 0.0, 0.50)
-    ankle = (0.10 * sx, 0.0, 0.10)
-    shape("sphere", f"Hip_{side}", hip, (0.075, 0.075, 0.075), m=S)
-    limb(hip, knee, 0.075, f"Thigh_{side}", S)
-    shape("sphere", f"Knee_{side}", knee, (0.06, 0.06, 0.06), m=S)
-    limb(knee, ankle, 0.055, f"Shin_{side}", S)
-    shape("sphere", f"Ankle_{side}", ankle, (0.045, 0.045, 0.045), m=S)
-    # sandal sole and straps
-    shape("cube", f"Sole_{side}", (0.10 * sx, -0.06, 0.035), (0.05, 0.12, 0.035), m=M["leather"], bevel=0.008)
-    for z in (0.07, 0.11):
-        shape("cube", f"Strap_{side}_{z}", (0.10 * sx, -0.02, z), (0.058, 0.012, 0.008), m=M["leather"], bevel=0.003)
-
-# Left arm: relaxed at the side.
-left_shoulder = (-0.24, 0.0, 1.50)
-left_elbow = (-0.28, -0.02, 1.20)
-left_wrist = (-0.30, 0.0, 0.97)
-limb(left_shoulder, left_elbow, 0.05, "UpperArm_L", S)
-shape("sphere", "Elbow_L", left_elbow, (0.05, 0.05, 0.05), m=S)
-limb(left_elbow, left_wrist, 0.047, "Forearm_L", S)
-shape("sphere", "Hand_L", (-0.31, 0.0, 0.92), (0.05, 0.035, 0.08), m=S)
-
-# Right arm: bow-holding pose (bow in right hand).
-right_shoulder = (0.24, 0.0, 1.50)
-right_elbow = (0.33, 0.0, 1.25)
-grip = (0.60, 0.0, 1.00)
-limb(right_shoulder, right_elbow, 0.05, "UpperArm_R", S)
-shape("sphere", "Elbow_R", right_elbow, (0.05, 0.05, 0.05), m=S)
-limb(right_elbow, grip, 0.047, "Forearm_R", S)
-shape("sphere", "Hand_R", grip, (0.05, 0.04, 0.07), m=S)
-
-# ---------------- Head and face ----------------
-shape("sphere", "Head", (0, 0, 1.75), (0.105, 0.12, 0.135), m=S)
-shape("sphere", "HairCap", (0, 0.01, 1.80), (0.112, 0.122, 0.11), m=M["hair"])
-shape("sphere", "TopknotBun", (0, 0.06, 1.93), (0.055, 0.055, 0.06), m=M["hair"])
-shape("torus", "TopknotBand", (0, 0.06, 1.90), (0.058, 0.058, 0.058), m=M["gold"])
-shape("torus", "Circlet", (0, 0.0, 1.835), (0.112, 0.118, 0.10), m=M["gold"])
-shape("sphere", "Beard", (0, -0.045, 1.675), (0.075, 0.055, 0.065), m=M["hair"])
-shape("sphere", "Nose", (0, -0.125, 1.735), (0.018, 0.02, 0.028), m=S)
-shape("cyl", "Tilak", (0, -0.126, 1.82), (0.012, 0.012, 0.004),
-      rot=(math.radians(90), 0, 0), m=M["tilak"])
-for sx in (-1, 1):
-    shape("sphere", f"EyeWhite_{sx}", (0.04 * sx, -0.112, 1.765), (0.022, 0.01, 0.014), m=M["white"])
-    shape("sphere", f"Iris_{sx}", (0.04 * sx, -0.12, 1.765), (0.011, 0.006, 0.011), m=M["iris"])
-
-# Expressive parts are joined into single meshes so they can carry shape keys.
-brow_parts = []
-for sx in (-1, 1):
-    brow_parts.append(shape("cube", f"Brow_{sx}", (0.045 * sx, -0.118, 1.805), (0.04, 0.008, 0.009), m=M["hair"]))
-brows = join(brow_parts, "Brows")
-
-mouth = shape("cube", "Mouth", (0, -0.118, 1.70), (0.028, 0.006, 0.005), m=M["lips"])
-mouth.name = "Mouth"
-
-# ---------------- Armor and cloth (red lacquer, gold trim) ----------------
-R = M["red"]
-G = M["gold"]
-for row in range(5):
-    z = 1.19 + row * 0.07
-    shape("cube", f"Plate_{row}", (0, -0.135, z), (0.19 - row * 0.005, 0.03, 0.034),
-          rot=(math.radians(-14), 0, 0), m=R, bevel=0.006)
-    shape("cube", f"PlateTrim_{row}", (0, -0.150, z + 0.034), (0.19 - row * 0.005, 0.006, 0.004),
-          rot=(math.radians(-14), 0, 0), m=G)
-for sx in (-1, 1):
-    shape("sphere", f"Pauldron_{sx}", (0.25 * sx, 0.0, 1.56), (0.10, 0.095, 0.075), m=R)
-    shape("torus", f"PauldronTrim_{sx}", (0.25 * sx, 0.0, 1.56), (0.11, 0.11, 0.075), m=G)
-limb((-0.27, -0.02, 1.16), (-0.31, 0.0, 1.01), 0.06, "ArmGuard_L", R)
-limb((0.36, 0.0, 1.22), (0.50, 0.0, 1.09), 0.062, "ArmGuard_R", R)
-shape("cyl", "SunDisc", (0.44, -0.058, 1.155), (0.03, 0.03, 0.006),
-      rot=(math.radians(90), 0, math.radians(-30)), m=G)
-shape("cyl", "Sash", (0, 0, 0.92), (0.20, 0.14, 0.05), m=M["cloth"], bevel=0.004)
-shape("cube", "Apron", (0, -0.14, 0.80), (0.07, 0.02, 0.17), m=M["crimson"], bevel=0.005)
-shape("cube", "ApronTrim", (0, -0.152, 0.80), (0.075, 0.004, 0.176), m=G)
-for sx in (-1, 1):
-    shape("cube", f"Tasset_{sx}", (0.10 * sx, -0.085, 0.70), (0.07, 0.02, 0.12), m=R, bevel=0.006)
-
-# Cape: a flat cloth panel down the back.
-shape("plane", "Cape", (0, 0.17, 1.02), (0.70, 1.0, 1.0), rot=(math.radians(90), 0, 0), m=M["crimson"])
-
-# Quiver with five arrows on the back.
-limb((0.14, 0.16, 1.18), (0.04, 0.18, 1.60), 0.05, "Quiver", M["leather"])
-for k in range(5):
-    x = 0.07 + 0.012 * k
-    limb((x, 0.17, 1.22), (x - 0.02, 0.19, 1.70), 0.006, f"Arrow_{k}", M["wood"])
-
-# Gandiva bow in the right hand: a curved limb with a straight string.
-def make_curve(name, points, bevel_depth, material, poly=True):
+def make_curve(name, points, bevel_depth, material):
     cu = bpy.data.curves.new(name, "CURVE")
     cu.dimensions = "3D"
     cu.bevel_depth = bevel_depth
@@ -219,40 +269,188 @@ def make_curve(name, points, bevel_depth, material, poly=True):
     ob.select_set(True)
     bpy.ops.object.convert(target="MESH")
     smooth(bpy.context.active_object)
-    return bpy.context.active_object
+    o = bpy.context.active_object
+    o.select_set(False)
+    return o
 
 
-bow_pts = []
-for i in range(41):
-    t = -1 + 2 * i / 40
-    bow_pts.append((0.50 + 0.14 * (1 - t * t), 0.0, 1.00 + 0.78 * t))
-make_curve("Gandiva", bow_pts, 0.010, M["wood"])
-make_curve("BowString", [(0.50, 0.0, 1.78), (0.50, 0.0, 0.22)], 0.0025, M["string"])
+def cast(origin, direction):
+    """Nearest surface hit from origin along direction (world space) on the body."""
+    best = None
+    for o in bodies:
+        if o.type != "MESH":
+            continue
+        inv = o.matrix_world.inverted()
+        d = (inv.to_3x3() @ direction).normalized()
+        ok, loc, _, _ = o.ray_cast(inv @ origin, d)
+        if ok:
+            p = o.matrix_world @ loc
+            if best is None or (p - origin).length < (best - origin).length:
+                best = p
+    return best
 
-# Ground
-shape("plane", "Ground", (0, 0, 0), (8, 8, 1), m=M["ground"])
 
-# ---------------- Expression shape keys (morph targets) ----------------
+def front_y(x, z):
+    p = cast(Vector((x, -3.0, z)), Vector((0, 1, 0)))
+    return p.y if p else -0.10
+
+
+def back_y(x, z):
+    p = cast(Vector((x, 3.0, z)), Vector((0, -1, 0)))
+    return p.y if p else 0.10
+
+
+# ---------------------------------------------------------------- build everything
+bow_hand, draw_hand = None, None
+try:
+    bow_hand, draw_hand = pose_bow_stance()
+except Exception:
+    log("STEP FAILED: pose")
+    traceback.print_exc()
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+head_b = bn("head")
+hc_world = arm.matrix_world @ ((head_b.head_local + head_b.tail_local) / 2)
+HL = max(0.14, min(0.32, (head_b.tail_local - head_b.head_local).length))
+log("head centre:", tuple(round(v, 3) for v in hc_world), "head length:", round(HL, 3))
+spine_b = bn("spine_01") or bn("pelvis") or arm.data.bones[0]
+spine2_b = bn("spine_02") or spine_b
+pelvis_b = bn("pelvis") or spine_b
+neck_b = bn("neck_01") or bn("neck")
+neck_z = (arm.matrix_world @ neck_b.head_local).z if neck_b else 1.5
+sp_z = (arm.matrix_world @ spine_b.head_local).z
+pelvis_z = (arm.matrix_world @ pelvis_b.head_local).z
+log("spine z:", round(sp_z, 3), "neck z:", round(neck_z, 3), "pelvis z:", round(pelvis_z, 3))
+
+R, G = M["red"], M["gold"]
+
+
+def build_armor():
+    # Chest plates (lamellar), placed on the body's front surface, bound to the spine.
+    for i in range(6):
+        z = sp_z + 0.02 + i * 0.07
+        if z > neck_z - 0.06:
+            break
+        yf = front_y(0.0, z)
+        p = shape("cube", f"Plate_{i}", (0, yf - 0.010, z), (0.10, 0.010, 0.030),
+                  rot=(math.radians(-12), 0, 0), m=R, bevel=0.003)
+        attach(p, spine2_b.name)
+        t = shape("cube", f"PlateTrim_{i}", (0, yf - 0.019, z + 0.031), (0.10, 0.004, 0.003),
+                  rot=(math.radians(-12), 0, 0), m=G)
+        attach(t, spine2_b.name)
+    # Belt, sash and apron on the pelvis.
+    belt = shape("torus", "Belt", (0, 0, pelvis_z + 0.02), (0.20, 0.20, 0.035), m=M["cloth"])
+    attach(belt, pelvis_b.name)
+    yf = front_y(0.0, pelvis_z - 0.09)
+    apron = shape("cube", "Apron", (0, yf - 0.012, pelvis_z - 0.12), (0.075, 0.012, 0.17),
+                  m=M["crimson"], bevel=0.004)
+    attach(apron, pelvis_b.name)
+    ap_trim = shape("cube", "ApronTrim", (0, yf - 0.024, pelvis_z - 0.12), (0.082, 0.004, 0.178), m=G)
+    attach(ap_trim, pelvis_b.name)
+    # Shoulder guards bound to each upper arm.
+    for b in arm.data.bones:
+        if "upper" in b.name.lower() and "arm" in b.name.lower():
+            c = arm.matrix_world @ b.head_local
+            pd = shape("sphere", f"Pauldron_{b.name}", tuple(c), (0.085, 0.080, 0.065), m=R)
+            attach(pd, b.name)
+            pt = shape("torus", f"PauldronTrim_{b.name}", tuple(c), (0.095, 0.095, 0.065), m=G)
+            attach(pt, b.name)
+            lo = b.children[0]
+            # Forearm guard along the lower arm.
+            p0 = arm.matrix_world @ (lo.head_local + (lo.tail_local - lo.head_local) * 0.25)
+            p1 = arm.matrix_world @ (lo.head_local + (lo.tail_local - lo.head_local) * 0.85)
+            g = limb(p0, p1, 0.058, f"ArmGuard_{b.name}", R)
+            attach(g, lo.name)
+    # Cape down the back, bound to the spine.
+    zc = (sp_z + neck_z) / 2 - 0.1
+    yb = back_y(0.0, zc)
+    cape = shape("plane", "Cape", (0, yb + 0.01, zc - 0.05), (0.30, 0.50, 1.0),
+                 rot=(math.radians(90), 0, 0), m=M["crimson"])
+    attach(cape, spine_b.name)
+    # Quiver with arrows on the back, bound to the spine.
+    qz = limb((0.10, yb + 0.05, sp_z + 0.02), (0.03, yb + 0.07, sp_z + 0.40), 0.05, "Quiver", M["leather"])
+    attach(qz, spine2_b.name)
+    for k in range(5):
+        x = 0.06 + 0.012 * k
+        ar = limb((x, yb + 0.06, sp_z + 0.05), (x - 0.02, yb + 0.08, sp_z + 0.44), 0.006,
+                  f"Arrow_{k}", M["wood"])
+        attach(ar, spine2_b.name)
+
+
+def build_bow(hand_b):
+    # Gandiva: a recurve bow in the plane facing the target, held by the bow hand.
+    grip = arm.matrix_world @ ((hand_b.head_local + hand_b.tail_local) / 2)
+    pts = []
+    for i in range(41):
+        t = -1 + 2 * i / 40
+        pts.append((grip.x + 0.10 * (1 - t * t), grip.y, grip.z + 0.80 * t))
+    bow = make_curve("Gandiva", pts, 0.012, M["wood"])
+    string = make_curve("BowString", [(grip.x, grip.y, grip.z + 0.80), (grip.x, grip.y, grip.z - 0.80)],
+                        0.0028, M["string"])
+    attach(bow, hand_b.name)
+    attach(string, hand_b.name)
+
+
+def build_face():
+    """Brows, mouth, beard, tilak, topknot, circlet. Brow and mouth carry expression shape keys."""
+    hc = hc_world
+    yf_head = front_y(0.0, hc.z)
+    head_name = head_b.name
+    # Brows (separate pieces so they can be morphed).
+    brow_objs = []
+    for sx in (-1, 1):
+        b = shape("cube", f"Brow_{sx}", (0.045 * sx, yf_head - 0.004, hc.z + 0.30 * HL),
+                  (0.040, 0.007, 0.009), m=M["hair"])
+        brow_objs.append(b)
+    for b in brow_objs:
+        attach(b, head_name)
+    # Mouth: a thin lip shape with corners we can lift (smile) or drop (grief).
+    mz = hc.z - 0.22 * HL
+    mouth = shape("cube", "Mouth", (0, front_y(0.0, mz) - 0.003, mz), (0.026, 0.006, 0.005), m=M["lips"])
+    attach(mouth, head_name)
+    # Beard, tilak, topknot, circlet.
+    yb = front_y(0.0, hc.z - 0.30 * HL)
+    beard = shape("sphere", "Beard", (0, yb + 0.02, hc.z - 0.29 * HL), (0.070, 0.050, 0.060), m=M["hair"])
+    attach(beard, head_name)
+    tilak = shape("cyl", "Tilak", (0, front_y(0.0, hc.z + 0.20 * HL) - 0.002, hc.z + 0.18 * HL),
+                  (0.010, 0.010, 0.003), rot=(math.radians(90), 0, 0), m=M["tilak"])
+    attach(tilak, head_name)
+    knot = shape("sphere", "TopknotBun", (0, hc.y + 0.05, hc.z + 0.50 * HL), (0.050, 0.050, 0.058), m=M["hair"])
+    attach(knot, head_name)
+    band = shape("torus", "Circlet", (0, hc.y, hc.z + 0.24 * HL), (0.105, 0.112, 0.095), m=G)
+    attach(band, head_name)
+    return brow_objs, mouth, mz
+
+
 def add_key(obj, name, fn):
     if obj.data.shape_keys is None:
         obj.shape_key_add(name="Basis", from_mix=False)
     kb = obj.shape_key_add(name=name, from_mix=False)
-    for i, p in enumerate(kb.data):
-        dz = fn(p.co)
-        p.co.z += dz
+    for p in kb.data:
+        p.co.z += fn(p.co)
     return kb
 
 
-add_key(brows, "Doubt", lambda co: 0.008 if abs(co.x) < 0.03 else 0.0)
-add_key(brows, "Determined", lambda co: -0.006 - (0.004 if abs(co.x) < 0.03 else 0.0))
-add_key(brows, "Awe", lambda co: 0.010)
-add_key(brows, "Anger", lambda co: -0.008 if abs(co.x) < 0.03 else 0.0)
+def build_expression_keys(brows, mouth, mz):
+    for b in brows:
+        add_key(b, "Doubt", lambda co: 0.008 if co.x < 0 else 0.0)
+        add_key(b, "Determined", lambda co: -0.007)
+        add_key(b, "Awe", lambda co: 0.010)
+        add_key(b, "Anger", lambda co: -0.008)
+    add_key(mouth, "Smile", lambda co: 0.006 if abs(co.x) > 0.01 else 0.0)
+    add_key(mouth, "Grief", lambda co: -0.006 if abs(co.x) > 0.01 else 0.0)
+    add_key(mouth, "Open", lambda co: -0.012 if co.z < mz else 0.0)
 
-add_key(mouth, "Smile", lambda co: 0.006 if abs(co.x) > 0.02 else 0.0)
-add_key(mouth, "Grief", lambda co: -0.006 if abs(co.x) > 0.02 else 0.0)
-add_key(mouth, "Open", lambda co: -0.012 if co.z < 1.70 else 0.0)
 
-# ---------------- Lighting, world, camera ----------------
+step("armor", build_armor)
+bow_obj_hand = bow_hand or bn("hand_l") or bn("hand")
+step("bow", build_bow, bow_obj_hand)
+face = step("face", build_face)
+brows, mouth_obj, mouth_z = face if face else ([], None, 0.0)
+if brows and mouth_obj:
+    step("expression keys", build_expression_keys, brows, mouth_obj, mouth_z)
+
+# ---------------------------------------------------------------- lighting, world, camera
 scene = bpy.context.scene
 world = bpy.data.worlds.new("World")
 world.use_nodes = True
@@ -309,28 +507,30 @@ def render(name, w, h):
     scene.render.resolution_y = h
     scene.render.filepath = os.path.abspath(os.path.join(OUT, name))
     bpy.ops.render.render(write_still=True)
-    print("RENDERED", name, flush=True)
+    log("RENDERED", name)
 
 
 def set_keys(mouth_vals, brow_vals):
-    for k in brows.data.shape_keys.key_blocks:
-        if k.name != "Basis":
-            k.value = brow_vals.get(k.name, 0.0)
-    for k in mouth.data.shape_keys.key_blocks:
-        if k.name != "Basis":
-            k.value = mouth_vals.get(k.name, 0.0)
+    for b in brows:
+        for k in b.data.shape_keys.key_blocks:
+            if k.name != "Basis":
+                k.value = brow_vals.get(k.name, 0.0)
+    if mouth_obj is not None and mouth_obj.data.shape_keys:
+        for k in mouth_obj.data.shape_keys.key_blocks:
+            if k.name != "Basis":
+                k.value = mouth_vals.get(k.name, 0.0)
 
 
 set_keys({}, {})
 W, H = (360, 500) if QUICK else (720, 1000)
-look((0, -3.4, 1.05), (0, 0, 1.0), 50)
-render("arjuna_v4_front.png", W, H)
-look((2.5, -2.6, 1.35), (0, 0, 1.0), 50)
-render("arjuna_v4_threequarter.png", W, H)
-look((0, 3.2, 1.2), (0, 0, 1.0), 50)
-render("arjuna_v4_back.png", W, H)
+cz = 1.0
+look((0, -3.4, cz + 0.05), (0, 0, cz), 50)
+render("arjuna_v5_front.png", W, H)
+look((2.5, -2.6, cz + 0.35), (0, 0, cz), 50)
+render("arjuna_v5_threequarter.png", W, H)
+look((0, 3.2, cz + 0.2), (0, 0, cz), 50)
+render("arjuna_v5_back.png", W, H)
 
-# Expression close-ups (face only).
 FW = 360 if QUICK else 800
 exprs = {
     "neutral": ({}, {}),
@@ -339,12 +539,14 @@ exprs = {
     "serenity": ({"Smile": 0.5}, {}),
     "awe": ({"Open": 1.0}, {"Awe": 1.0}),
 }
-look((0, -0.85, 1.72), (0, -0.1, 1.72), 85)
+fy = front_y(0.0, hc_world.z)
+look((0, fy - 0.9, hc_world.z), (0, fy, hc_world.z), 85)
 for name, (mv, bv) in exprs.items():
     set_keys(mv, bv)
-    render(f"arjuna_v4_face_{name}.png", FW, FW)
+    render(f"arjuna_v5_face_{name}.png", FW, FW)
 
-# ---------------- Export GLB (model + morph targets) ----------------
+# ---------------------------------------------------------------- export
 set_keys({}, {})
-bpy.ops.export_scene.gltf(filepath=os.path.abspath(GLB), export_format="GLB", export_morph=True)
-print("EXPORTED", GLB, flush=True)
+bpy.ops.export_scene.gltf(filepath=os.path.abspath(GLB), export_format="GLB",
+                          export_morph=True, export_skins=True)
+log("EXPORTED", GLB)

@@ -65,9 +65,11 @@ scene_objs = list(bpy.context.scene.objects)
 arm = next(o for o in scene_objs if o.type == "ARMATURE")
 bodies = [o for o in scene_objs if o.type == "MESH"]
 for o in list(bodies):
-    if "brow" in o.name.lower():  # we model our own brows for expressions
+    n = o.name.lower()
+    if "brow" in n or "icosphere" in n:  # we model our own brows; drop importer helper spheres
         bpy.data.objects.remove(o, do_unlink=True)
-        bodies.remove(o)
+bodies = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+scene_objs = list(bpy.context.scene.objects)
 log("armature:", arm.name, "bones:", len(arm.data.bones))
 log("bones:", [b.name for b in arm.data.bones])
 log("meshes:", [(o.name, len(o.data.vertices)) for o in bodies])

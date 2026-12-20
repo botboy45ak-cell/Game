@@ -169,3 +169,13 @@ All visual choices below are original to this game.
 ### Production notes
 - Keep the stylized look that Arjuna v2 uses, and apply it to Krishna as well, so the two match.
 - The glow and aura effects are shader work, so keep them cheap enough for mid-range phones.
+
+## 10. Approved direction (decision)
+
+- Art style: STYLIZED 3D (the v2 look), for both Arjuna and Krishna.
+- Mood and lighting references: the v3 concepts (divine glow, cinematic dusk, cosmic night).
+- Reference images: design/arjuna_v2.png, design/krishna_v2.png (look),
+  design/arjuna_v3.png, design/krishna_v3.png (mood).
+- Build order: (1) rigged stylized base body with the ~60-joint humanoid rig,
+  (2) Arjuna costume, (3) Krishna costume, (4) expression blendshapes,
+  (5) idle and walk animations, (6) divine effects.

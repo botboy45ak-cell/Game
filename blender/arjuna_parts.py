@@ -191,11 +191,11 @@ def build_legs():
     shell("Shorts", lambda c, n: 0.50 <= c.z <= 0.84 and abs(c.x) < 0.26,
           gap=0.007, thick=0.004, mat=CLOTH, trim=False)
 
-    # Red pointed thigh plates on the front of each thigh.
+    # Red pointed thigh plates on the front of each thigh (stay under the kilt and tassets).
     for sx in (-1.0, 1.0):
         shell(f"ThighPlate_{int(sx)}",
-              lambda c, n, sx=sx: 0.585 <= c.z <= 0.905 and c.x * sx > 0.02 and c.y < 0.06
-              and abs(c.x - sx * 0.114) < 0.098 - 0.60 * max(0.0, 0.675 - c.z),
+              lambda c, n, sx=sx: 0.585 <= c.z <= 0.890 and c.x * sx > 0.02 and c.y < -0.025
+              and abs(c.x - sx * 0.114) < 0.080 - 0.60 * max(0.0, 0.675 - c.z),
               gap=0.020, thick=0.009, mat=R, trim=True, trim_w=0.0042)
 
     # Leather knee band under the thigh plate.

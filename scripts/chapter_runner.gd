@@ -3,7 +3,8 @@ extends Node3D
 ## Chapter runner: plays chapter 0, then 1, then 2 without a reload.
 ## Each chapter is its own scene. The runner watches the chapter's own state
 ## and swaps the scene when that chapter ends. A short title card covers the swap,
-## an end card closes the first three chapters, and the top left corner pauses.
+## an end card closes the first three chapters and leads back to the title, and the
+## top left corner pauses.
 ## Run with `-- --capture` to save one frame per chapter into res://captures.
 
 const CHAPTERS := [
@@ -21,6 +22,7 @@ var card_holds := 2.4
 
 var pause_panel: Control
 var paused := false
+var at_end := false
 
 
 func _ready() -> void:
@@ -116,6 +118,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		pos = event.position
 	if not tapped:
 		return
+	# The end card is the way back to the title.
+	if at_end:
+		get_tree().change_scene_to_file("res://scenes/title.tscn")
+		return
 	# The top left square is the pause control; a tap anywhere resumes.
 	if (pos.x < 96.0 and pos.y < 96.0) or paused:
 		_toggle_pause()
@@ -197,7 +203,8 @@ func _process(delta: float) -> void:
 func _finish_milestone() -> void:
 	# End of the first playable slice.
 	index = CHAPTERS.size()
-	title_card.text = "End of the first three chapters\nMORE OF THE WAR IS COMING"
+	title_card.text = "End of the first three chapters\nMORE OF THE WAR IS COMING\n\ntap to return to the title"
+	at_end = true
 	title_card.visible = true
 	fade.visible = true
 	fade.color.a = 0.8
@@ -223,6 +230,10 @@ func _run_capture() -> void:
 	await _save(dir, "story_pause")
 	paused = false
 	pause_panel.visible = false
+	# End card, so the close of the slice is checked too.
+	_finish_milestone()
+	await get_tree().create_timer(0.3).timeout
+	await _save(dir, "story_end")
 	get_tree().quit()
 
 

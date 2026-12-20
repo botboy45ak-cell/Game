@@ -49,10 +49,10 @@ func _build_sky_and_light() -> void:
 	env.tonemap_exposure = 0.95
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.92, 0.80, 0.66)
-	env.fog_density = 0.0060
+	env.fog_density = 0.0035
 	env.fog_sky_affect = 0.5
 	env.glow_enabled = true
-	env.glow_intensity = 0.35
+	env.glow_intensity = 0.18
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)
@@ -60,7 +60,7 @@ func _build_sky_and_light() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-12.0, 26.0, 0.0)
 	sun.light_color = Color(1.0, 0.84, 0.64)
-	sun.light_energy = 1.7
+	sun.light_energy = 1.45
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 160.0
 	add_child(sun)
@@ -80,9 +80,9 @@ func _build_water() -> void:
 	plane.subdivide_depth = 8
 	water.mesh = plane
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.05, 0.14, 0.18)
-	mat.roughness = 0.18
-	mat.metallic = 0.10
+	mat.albedo_color = Color(0.06, 0.16, 0.19)
+	mat.roughness = 0.34
+	mat.metallic = 0.0
 	mat.metallic_specular = 0.55
 	water.material_override = mat
 	water.position = Vector3(0, 0.05, -350.0)
@@ -99,7 +99,7 @@ func _build_bank() -> void:
 	mat.albedo_color = Color(0.44, 0.35, 0.22)
 	mat.roughness = 1.0
 	bank.material_override = mat
-	bank.position = Vector3(0, -0.6, 80.0)
+	bank.position = Vector3(0, -1.15, 80.0)
 	add_child(bank)
 
 	# Wet sand lip where the bank meets the water.
@@ -111,7 +111,7 @@ func _build_bank() -> void:
 	lip_mat.albedo_color = Color(0.28, 0.23, 0.16)
 	lip_mat.roughness = 0.5
 	lip.material_override = lip_mat
-	lip.position = Vector3(0, 0.92, 0.4)
+	lip.position = Vector3(0, 0.37, 0.4)
 	add_child(lip)
 
 
@@ -126,7 +126,7 @@ func _build_reeds() -> void:
 	tip.roughness = 0.9
 
 	for cluster in range(30):
-		var centre := Vector3(rng.randf_range(-45.0, 45.0), 0.05, rng.randf_range(-1.2, 1.6))
+		var centre := Vector3(rng.randf_range(-45.0, 45.0), 0.32, rng.randf_range(-1.2, 1.6))
 		var count := rng.randi_range(5, 11)
 		for i in range(count):
 			var h := rng.randf_range(0.7, 1.6)
@@ -165,7 +165,7 @@ func _build_rocks() -> void:
 	dry.roughness = 0.95
 
 	for i in range(22):
-		var pos := Vector3(rng.randf_range(-55.0, 55.0), 0.9, rng.randf_range(-1.6, 4.0))
+		var pos := Vector3(rng.randf_range(-55.0, 55.0), 0.35, rng.randf_range(-1.6, 4.0))
 		var size := rng.randf_range(0.35, 1.5)
 		var rock := MeshInstance3D.new()
 		var mesh := SphereMesh.new()
@@ -198,7 +198,7 @@ func _build_trees() -> void:
 		var tree := packed.instantiate() as Node3D
 		if tree == null:
 			continue
-		tree.position = Vector3(rng.randf_range(-70.0, 70.0), 0.9, rng.randf_range(7.0, 26.0))
+		tree.position = Vector3(rng.randf_range(-70.0, 70.0), 0.35, rng.randf_range(7.0, 26.0))
 		var s := rng.randf_range(1.6, 3.0)
 		tree.scale = Vector3(s, s, s)
 		tree.rotation_degrees = Vector3(0, rng.randf_range(0.0, 360.0), 0)
@@ -247,7 +247,7 @@ func _build_arjuna() -> void:
 	var hero := packed.instantiate() as Node3D
 	if hero == null:
 		return
-	hero.position = Vector3(1.0, 0.92, 3.0)
+	hero.position = Vector3(1.0, 0.37, 3.0)
 	hero.rotation_degrees = Vector3(0, 200.0, 0)
 	add_child(hero)
 
@@ -267,10 +267,10 @@ func _run_capture() -> void:
 	var dir := ProjectSettings.globalize_path("res://captures")
 	DirAccess.make_dir_recursive_absolute(dir)
 	var shots := [
-		[Vector3(3.2, 2.0, 7.5), Vector3(0.4, 1.5, 1.2)],      # over his shoulder at the water
+		[Vector3(3.2, 1.9, 7.5), Vector3(0.4, 1.3, 1.0)],      # over his shoulder at the water
 		[Vector3(0.0, 1.5, 2.2), Vector3(26.0, 1.1, -70.0)],   # low, along the shore into the sun
 		[Vector3(34.0, 9.0, 26.0), Vector3(0.0, 0.6, -25.0)],  # wide of the shoreline
-		[Vector3(4.0, 0.95, 0.2), Vector3(8.0, 1.1, -10.0)],   # just above the waterline
+		[Vector3(4.0, 0.6, 0.4), Vector3(8.0, 0.8, -10.0)],    # just above the waterline
 		[Vector3(0.0, 26.0, 44.0), Vector3(0.0, 0.0, -40.0)],  # high establishing
 		[Vector3(-16.0, 2.4, -10.0), Vector3(2.0, 1.2, 4.0)],  # from the water back to the bank
 	]

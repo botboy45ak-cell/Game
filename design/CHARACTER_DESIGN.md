@@ -129,3 +129,43 @@ Prompts to run (each clip 3–8 seconds):
 - Use only assets whose license we have checked (CC0, or licenses that allow commercial use).
 - Kimodo model weights have NVIDIA's own license. Check it before shipping any motion.
 - Depict the characters respectfully. Keep the religious imagery and the story accurate.
+
+## 9. Divine and cinematic revision (v3)
+
+Source of mythological details: classical Hindu texts and iconography that are in the
+public domain (the Mahabharata and Bhagavad Gita stories, and traditional symbols).
+All visual choices below are original to this game.
+
+### Mythological elements to use
+
+| Element | Meaning | Use in game |
+|---|---|---|
+| Gandiva | Divine bow, given to Arjuna by Agni | Glowing golden-blue energy along the limbs; sparks when drawn |
+| Devadatta | Arjuna's conch | Blown before battle; sound ripple effect |
+| Panchajanya | Krishna's conch | Krishna's signature call; gold wave effect |
+| Sudarshana Chakra | Krishna's spinning discus | Optional divine weapon in the divine-form scene |
+| Tilaka (forehead mark) | Devotion | Both characters |
+| Lotus, sun, and conch motifs | Divinity and purity | Armor engravings and jewelry |
+| Vishvarupa | Krishna's cosmic form (Gita, ch. 11): many faces, light like a thousand suns | Final divine-form cinematic |
+| Peacock feather | Krishna's crown, a symbol of beauty and grace | Feather glows softly in the divine form |
+
+### Arjuna v3: the devoted warrior
+- Cinematic look: rim light in gold, a dusk sky, and cloth and hair blown by a divine wind.
+- Armor: lacquered deep-red plates with gold lotus engravings and a sun-disc on the forearm.
+- Stance: standing firm, drawing Gandiva, with a faint divine aura around the bow.
+- Expression set: determination and divine awe (the Vishvarupa moment).
+
+### Krishna v3: the divine charioteer
+- Cinematic look: a cosmic sky with stars behind him, soft golden halo, and a warm rim light.
+- Costume: layered saffron silk with gold embroidery, peacock-feather crown with a faint glow.
+- Stance: calm and playful, one hand on the reins, flute at the waist.
+- Expression set: serenity (teaching), and divine awe (the Vishvarupa moment).
+
+### Divine-form cinematic (Krishna)
+- Krishna's body expands with many arms and a radiant light, as in the Gita's Vishvarupa.
+- Use a slow camera push-in, with a rising score and bloom glow.
+- Only for the key story scene; keep the mobile effect budget in mind.
+
+### Production notes
+- Keep the stylized look that Arjuna v2 uses, and apply it to Krishna as well, so the two match.
+- The glow and aura effects are shader work, so keep them cheap enough for mid-range phones.

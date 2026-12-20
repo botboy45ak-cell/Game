@@ -9,6 +9,7 @@ const Armies := preload("res://scripts/world/armies.gd")
 const Chariot := preload("res://scripts/world/chariot.gd")
 
 const ARMY_Z := -55.0
+const HDRI := "res://assets/hdri/kiara_2_sunrise_1k.hdr"
 
 var cam: Camera3D
 
@@ -27,36 +28,43 @@ func _ready() -> void:
 
 
 func _build_sky_and_light() -> void:
-	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.10, 0.16, 0.36)
-	sky_mat.sky_horizon_color = Color(0.95, 0.60, 0.34)
-	sky_mat.sky_curve = 0.10
-	sky_mat.ground_bottom_color = Color(0.28, 0.20, 0.14)
-	sky_mat.ground_horizon_color = Color(0.78, 0.52, 0.32)
-	sky_mat.sun_angle_max = 16.0
-	sky_mat.sun_curve = 0.10
 	var sky := Sky.new()
-	sky.sky_material = sky_mat
+	if ResourceLoader.exists(HDRI):
+		var pano := PanoramaSkyMaterial.new()
+		pano.panorama = load(HDRI)
+		pano.energy_multiplier = 1.0
+		sky.sky_material = pano
+	else:
+		var sky_mat := ProceduralSkyMaterial.new()
+		sky_mat.sky_top_color = Color(0.10, 0.16, 0.36)
+		sky_mat.sky_horizon_color = Color(0.95, 0.60, 0.34)
+		sky_mat.sky_curve = 0.10
+		sky_mat.ground_bottom_color = Color(0.28, 0.20, 0.14)
+		sky_mat.ground_horizon_color = Color(0.78, 0.52, 0.32)
+		sky_mat.sun_angle_max = 16.0
+		sky_mat.sun_curve = 0.10
+		sky.sky_material = sky_mat
 
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
+	env.sky_rotation = Vector3(0.0, deg_to_rad(140.0), 0.0)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.55
+	env.ambient_light_energy = 0.85
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 1.0
+	env.tonemap_exposure = 0.9
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.90, 0.68, 0.48)
-	env.fog_density = 0.0035
+	env.fog_light_color = Color(0.88, 0.70, 0.52)
+	env.fog_density = 0.0030
 	env.fog_sky_affect = 0.15
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)
 
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-11.0, 118.0, 0.0)
-	sun.light_color = Color(1.0, 0.78, 0.55)
-	sun.light_energy = 2.1
+	sun.rotation_degrees = Vector3(-10.0, 40.0, 0.0)
+	sun.light_color = Color(1.0, 0.80, 0.58)
+	sun.light_energy = 1.6
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 140.0
 	add_child(sun)
@@ -65,22 +73,9 @@ func _build_sky_and_light() -> void:
 	var fill := DirectionalLight3D.new()
 	fill.rotation_degrees = Vector3(-35.0, -62.0, 0.0)
 	fill.light_color = Color(0.52, 0.66, 0.95)
-	fill.light_energy = 0.45
+	fill.light_energy = 0.35
 	fill.shadow_enabled = false
 	add_child(fill)
-
-	# The rising sun disc itself, low on the horizon.
-	var disc := MeshInstance3D.new()
-	var sphere := SphereMesh.new()
-	sphere.radius = 9.0
-	sphere.height = 18.0
-	disc.mesh = sphere
-	var disc_mat := StandardMaterial3D.new()
-	disc_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	disc_mat.albedo_color = Color(1.0, 0.88, 0.66)
-	disc.material_override = disc_mat
-	disc.position = Vector3(95.0, 20.0, -250.0)
-	add_child(disc)
 
 
 func _build_banners() -> void:
@@ -158,7 +153,7 @@ func _run_capture() -> void:
 		[Vector3(-42.0, 4.0, 6.0), Vector3(6.0, 1.4, -48.0)],  # side view of both armies
 		[Vector3(0, 20.0, 40.0), Vector3(0, 0.0, -30.0)],  # high establishing shot
 		[Vector3(8.0, 1.7, -30.0), Vector3(-16.0, 1.6, -55.0)],  # close to the army line
-		[Vector3(-2.0, 2.6, -14.0), Vector3(95.0, 20.0, -250.0)],  # toward the rising sun
+		[Vector3(-2.0, 2.6, -14.0), Vector3(70.0, 14.0, -220.0)],  # toward the rising sun
 		[Vector3(2.0, 1.6, -2.0), Vector3(0, 1.1, 7.0)],  # chariot from the horses' side
 	]
 	for i in range(shots.size()):

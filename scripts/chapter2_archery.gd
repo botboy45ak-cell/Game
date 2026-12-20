@@ -283,6 +283,12 @@ func _resolve_shot(shot_draw: float) -> void:
 
 func _bhishma_falls() -> void:
 	finished = true
+	# The aim HUD goes with him; only the end card stays.
+	reticle.visible = false
+	draw_bar.visible = false
+	draw_bar_bg.visible = false
+	wind_arrow.visible = false
+	readout.visible = false
 	end_card.visible = true
 	if dummy == null:
 		return
@@ -364,6 +370,11 @@ func _run_capture() -> void:
 	# Put him back up first, so this frame shows a live target.
 	hits = 0
 	finished = false
+	reticle.visible = true
+	draw_bar.visible = true
+	draw_bar_bg.visible = true
+	wind_arrow.visible = true
+	readout.visible = true
 	end_card.visible = false
 	dummy.rotation_degrees = Vector3.ZERO
 	dummy.position = TARGET_POS

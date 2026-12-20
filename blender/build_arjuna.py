@@ -79,8 +79,8 @@ for o in scene_objs:
     o.select_set(True)
 bpy.context.view_layer.objects.active = arm
 bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
-top = max((o.matrix_world @ v.co).z for o in bodies for v in o.data.vertices)
-log("body height:", round(top, 3))
+body_top = max((o.matrix_world @ v.co).z for o in bodies for v in o.data.vertices)
+log("body height:", round(body_top, 3))
 
 
 def bn(name):
@@ -185,8 +185,13 @@ def pose_bow_stance():
     o1 = aim(draw_up, E - S)
     aim(draw_lo, H - E, parent_o=o1)
 
+    bpy.context.view_layer.update()
+    for nm in (bow_hd.name, draw_hd.name):
+        log("posed hand", nm, "armature-space:", tuple(round(v, 3) for v in arm.pose.bones[nm].matrix.translation))
     bpy.ops.pose.armature_apply()
     bpy.ops.object.mode_set(mode="OBJECT")
+    for nm in (bow_hd.name, draw_hd.name):
+        log("baked hand", nm, "rest head:", tuple(round(v, 3) for v in arm.data.bones[nm].head_local))
     log("pose baked into rest pose")
     return bow_hd, draw_hd
 
@@ -394,32 +399,38 @@ def build_bow(hand_b):
 
 
 def build_face():
-    """Brows, mouth, beard, tilak, topknot, circlet. Brow and mouth carry expression shape keys."""
-    hc = hc_world
-    yf_head = front_y(0.0, hc.z)
+    """Brows, mouth, beard, tilak, hair cap, topknot, circlet. Anchored to the measured eyes and head top."""
+    eyes = [o for o in bodies if "eye" in o.name.lower()]
+    ev = [o.matrix_world @ v.co for o in eyes for v in o.data.vertices]
+    ez = sum(p.z for p in ev) / len(ev)
+    ey = min(p.y for p in ev)
+    ex = max(abs(p.x) for p in ev)
+    log("eye line z:", round(ez, 3), "eye front y:", round(ey, 3), "eye half-width:", round(ex, 3), "head top:", round(body_top, 3))
     head_name = head_b.name
-    # Brows (separate pieces so they can be morphed).
+
+    def fy(z):
+        return front_y(0.0, z)
+
     brow_objs = []
     for sx in (-1, 1):
-        b = shape("cube", f"Brow_{sx}", (0.045 * sx, yf_head - 0.004, hc.z + 0.30 * HL),
-                  (0.040, 0.007, 0.009), m=M["hair"])
+        b = shape("cube", f"Brow_{sx}", (0.034 * sx, ey - 0.004, ez + 0.036),
+                  (0.026, 0.006, 0.0075), m=M["hair"])
         brow_objs.append(b)
     for b in brow_objs:
         attach(b, head_name)
-    # Mouth: a thin lip shape with corners we can lift (smile) or drop (grief).
-    mz = hc.z - 0.22 * HL
-    mouth = shape("cube", "Mouth", (0, front_y(0.0, mz) - 0.003, mz), (0.026, 0.006, 0.005), m=M["lips"])
+    mz = ez - 0.072
+    mouth = shape("cube", "Mouth", (0, fy(mz) - 0.003, mz), (0.020, 0.005, 0.0045), m=M["lips"])
     attach(mouth, head_name)
-    # Beard, tilak, topknot, circlet.
-    yb = front_y(0.0, hc.z - 0.30 * HL)
-    beard = shape("sphere", "Beard", (0, yb + 0.02, hc.z - 0.29 * HL), (0.070, 0.050, 0.060), m=M["hair"])
+    bz = ez - 0.120
+    beard = shape("sphere", "Beard", (0, fy(bz) + 0.004, bz), (0.040, 0.026, 0.045), m=M["hair"])
     attach(beard, head_name)
-    tilak = shape("cyl", "Tilak", (0, front_y(0.0, hc.z + 0.20 * HL) - 0.002, hc.z + 0.18 * HL),
-                  (0.010, 0.010, 0.003), rot=(math.radians(90), 0, 0), m=M["tilak"])
+    tilak = shape("sphere", "Tilak", (0, fy(ez + 0.058) - 0.002, ez + 0.058), (0.0075, 0.004, 0.0075), m=M["tilak"])
     attach(tilak, head_name)
-    knot = shape("sphere", "TopknotBun", (0, hc.y + 0.05, hc.z + 0.50 * HL), (0.050, 0.050, 0.058), m=M["hair"])
+    cap = shape("sphere", "HairCap", (0, ey + 0.055, body_top - 0.075), (0.112, 0.120, 0.095), m=M["hair"])
+    attach(cap, head_name)
+    knot = shape("sphere", "TopknotBun", (0, ey + 0.120, body_top - 0.005), (0.040, 0.040, 0.046), m=M["hair"])
     attach(knot, head_name)
-    band = shape("torus", "Circlet", (0, hc.y, hc.z + 0.24 * HL), (0.105, 0.112, 0.095), m=G)
+    band = shape("torus", "Circlet", (0, ey + 0.075, body_top - 0.060), (0.093, 0.098, 0.050), m=G)
     attach(band, head_name)
     return brow_objs, mouth, mz
 
@@ -541,8 +552,9 @@ exprs = {
     "serenity": ({"Smile": 0.5}, {}),
     "awe": ({"Open": 1.0}, {"Awe": 1.0}),
 }
-fy = front_y(0.0, hc_world.z)
-look((0, fy - 0.9, hc_world.z), (0, fy, hc_world.z), 85)
+fy0 = min((o.matrix_world @ v.co).y for o in bodies if "eye" in o.name.lower() for v in o.data.vertices)
+ez0 = sum((o.matrix_world @ v.co).z for o in bodies if "eye" in o.name.lower() for v in o.data.vertices) / max(1, sum(len(o.data.vertices) for o in bodies if "eye" in o.name.lower()))
+look((0, fy0 - 0.9, ez0 - 0.02), (0, fy0, ez0 - 0.02), 85)
 for name, (mv, bv) in exprs.items():
     set_keys(mv, bv)
     render(f"arjuna_v5_face_{name}.png", FW, FW)

@@ -61,12 +61,14 @@ static func _tent(parent: Node3D, pos: Vector3, height: float, canvas: StandardM
 	body.position = Vector3(0, height * 0.5, 0)
 	root.add_child(body)
 
+	# Door flap laid on the front slope of the tent, from the ground up.
 	var door := MeshInstance3D.new()
 	var door_mesh := BoxMesh.new()
-	door_mesh.size = Vector3(height * 0.42, height * 0.55, 0.06)
+	door_mesh.size = Vector3(height * 0.40, height * 0.44, 0.05)
 	door.mesh = door_mesh
 	door.material_override = canvas_dark
-	door.position = Vector3(0, height * 0.3, height * 0.7)
+	door.position = Vector3(0, height * 0.30, height * 0.57)
+	door.rotation_degrees = Vector3(-40.0, 0, 0)
 	root.add_child(door)
 
 	var pole := MeshInstance3D.new()

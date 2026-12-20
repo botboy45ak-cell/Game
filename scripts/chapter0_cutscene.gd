@@ -6,9 +6,9 @@ extends "res://scripts/kurukshetra.gd"
 ## Run with `-- --capture` to save one review frame per beat into res://captures.
 
 const SHOTS := [
-	{"pos": Vector3(-30.0, 26.0, 30.0), "look": Vector3(-30.0, 2.0, -55.0), "line": "Two armies. One field. One family."},
+	{"pos": Vector3(-10.0, 11.0, 20.0), "look": Vector3(-16.0, 2.0, -50.0), "line": "Two armies. One field. One family."},
 	{"pos": Vector3(12.0, 1.2, -46.0), "look": Vector3(-26.0, 2.4, -56.0), "line": "On the other side stand the men who taught me to fight."},
-	{"pos": Vector3(4.2, 2.2, 14.5), "look": Vector3(1.0, 1.4, 9.0), "line": "Krishna, take me between the lines."},
+	{"pos": Vector3(5.6, 1.9, 1.6), "look": Vector3(0.6, 1.3, 8.8), "line": "Krishna, take me between the lines."},
 	{"pos": Vector3(0.0, 2.6, -8.0), "look": Vector3(0.0, 1.8, -52.0), "line": "No one has driven here before."},
 	{"pos": Vector3(-14.0, 2.0, -44.0), "look": Vector3(-34.0, 2.4, -56.0), "line": "Bhishma. My grandsire. He held me as a child."},
 	{"pos": Vector3(2.3, 1.7, 11.6), "look": Vector3(1.45, 1.5, 10.4), "line": "Drona. My teacher. He gave me the bow."},

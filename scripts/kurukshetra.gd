@@ -55,8 +55,8 @@ func _build_sky_and_light() -> void:
 	env.tonemap_exposure = 0.9
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.88, 0.70, 0.52)
-	env.fog_density = 0.0030
-	env.fog_sky_affect = 0.15
+	env.fog_density = 0.0040
+	env.fog_sky_affect = 0.55
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)

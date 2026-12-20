@@ -1,5 +1,5 @@
 """
-Arjuna v5: archer prince built on a CC0 rigged base body (Quaternius Universal Base
+Arjuna v6: archer prince built on a CC0 rigged base body (Quaternius Universal Base
 Characters, Standard, fetched and checksum-verified by the CI workflow).
 
 Pipeline (headless Blender via bpy, in CI):
@@ -7,7 +7,7 @@ Pipeline (headless Blender via bpy, in CI):
   2. Pose both arms for the bow stance and bake the pose into the rest pose.
   3. Bind rigid armor, cloth, quiver, and the Gandiva bow to bones (they follow the rig).
   4. Add expression shape keys to the brow, eye and mouth parts (blend-shape morph targets).
-  5. Render review images and export assets/characters/arjuna_v5.glb.
+  5. Render review images and export assets/characters/arjuna_v6.glb.
 
 Each optional section runs in its own step() so a failure is logged and the model still exports.
 Coordinates: meters, Z up, feet at z=0, character faces -Y (camera side).
@@ -22,7 +22,7 @@ from mathutils import Matrix, Quaternion, Vector
 QUICK = os.environ.get("QUICK") == "1"
 BASE_DIR = os.environ.get("BASE_DIR", "/tmp/qbase/extracted")
 OUT = "design/renders"
-GLB = "assets/characters/arjuna_v5.glb"
+GLB = "assets/characters/arjuna_v6.glb"
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(os.path.dirname(GLB), exist_ok=True)
 
@@ -106,7 +106,7 @@ def new_mat(name, color, rough=0.5, metal=0.0):
 
 
 M = {
-    "skin": new_mat("skin", (0.80, 0.55, 0.40), 0.55),
+    "skin": new_mat("skin", (0.52, 0.33, 0.22), 0.5),
     "hair": new_mat("hair", (0.03, 0.025, 0.02), 0.45),
     "red": new_mat("red_lacquer", (0.58, 0.03, 0.04), 0.28),
     "gold": new_mat("gold", (1.0, 0.74, 0.28), 0.22, 1.0),
@@ -118,8 +118,7 @@ M = {
     "white": new_mat("eye_white", (0.9, 0.88, 0.84), 0.3),
     "iris": new_mat("iris", (0.05, 0.03, 0.02), 0.2),
     "lips": new_mat("lips", (0.45, 0.16, 0.12), 0.5),
-    "tilak": new_mat("tilak", (0.75, 0.02, 0.02), 0.4),
-    "ground": new_mat("ground", (0.36, 0.31, 0.25), 0.95),
+        "ground": new_mat("ground", (0.36, 0.31, 0.25), 0.95),
 }
 
 
@@ -139,62 +138,6 @@ for o in bodies:
     else:
         o.data.materials.append(M["skin"])
     smooth(o)
-
-
-# ---------------------------------------------------------------- pose the bow stance
-def aim(b, target_dir, parent_o=None):
-    """Rotate bone b so its axis points along target_dir (armature space).
-    Returns the bone's posed armature-space orientation."""
-    rest_arm = b.matrix_local.to_quaternion()
-    p_rest = b.parent.matrix_local.to_quaternion() if b.parent else Quaternion()
-    if parent_o is None:
-        parent_o = p_rest
-    rest_dir = (b.tail_local - b.head_local).normalized()
-    o_new = rest_dir.rotation_difference(target_dir.normalized()) @ rest_arm
-    q = rest_arm.inverted() @ p_rest @ parent_o.inverted() @ o_new
-    pb = arm.pose.bones[b.name]
-    pb.rotation_mode = "QUATERNION"
-    pb.rotation_quaternion = q
-    bpy.context.view_layer.update()
-    return o_new
-
-
-def pose_bow_stance():
-    uppers = [b for b in arm.data.bones if "upper" in b.name.lower() and "arm" in b.name.lower()]
-    if len(uppers) < 2:
-        raise RuntimeError("upper arm bones not found")
-    bow_up = max(uppers, key=lambda b: b.head_local.x)  # character's left (+X) holds the bow
-    draw_up = min(uppers, key=lambda b: b.head_local.x)  # character's right draws the string
-    bow_lo, bow_hd = bow_up.children[0], bow_up.children[0].children[0]
-    draw_lo, draw_hd = draw_up.children[0], draw_up.children[0].children[0]
-    log("bow arm:", bow_up.name, bow_lo.name, bow_hd.name, "| draw arm:", draw_up.name, draw_lo.name, draw_hd.name)
-    names = (bow_hd.name, draw_hd.name)  # names survive armature_apply; Bone references do not
-
-    bpy.context.view_layer.objects.active = arm
-    arm.select_set(True)
-    bpy.ops.object.mode_set(mode="POSE")
-
-    S = bow_up.head_local.copy()
-    E = S + Vector((0.22, -0.10, -0.08))
-    H = E + Vector((0.16, -0.20, -0.10))
-    o1 = aim(bow_up, E - S)
-    aim(bow_lo, H - E, parent_o=o1)
-
-    S = draw_up.head_local.copy()
-    E = S + Vector((-0.22, 0.06, -0.10))
-    H = E + Vector((0.28, -0.16, 0.30))
-    o1 = aim(draw_up, E - S)
-    aim(draw_lo, H - E, parent_o=o1)
-
-    bpy.context.view_layer.update()
-    for nm in names:
-        log("posed hand", nm, "armature-space:", tuple(round(v, 3) for v in arm.pose.bones[nm].matrix.translation))
-    bpy.ops.pose.armature_apply()
-    bpy.ops.object.mode_set(mode="OBJECT")
-    for nm in names:
-        log("baked hand", nm, "rest head:", tuple(round(v, 3) for v in arm.data.bones[nm].head_local))
-    log("pose baked into rest pose")
-    return names
 
 
 def attach(obj, bone_name):
@@ -308,132 +251,220 @@ def back_y(x, z):
     return p.y if p else 0.10
 
 
-# ---------------------------------------------------------------- build everything
-bow_hand, draw_hand = None, None
-try:
-    bow_hand, draw_hand = pose_bow_stance()
-except Exception:
-    log("STEP FAILED: pose")
-    traceback.print_exc()
-    bpy.ops.object.mode_set(mode="OBJECT")
+# ---------------------------------------------------------------- pose: relaxed stance (arms hang, slight forward)
+def aim(b, target_dir, parent_o=None):
+    rest_arm = b.matrix_local.to_quaternion()
+    p_rest = b.parent.matrix_local.to_quaternion() if b.parent else Quaternion()
+    if parent_o is None:
+        parent_o = p_rest
+    rest_dir = (b.tail_local - b.head_local).normalized()
+    o_new = rest_dir.rotation_difference(target_dir.normalized()) @ rest_arm
+    q = rest_arm.inverted() @ p_rest @ parent_o.inverted() @ o_new
+    pb = arm.pose.bones[b.name]
+    pb.rotation_mode = "QUATERNION"
+    pb.rotation_quaternion = q
+    bpy.context.view_layer.update()
+    return o_new
 
+
+def pose_relaxed():
+    uppers = [b for b in arm.data.bones if "upper" in b.name.lower() and "arm" in b.name.lower()]
+    bpy.context.view_layer.objects.active = arm
+    arm.select_set(True)
+    bpy.ops.object.mode_set(mode="POSE")
+    for up in uppers:
+        sx = 1.0 if up.head_local.x > 0 else -1.0
+        lo = up.children[0]
+        o1 = aim(up, Vector((sx * 0.20, 0.02, -1.0)))
+        aim(lo, Vector((sx * 0.12, -0.22, -0.95)), parent_o=o1)
+    bpy.ops.pose.armature_apply()
+    bpy.ops.object.mode_set(mode="OBJECT")
+    log("relaxed pose baked")
+
+
+step("pose", pose_relaxed)
+
+# ---------------------------------------------------------------- rig references (rest pose after bake)
 head_b = bn("head")
 hc_world = arm.matrix_world @ ((head_b.head_local + head_b.tail_local) / 2)
-HL = max(0.14, min(0.32, (head_b.tail_local - head_b.head_local).length))
-log("head centre:", tuple(round(v, 3) for v in hc_world), "head length:", round(HL, 3))
 spine_b = bn("spine_01") or bn("pelvis") or arm.data.bones[0]
 spine2_b = bn("spine_02") or spine_b
+spine3_b = bn("spine_03") or spine2_b
 pelvis_b = bn("pelvis") or spine_b
 neck_b = bn("neck_01") or bn("neck")
-neck_z = (arm.matrix_world @ neck_b.head_local).z if neck_b else 1.5
+neck_z = (arm.matrix_world @ neck_b.head_local).z
 sp_z = (arm.matrix_world @ spine_b.head_local).z
 pelvis_z = (arm.matrix_world @ pelvis_b.head_local).z
-log("spine z:", round(sp_z, 3), "neck z:", round(neck_z, 3), "pelvis z:", round(pelvis_z, 3))
+eyes = [o for o in bodies if "eye" in o.name.lower()]
+ev = [o.matrix_world @ v.co for o in eyes for v in o.data.vertices]
+ez = sum(p.z for p in ev) / len(ev)
+ey = min(p.y for p in ev)
+log("eye z", round(ez, 3), "pelvis z", round(pelvis_z, 3), "neck z", round(neck_z, 3), "top", round(body_top, 3))
 
 R, G = M["red"], M["gold"]
+LEATHER, CLOTH, WOOD, HAIR = M["leather"], M["cloth"], M["wood"], M["hair"]
 
 
-def build_armor():
-    # Chest plates (lamellar), placed on the body's front surface, bound to the spine.
-    for i in range(6):
-        z = sp_z + 0.02 + i * 0.07
-        if z > neck_z - 0.06:
-            break
-        yf = front_y(0.0, z)
-        p = shape("cube", f"Plate_{i}", (0, yf - 0.010, z), (0.10, 0.010, 0.030),
-                  rot=(math.radians(-12), 0, 0), m=R, bevel=0.003)
-        attach(p, spine2_b.name)
-        t = shape("cube", f"PlateTrim_{i}", (0, yf - 0.019, z + 0.031), (0.10, 0.004, 0.003),
-                  rot=(math.radians(-12), 0, 0), m=G)
-        attach(t, spine2_b.name)
-    # Belt, sash and apron on the pelvis.
-    belt = shape("torus", "Belt", (0, 0, pelvis_z + 0.02), (0.20, 0.20, 0.035), m=M["cloth"])
+def front_plate(name, z, w, h, depth, mat, bone, tilt=-10.0, lift=0.0, x=0.0):
+    y = front_y(x, z)
+    p = shape("cube", name, (x, y - depth / 2 - 0.002 - lift, z), (w, depth, h),
+              rot=(math.radians(tilt), 0, 0), m=mat, bevel=min(0.004, depth * 0.4))
+    attach(p, bone)
+    return p
+
+
+def build_torso_armor():
+    chest = spine2_b.name
+    # Gorget: three red collar rings with gold top rim.
+    for i, dz in enumerate((0.00, 0.03, 0.06)):
+        t = shape("torus", f"Gorget_{i}", (0, 0, neck_z - 0.02 + dz), (0.085, 0.085, 0.03), m=R)
+        attach(t, spine3_b.name)
+    g = shape("torus", "GorgetTrim", (0, 0, neck_z + 0.075), (0.088, 0.088, 0.012), m=G)
+    attach(g, spine3_b.name)
+    # Breastplate: scalloped lacquer plates with gold edges, stacked from chest to belt.
+    zs = [sp_z + 0.09 + i * 0.075 for i in range(5)]
+    for i, z in enumerate(zs):
+        w = 0.34 - 0.012 * i
+        front_plate(f"Breast_{i}", z, w, 0.068, 0.020, R, chest, tilt=-14.0)
+        trim = shape("cube", f"BreastTrim_{i}", (0, front_y(0, z) - 0.024 - 0.002, z - 0.034),
+                     (w, 0.004, 0.005), rot=(math.radians(-14), 0, 0), m=G)
+        attach(trim, chest)
+    # Centre ridge plate (front), gold outline.
+    front_plate("Ridge", sp_z + 0.25, 0.10, 0.36, 0.014, R, chest, tilt=-6.0)
+    # Belt (leather with gold buckle) and red waist plates.
+    belt = shape("torus", "Belt", (0, 0, pelvis_z + 0.03), (0.22, 0.20, 0.050), m=LEATHER)
     attach(belt, pelvis_b.name)
-    yf = front_y(0.0, pelvis_z - 0.09)
-    apron = shape("cube", "Apron", (0, yf - 0.012, pelvis_z - 0.12), (0.075, 0.012, 0.17),
-                  m=M["crimson"], bevel=0.004)
-    attach(apron, pelvis_b.name)
-    ap_trim = shape("cube", "ApronTrim", (0, yf - 0.024, pelvis_z - 0.12), (0.082, 0.004, 0.178), m=G)
-    attach(ap_trim, pelvis_b.name)
-    # Shoulder guards bound to each upper arm.
+    buckle = shape("cube", "Buckle", (0, front_y(0, pelvis_z) - 0.030, pelvis_z + 0.03),
+                   (0.05, 0.010, 0.05), m=G, bevel=0.003)
+    attach(buckle, pelvis_b.name)
+    for sx in (-1, 1):
+        front_plate(f"WaistPlate_{sx}", pelvis_z + 0.06, 0.13, 0.20, 0.014, R, pelvis_b.name,
+                    tilt=-4.0, x=0.13 * sx)
+
+
+def build_skirt_and_greaves():
+    pel = pelvis_b.name
+    # Dark kilt (cloth cylinder) with red front flap and gold trim.
+    skirt = shape("cyl", "Kilt", (0, 0, pelvis_z - 0.14), (0.20, 0.13, 0.30), m=CLOTH)
+    attach(skirt, pel)
+    flap = shape("cube", "KiltFlap", (0, -0.142, pelvis_z - 0.18), (0.12, 0.012, 0.26),
+                 m=R, bevel=0.004)
+    attach(flap, pel)
+    flap_t = shape("cube", "KiltFlapTrim", (0, -0.150, pelvis_z - 0.18), (0.128, 0.004, 0.268), m=G)
+    attach(flap_t, pel)
+    # Red tassets hanging from the belt over each thigh.
+    for sx in (-1, 1):
+        for k, dz in enumerate((0.0, -0.11)):
+            t = shape("cube", f"Tasset_{sx}_{k}", (0.12 * sx, -0.135, pelvis_z - 0.16 + dz),
+                      (0.10, 0.012, 0.12), m=R, bevel=0.004)
+            attach(t, pel)
+    # Shin greaves (red plate) with three leather straps, per leg.
+    for b in arm.data.bones:
+        if "calf" in b.name.lower():
+            c = arm.matrix_world @ ((b.head_local + b.tail_local) / 2)
+            yf = front_y(c.x, c.z)
+            gr = shape("cube", f"Greave_{b.name}", (c.x, yf - 0.012, c.z + 0.02),
+                       (0.085, 0.016, 0.22), m=R, bevel=0.005)
+            attach(gr, b.name)
+            gt = shape("cube", f"GreaveTrim_{b.name}", (c.x, yf - 0.022, c.z + 0.02),
+                       (0.092, 0.004, 0.23), m=G)
+            attach(gt, b.name)
+            for k, dz in enumerate((-0.12, -0.04, 0.02)):
+                ring = shape("torus", f"Strap_{b.name}_{k}", (c.x, c.y, c.z + dz), (0.066, 0.066, 0.012), m=LEATHER)
+                attach(ring, b.name)
+    # Boots over the feet.
+    for b in arm.data.bones:
+        if b.name.lower().startswith("foot"):
+            f = arm.matrix_world @ b.head_local
+            boot = shape("cube", f"Boot_{b.name}", (f.x, f.y - 0.04, 0.085), (0.10, 0.25, 0.17),
+                         m=LEATHER, bevel=0.02)
+            attach(boot, b.name)
+            cuff = shape("torus", f"Cuff_{b.name}", (f.x, f.y, 0.16), (0.07, 0.07, 0.022), m=G)
+            attach(cuff, b.name)
+
+
+def build_arms():
     for b in arm.data.bones:
         if "upper" in b.name.lower() and "arm" in b.name.lower():
+            sx = 1.0 if b.head_local.x > 0 else -1.0
             c = arm.matrix_world @ b.head_local
-            pd = shape("sphere", f"Pauldron_{b.name}", tuple(c), (0.085, 0.080, 0.065), m=R)
-            attach(pd, b.name)
-            pt = shape("torus", f"PauldronTrim_{b.name}", tuple(c), (0.095, 0.095, 0.065), m=G)
+            # Three layered pauldrons per shoulder, gold rim on the top one.
+            for k, (dz, dx, sc) in enumerate(((0.035, 0.0, 0.105), (0.005, 0.02, 0.112), (-0.030, 0.04, 0.12))):
+                pd = shape("cyl", f"Pauldron_{b.name}_{k}", (c.x + dx * sx, c.y, c.z + dz),
+                           (sc, sc, 0.030), m=R, bevel=0.003)
+                attach(pd, b.name)
+            pt = shape("torus", f"PauldronTrim_{b.name}", (c.x, c.y, c.z + 0.052),
+                       (0.105, 0.105, 0.010), m=G)
             attach(pt, b.name)
             lo = b.children[0]
-            # Forearm guard along the lower arm.
-            p0 = arm.matrix_world @ (lo.head_local + (lo.tail_local - lo.head_local) * 0.25)
-            p1 = arm.matrix_world @ (lo.head_local + (lo.tail_local - lo.head_local) * 0.85)
-            g = limb(p0, p1, 0.058, f"ArmGuard_{b.name}", R)
-            attach(g, lo.name)
-    # Cape down the back, bound to the spine.
-    zc = (sp_z + neck_z) / 2 - 0.1
-    yb = back_y(0.0, zc)
-    cape = shape("plane", "Cape", (0, yb + 0.01, zc - 0.05), (0.30, 0.50, 1.0),
-                 rot=(math.radians(90), 0, 0), m=M["crimson"])
-    attach(cape, spine_b.name)
-    # Quiver with arrows on the back, bound to the spine.
-    qz = limb((0.10, yb + 0.05, sp_z + 0.02), (0.03, yb + 0.07, sp_z + 0.40), 0.05, "Quiver", M["leather"])
-    attach(qz, spine2_b.name)
+            hand = lo.children[0]
+            # Bracer (red, gold rim) over the forearm, with a gold sun emblem on the outer face.
+            p0 = arm.matrix_world @ (lo.head_local + (lo.tail_local - lo.head_local) * 0.20)
+            p1 = arm.matrix_world @ (lo.head_local + (lo.tail_local - lo.head_local) * 0.80)
+            br = limb(p0, p1, 0.060, f"Bracer_{b.name}", R)
+            attach(br, lo.name)
+            rim = shape("torus", f"BracerRim_{b.name}", tuple(p1), (0.064, 0.064, 0.010), m=G)
+            attach(rim, lo.name)
+            d = (p1 - p0).normalized()
+            emb_pos = (p0 + p1) / 2 + Vector((sx * 0.060, 0, 0))
+            sun = shape("cyl", f"SunEmblem_{b.name}", tuple(emb_pos), (0.022, 0.022, 0.006), m=G)
+            attach(sun, lo.name)
+            # Leather strap wraps on the lower arm.
+            for k, t in enumerate((0.35, 0.55)):
+                q = arm.matrix_world @ (lo.head_local + (lo.tail_local - lo.head_local) * t)
+                w = shape("torus", f"ArmStrap_{b.name}_{k}", tuple(q), (0.064, 0.064, 0.010), m=LEATHER)
+                attach(w, lo.name)
+
+
+def build_back_gear():
+    yb = back_y(0.0, 1.20)
+    # Quiver with arrows on the left shoulder blade.
+    qz = limb((0.12, yb + 0.05, 1.45), (0.16, yb + 0.09, 1.00), 0.050, "Quiver", LEATHER)
+    attach(qz, spine3_b.name)
     for k in range(5):
-        x = 0.06 + 0.012 * k
-        ar = limb((x, yb + 0.06, sp_z + 0.05), (x - 0.02, yb + 0.08, sp_z + 0.44), 0.006,
-                  f"Arrow_{k}", M["wood"])
-        attach(ar, spine2_b.name)
-
-
-def build_bow(hand_name):
-    # Gandiva: a recurve bow in the plane facing the target, held by the bow hand.
-    hand_b = arm.data.bones[hand_name]
-    grip = arm.matrix_world @ ((hand_b.head_local + hand_b.tail_local) / 2)
+        x = 0.12 + 0.010 * (k - 2)
+        ar = limb((x, yb + 0.06, 1.28), (x + 0.010, yb + 0.10, 1.64), 0.0055, f"Arrow_{k}", WOOD)
+        attach(ar, spine3_b.name)
+    # Gandiva: recurve bow carried on the back, string toward the body.
     pts = []
     for i in range(41):
         t = -1 + 2 * i / 40
-        pts.append((grip.x + 0.10 * (1 - t * t), grip.y, grip.z + 0.80 * t))
-    bow = make_curve("Gandiva", pts, 0.012, M["wood"])
-    string = make_curve("BowString", [(grip.x, grip.y, grip.z + 0.80), (grip.x, grip.y, grip.z - 0.80)],
+        pts.append((0.24 + 0.09 * (1 - t * t), yb + 0.12, 1.22 + 0.80 * t))
+    bow = make_curve("Gandiva", pts, 0.012, WOOD)
+    string = make_curve("BowString", [(0.24, yb + 0.12, 1.22 + 0.80), (0.24, yb + 0.12, 1.22 - 0.80)],
                         0.0028, M["string"])
-    attach(bow, hand_b.name)
-    attach(string, hand_b.name)
+    attach(bow, spine3_b.name)
+    attach(string, spine3_b.name)
 
 
-def build_face():
-    """Brows, mouth, beard, tilak, hair cap, topknot, circlet. Anchored to the measured eyes and head top."""
-    eyes = [o for o in bodies if "eye" in o.name.lower()]
-    ev = [o.matrix_world @ v.co for o in eyes for v in o.data.vertices]
-    ez = sum(p.z for p in ev) / len(ev)
-    ey = min(p.y for p in ev)
-    ex = max(abs(p.x) for p in ev)
-    log("eye line z:", round(ez, 3), "eye front y:", round(ey, 3), "eye half-width:", round(ex, 3), "head top:", round(body_top, 3))
-    head_name = head_b.name
-
-    def fy(z):
-        return front_y(0.0, z)
-
+def build_head():
+    hn = head_b.name
+    fy = lambda z: front_y(0.0, z)
     brow_objs = []
     for sx in (-1, 1):
-        b = shape("cube", f"Brow_{sx}", (0.034 * sx, ey - 0.004, ez + 0.036),
-                  (0.026, 0.006, 0.0075), m=M["hair"])
+        b = shape("cube", f"Brow_{sx}", (0.034 * sx, ey - 0.004, ez + 0.036), (0.026, 0.006, 0.0075), m=HAIR)
         brow_objs.append(b)
     for b in brow_objs:
-        attach(b, head_name)
+        attach(b, hn)
     mz = ez - 0.072
     mouth = shape("cube", "Mouth", (0, fy(mz) - 0.003, mz), (0.020, 0.005, 0.0045), m=M["lips"])
-    attach(mouth, head_name)
-    bz = ez - 0.105
-    beard = shape("sphere", "Beard", (0, ey + 0.012, bz), (0.030, 0.010, 0.036), m=M["hair"])
-    attach(beard, head_name)
-    tilak = shape("sphere", "Tilak", (0, fy(ez + 0.058) - 0.002, ez + 0.058), (0.0075, 0.004, 0.0075), m=M["tilak"])
-    attach(tilak, head_name)
-    cap = shape("sphere", "HairCap", (0, ey + 0.120, body_top - 0.030), (0.105, 0.125, 0.080), m=M["hair"])
-    attach(cap, head_name)
-    knot = shape("sphere", "TopknotBun", (0, ey + 0.175, body_top - 0.025), (0.040, 0.040, 0.046), m=M["hair"])
-    attach(knot, head_name)
-    band = shape("torus", "Circlet", (0, ey + 0.085, body_top - 0.020), (0.092, 0.098, 0.040), m=G)
-    attach(band, head_name)
+    attach(mouth, hn)
+    # Short beard along the jaw and chin, with cheek patches.
+    bz = ez - 0.095
+    chin = shape("sphere", "Beard", (0, ey + 0.010, bz), (0.040, 0.016, 0.045), m=HAIR)
+    attach(chin, hn)
+    for sx in (-1, 1):
+        cheek = shape("sphere", f"Cheek_{sx}", (0.042 * sx, ey + 0.012, ez - 0.060), (0.018, 0.012, 0.034), m=HAIR)
+        attach(cheek, hn)
+    mous = shape("sphere", "Moustache", (0, ey - 0.004, ez - 0.060), (0.026, 0.008, 0.008), m=HAIR)
+    attach(mous, hn)
+    # Hair: swept-back cap, topknot bun, and a thin gold circlet.
+    cap = shape("sphere", "HairCap", (0, ey + 0.120, body_top - 0.030), (0.105, 0.125, 0.080), m=HAIR)
+    attach(cap, hn)
+    knot = shape("sphere", "TopknotBun", (0, ey + 0.175, body_top - 0.025), (0.040, 0.040, 0.046), m=HAIR)
+    attach(knot, hn)
+    band = shape("torus", "Circlet", (0, ey + 0.085, body_top - 0.020), (0.092, 0.098, 0.030), m=G)
+    attach(band, hn)
     return brow_objs, mouth, mz
 
 
@@ -454,13 +485,14 @@ def build_expression_keys(brows, mouth, mz):
         add_key(b, "Anger", lambda co: -0.008)
     add_key(mouth, "Smile", lambda co: 0.006 if abs(co.x) > 0.01 else 0.0)
     add_key(mouth, "Grief", lambda co: -0.006 if abs(co.x) > 0.01 else 0.0)
-    add_key(mouth, "Open", lambda co: -0.012 if co.z < mz else 0.0)
+    add_key(mouth, "Open", lambda co: -0.008 if co.z < mz else 0.0)
 
 
-step("armor", build_armor)
-bow_obj_hand = bow_hand or bn("hand_l").name
-step("bow", build_bow, bow_obj_hand)
-face = step("face", build_face)
+step("torso armor", build_torso_armor)
+step("skirt, greaves, boots", build_skirt_and_greaves)
+step("arms", build_arms)
+step("back gear", build_back_gear)
+face = step("head", build_head)
 brows, mouth_obj, mouth_z = face if face else ([], None, 0.0)
 if brows and mouth_obj:
     step("expression keys", build_expression_keys, brows, mouth_obj, mouth_z)
@@ -540,11 +572,11 @@ set_keys({}, {})
 W, H = (360, 500) if QUICK else (720, 1000)
 cz = 1.0
 look((0, -3.4, cz + 0.05), (0, 0, cz), 50)
-render("arjuna_v5_front.png", W, H)
+render("arjuna_v6_front.png", W, H)
 look((2.5, -2.6, cz + 0.35), (0, 0, cz), 50)
-render("arjuna_v5_threequarter.png", W, H)
+render("arjuna_v6_threequarter.png", W, H)
 look((0, 3.2, cz + 0.2), (0, 0, cz), 50)
-render("arjuna_v5_back.png", W, H)
+render("arjuna_v6_back.png", W, H)
 
 FW = 360 if QUICK else 800
 exprs = {
@@ -559,7 +591,7 @@ ez0 = sum((o.matrix_world @ v.co).z for o in bodies if "eye" in o.name.lower() f
 look((0, fy0 - 0.9, ez0 - 0.02), (0, fy0, ez0 - 0.02), 85)
 for name, (mv, bv) in exprs.items():
     set_keys(mv, bv)
-    render(f"arjuna_v5_face_{name}.png", FW, FW)
+    render(f"arjuna_v6_face_{name}.png", FW, FW)
 
 # ---------------------------------------------------------------- export
 set_keys({}, {})

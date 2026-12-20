@@ -1,12 +1,12 @@
 extends "res://scripts/kurukshetra.gd"
 
 ## Chapter 2 archery blockout: aim, draw, wind, release.
-## A dummy stands on the field. The player holds to draw, aims with the view,
-## and releases. Wind pushes the arrow sideways, so the shot is read before it
-## leaves the bow. Four clean hits and Bhishma goes down.
+## A dummy stands on the field. The player drags to aim, holds to draw and
+## releases. Wind pushes the arrow sideways, so the shot is read before it leaves
+## the bow. Four clean hits and Bhishma goes down.
 ## Run with `-- --capture` to save review frames into res://captures.
-## The first-person bow and hands are left out on purpose: the real ones come with
-## Arjuna's arm rig, and a stand-in mesh read worse than an empty frame.
+## Arjuna's first-person bow and hands come with his arm rig; until then the aim
+## readout and the reticle carry the shot.
 
 const TARGET_POS := Vector3(0.0, 1.0, -16.0)
 const TARGET_RADIUS := 1.1
@@ -28,6 +28,9 @@ var wind_arrow: Label
 var end_card: Label
 var dummy: Node3D
 var finished := false
+var aim_yaw := 0.0
+var aim_pitch := 0.0
+var aiming := false
 var state := "aim"
 
 
@@ -56,6 +59,19 @@ func _build_camera() -> void:
 	cam.current = true
 	cam.position = Vector3(0.0, 1.7, 2.0)
 	cam.look_at(TARGET_POS)
+
+
+func _aim_direction() -> Vector3:
+	# The camera's forward, turned by the player's drag.
+	var dir := (TARGET_POS - cam.position).normalized()
+	dir = dir.rotated(Vector3.UP, deg_to_rad(aim_yaw))
+	dir = dir.rotated(cam.global_transform.basis.x.normalized(), deg_to_rad(aim_pitch))
+	return dir
+
+
+func _apply_aim() -> void:
+	var dir := _aim_direction()
+	cam.look_at(cam.position + dir, Vector3.UP)
 
 
 func _build_dummy() -> void:
@@ -190,6 +206,25 @@ func _update_readout() -> void:
 	readout.text = "shots  %d     hits  %d" % [shots, hits]
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if "--capture" in OS.get_cmdline_user_args():
+		return
+	var rel := Vector2.ZERO
+	var dragged := false
+	if event is InputEventScreenDrag:
+		rel = event.relative
+		dragged = true
+	elif event is InputEventMouseMotion:
+		rel = event.relative
+		dragged = event.button_mask != 0
+	if not dragged:
+		return
+	# Drag to aim: the reticle stays in the middle, the world moves.
+	aim_yaw = clamp(aim_yaw - rel.x * 0.15, -30.0, 30.0)
+	aim_pitch = clamp(aim_pitch - rel.y * 0.15, -18.0, 18.0)
+	_apply_aim()
+
+
 func _process(delta: float) -> void:
 	if "--capture" in OS.get_cmdline_user_args():
 		return
@@ -320,6 +355,15 @@ func _run_capture() -> void:
 	_release()
 	await get_tree().create_timer(1.5).timeout
 	await _save(dir, "chapter2_06")
+	# 7. Drag to aim: the same full pull now lands beside him.
+	aim_yaw = 7.0
+	aim_pitch = 2.0
+	_apply_aim()
+	draw = 1.0
+	_refresh_draw_bar()
+	_release()
+	await get_tree().create_timer(0.5).timeout
+	await _save(dir, "chapter2_07")
 	get_tree().quit()
 
 

@@ -5,7 +5,7 @@ extends "res://scripts/kurukshetra.gd"
 ## and releases. Wind pushes the arrow sideways, so the shot is read before it
 ## leaves the bow. Run with `-- --capture` to save review frames into res://captures.
 
-const TARGET_POS := Vector3(0.0, 1.0, -28.0)
+const TARGET_POS := Vector3(0.0, 1.0, -16.0)
 const TARGET_RADIUS := 1.1
 const WIND := 2.6
 
@@ -41,7 +41,7 @@ func _ready() -> void:
 
 func _build_camera() -> void:
 	cam = Camera3D.new()
-	cam.fov = 50.0
+	cam.fov = 45.0
 	cam.near = 0.1
 	cam.far = 800.0
 	add_child(cam)

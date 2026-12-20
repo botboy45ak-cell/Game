@@ -8,6 +8,10 @@ extends "res://scripts/kurukshetra.gd"
 
 const STORY_SCENE := "res://scenes/story.tscn"
 
+const CAM_START := Vector3(6.2, 2.05, 1.6)
+const CAM_END := Vector3(4.5, 1.9, 3.6)
+const CAM_LOOK := Vector3(0.3, 1.25, 8.45)
+
 var drift := 0.0
 var started := false
 var hint: Label
@@ -34,8 +38,8 @@ func _build_camera() -> void:
 	cam.far = 800.0
 	add_child(cam)
 	cam.current = true
-	cam.position = Vector3(4.6, 1.75, 15.6)
-	cam.look_at(Vector3(0.5, 1.35, 8.6))
+	cam.position = CAM_END
+	cam.look_at(CAM_LOOK)
 
 
 func _build_title() -> void:
@@ -45,31 +49,31 @@ func _build_title() -> void:
 	var title := Label.new()
 	title.text = "KURUKSHETRA"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 64)
+	title.add_theme_font_size_override("font_size", 62)
 	title.add_theme_color_override("font_color", Color(0.98, 0.94, 0.86))
 	title.add_theme_color_override("font_outline_color", Color(0.08, 0.06, 0.04))
-	title.add_theme_constant_override("outline_size", 12)
+	title.add_theme_constant_override("outline_size", 10)
 	title.anchor_left = 0.0
 	title.anchor_right = 1.0
 	title.anchor_top = 0.0
 	title.anchor_bottom = 0.0
-	title.offset_top = 54.0
-	title.offset_bottom = 138.0
+	title.offset_top = 50.0
+	title.offset_bottom = 130.0
 	layer.add_child(title)
 
 	var sub := Label.new()
 	sub.text = "The Bow and the Charioteer"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.add_theme_font_size_override("font_size", 28)
-	sub.add_theme_color_override("font_color", Color(0.94, 0.86, 0.70))
+	sub.add_theme_font_size_override("font_size", 26)
+	sub.add_theme_color_override("font_color", Color(0.95, 0.87, 0.72))
 	sub.add_theme_color_override("font_outline_color", Color(0.08, 0.06, 0.04))
 	sub.add_theme_constant_override("outline_size", 8)
 	sub.anchor_left = 0.0
 	sub.anchor_right = 1.0
 	sub.anchor_top = 0.0
 	sub.anchor_bottom = 0.0
-	sub.offset_top = 140.0
-	sub.offset_bottom = 180.0
+	sub.offset_top = 132.0
+	sub.offset_bottom = 172.0
 	layer.add_child(sub)
 
 	hint = Label.new()
@@ -83,16 +87,16 @@ func _build_title() -> void:
 	hint.anchor_right = 1.0
 	hint.anchor_top = 1.0
 	hint.anchor_bottom = 1.0
-	hint.offset_top = -110.0
-	hint.offset_bottom = -60.0
+	hint.offset_top = -76.0
+	hint.offset_bottom = -26.0
 	layer.add_child(hint)
 
 
 func _process(delta: float) -> void:
 	# Slow push-in on the chariot, and a breathing hint line.
-	drift = min(drift + delta * 0.06, 1.0)
-	cam.position = Vector3(4.6, 1.75, 15.6).lerp(Vector3(3.4, 1.85, 12.4), drift)
-	cam.look_at(Vector3(0.5, 1.35, 8.6))
+	drift = min(drift + delta * 0.055, 1.0)
+	cam.position = CAM_START.lerp(CAM_END, drift)
+	cam.look_at(CAM_LOOK)
 	if hint != null:
 		hint.modulate.a = 0.55 + 0.45 * sin(Time.get_ticks_msec() / 420.0)
 

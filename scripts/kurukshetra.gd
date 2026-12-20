@@ -2,17 +2,20 @@ extends Node3D
 
 ## Kurukshetra plain: the first real world scene for the game.
 ## Dawn light, dry earth, two armies facing each other, banners and war chariots,
-## with Arjuna standing beside his chariot and the war camp behind the lines.
+## with Arjuna beside his chariot, Krishna at the reins, and the war camp behind
+## the lines.
 ## Run with `-- --capture` to save review frames into res://captures (used by CI).
 
 const Terrain := preload("res://scripts/world/terrain.gd")
 const Armies := preload("res://scripts/world/armies.gd")
 const Chariot := preload("res://scripts/world/chariot.gd")
 const Camp := preload("res://scripts/world/camp.gd")
+const Characters := preload("res://scripts/world/characters.gd")
 
 const ARMY_Z := -55.0
 const HDRI := "res://assets/hdri/kiara_2_sunrise_1k.hdr"
 const HERO := "res://assets/characters/arjuna_v8.glb"
+const KRISHNA := "res://assets/characters/krishna_v1.glb"
 
 var cam: Camera3D
 
@@ -28,6 +31,7 @@ func _ready() -> void:
 	Chariot.build(self, Vector3(0, 0, 8.0), 8.0)
 	Chariot.build(self, Vector3(-40.0, 0, -38.0), -20.0)
 	_build_arjuna()
+	_build_krishna()
 	_build_camera()
 	if "--capture" in OS.get_cmdline_user_args():
 		_run_capture()
@@ -97,6 +101,11 @@ func _build_arjuna() -> void:
 	hero.position = Vector3(1.45, 0, 10.4)
 	hero.rotation_degrees = Vector3(0, 195.0, 0)
 	add_child(hero)
+
+
+# Krishna at the reins, on the car under the parasol.
+func _build_krishna() -> void:
+	Characters.stand(self, KRISHNA, 1.86, Vector3(0.0, 0.84, 8.35), 188.0)
 
 
 func _build_banners() -> void:
@@ -178,6 +187,7 @@ func _run_capture() -> void:
 		[Vector3(2.0, 1.6, -2.0), Vector3(0, 1.1, 7.0)],  # chariot from the horses' side
 		[Vector3(3.4, 1.8, 12.9), Vector3(1.45, 1.15, 10.4)],  # Arjuna beside the chariot
 		[Vector3(2.0, 6.5, 52.0), Vector3(2.0, 1.2, 33.0)],  # the war camp behind the lines
+		[Vector3(4.2, 1.9, 3.4), Vector3(0.0, 1.15, 8.35)],  # Krishna at the reins
 	]
 	for i in range(shots.size()):
 		cam.position = shots[i][0]

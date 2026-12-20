@@ -6,6 +6,9 @@ extends "res://scripts/kurukshetra.gd"
 ## duty, devotion or knowledge. A tap moves the talk on unless the answers are up.
 ## Run with `-- --capture` to save review frames into res://captures.
 
+const Characters := preload("res://scripts/world/characters.gd")
+const KRISHNA := "res://assets/characters/krishna_v1.glb"
+
 const EXCHANGES := [
 	{
 		"krishna": "You grieve for those who do not need your grief.",
@@ -71,11 +74,17 @@ func _ready() -> void:
 	_build_banners()
 	Chariot.build(self, Vector3(0, 0, 8.0), 8.0)
 	_build_arjuna()
+	_build_krishna()
 	_build_camera()
 	_build_ui()
 	_show_exchange(0)
 	if "--capture" in OS.get_cmdline_user_args():
 		_run_capture()
+
+
+func _build_krishna() -> void:
+	# Krishna on the car at the reins, beside Arjuna, clear of the parasol pole.
+	Characters.stand(self, KRISHNA, 1.86, Vector3(0.0, 0.84, 8.35), 188.0)
 
 
 func _build_camera() -> void:
@@ -85,8 +94,8 @@ func _build_camera() -> void:
 	cam.far = 800.0
 	add_child(cam)
 	cam.current = true
-	cam.position = Vector3(7.4, 2.1, 4.2)
-	cam.look_at(Vector3(0.4, 1.5, 8.6))
+	cam.position = Vector3(7.6, 1.75, 9.6)
+	cam.look_at(Vector3(0.5, 1.45, 9.2))
 
 
 func _build_ui() -> void:

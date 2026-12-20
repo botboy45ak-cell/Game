@@ -96,25 +96,25 @@ static func _gear(soldier: Node3D, metal: Color, cloth: Color) -> void:
 	tip.position = Vector3(0.30, 2.38, 0.11)
 	soldier.add_child(tip)
 
-	# A simple steel helmet over the bare head, with a small crest.
+	# A steel helmet big enough to sit over the base character's head, with a crest.
 	var helmet := MeshInstance3D.new()
 	var helmet_mesh := SphereMesh.new()
-	helmet_mesh.radius = 0.155
-	helmet_mesh.height = 0.30
+	helmet_mesh.radius = 0.225
+	helmet_mesh.height = 0.42
 	helmet_mesh.radial_segments = 10
 	helmet_mesh.rings = 5
 	helmet.mesh = helmet_mesh
 	helmet.material_override = metal_mat
-	helmet.position = Vector3(0, 1.68, 0.0)
-	helmet.scale = Vector3(1.0, 0.95, 1.05)
+	helmet.position = Vector3(0, 1.60, 0.0)
+	helmet.scale = Vector3(1.0, 0.9, 1.05)
 	soldier.add_child(helmet)
 
 	var crest := MeshInstance3D.new()
 	var crest_mesh := BoxMesh.new()
-	crest_mesh.size = Vector3(0.04, 0.10, 0.26)
+	crest_mesh.size = Vector3(0.05, 0.12, 0.30)
 	crest.mesh = crest_mesh
 	crest.material_override = cloth_mat
-	crest.position = Vector3(0, 1.85, 0.0)
+	crest.position = Vector3(0, 1.82, 0.0)
 	soldier.add_child(crest)
 
 	var shield := MeshInstance3D.new()

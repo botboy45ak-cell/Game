@@ -56,8 +56,9 @@ func _build_bow() -> void:
 	# First-person bow: two limbs, a grip and the string, held in the lower right.
 	var bow := Node3D.new()
 	cam.add_child(bow)
-	bow.position = Vector3(0.40, -0.30, -0.62)
-	bow.rotation_degrees = Vector3(0.0, -18.0, 22.0)
+	bow.position = Vector3(0.62, -0.34, -1.05)
+	bow.rotation_degrees = Vector3(0.0, -22.0, 14.0)
+	bow.scale = Vector3(0.85, 0.85, 0.85)
 
 	var limb_mat := StandardMaterial3D.new()
 	limb_mat.albedo_color = Color(0.42, 0.28, 0.15)
@@ -283,7 +284,7 @@ func _spawn_arrow(shot_draw: float) -> void:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.82, 0.74, 0.55)
 	arrow.material_override = mat
-	var start := cam.global_transform * Vector3(0.32, -0.16, -0.75)
+	var start := cam.global_transform * Vector3(0.30, -0.14, -1.00)
 	var point := _aim_point(shot_draw)
 	arrow.position = start
 	arrow_root.add_child(arrow)

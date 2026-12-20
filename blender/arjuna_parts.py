@@ -1,4 +1,4 @@
-"""Arjuna v8 build module. Entry point: blender/build_arjuna.py."""
+"""Arjuna v9 build module. Entry point: blender/build_arjuna.py."""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -8,6 +8,29 @@ from arjuna_kit import *  # noqa: F401,F403
 
 
 from arjuna_fit import *  # noqa: F401,F403
+
+
+# ---------------------------------------------------------------- engraved ornament
+def _chest_y(x, z):
+    """Front y of the outer breastplate surface at (x, z)."""
+    off = 0.017 if z < 1.20 else 0.025 if z < 1.39 else 0.033
+    return front_y(x, z) - off
+
+
+def _petal_front(name, base, tip, hw, mat=RD, bevel=0.0022, bind="deform"):
+    """Closed lotus-petal outline on the breastplate front between base and tip (x, z)."""
+    dx, dz = tip[0] - base[0], tip[1] - base[1]
+    length = math.hypot(dx, dz)
+    ux, uz = dx / length, dz / length
+    nx, nz = -uz, ux
+    pts = []
+    for t, w in ((0.0, 0.0), (0.30, 0.70), (0.58, 1.0), (0.82, 0.60), (1.0, 0.0),
+                 (0.82, -0.60), (0.58, -1.0), (0.30, -0.70)):
+        x = base[0] + ux * length * t + nx * hw * w
+        z = base[1] + uz * length * t + nz * hw * w
+        pts.append((x, _chest_y(x, z) - 0.003, z))
+    pts.append(pts[0])
+    return curve_tube(name, pts, [1.0] * len(pts), bevel, mat, bind=bind, res=0, ures=2)
 
 
 # ---------------------------------------------------------------- torso armor
@@ -59,16 +82,34 @@ def build_torso():
             pts.append((x, front_y(x, z) - 0.038, z))
         curve_tube(f"Neckline_{sx}", pts, [1.0] * len(pts), 0.0045, G, bind="deform", res=1, ures=2)
 
+    # Engraved sun disc on the mid breastplate with flame petals around it,
+    # plus upright lotus petals on the upper and lower plates.
+    sz = 1.300
+    sc = Vector((0.0, _chest_y(0.0, sz) - 0.004, sz))
+    out = Vector((0.0, -1.0, 0.0))
+    q = zquat(out)
+    attach(prim("cyl", "ChestSun", G, pos=sc, rot=q, r1=0.017, r2=0.017, scale=(1, 1, 0.005), seg=16), SP3)
+    attach(prim("torus", "ChestSunRing", G, pos=sc + out * 0.002, rot=q, R=0.020, r=0.0034, seg=18), SP3)
+    for sx in (-1.0, 1.0):
+        for ang, r0, r1, hw in ((0.30, 0.022, 0.046, 0.008), (0.88, 0.022, 0.044, 0.008)):
+            dx, dz = sx * math.sin(ang), math.cos(ang)
+            _petal_front(f"ChestPetal_{int(sx)}_{int(ang * 100)}",
+                         (sx * 0.006 + dx * r0, sz + dz * r0), (dx * r1, sz + dz * r1), hw)
+        for cx, z0, z1, hw in ((0.034, 1.408, 1.462, 0.013), (0.084, 1.402, 1.452, 0.013)):
+            _petal_front(f"ChestPetalUp_{int(sx)}_{int(cx * 1000)}", (sx * cx, z0), (sx * cx, z1), hw)
+        for cx, z0, z1, hw in ((0.042, 1.118, 1.192, 0.014), (0.090, 1.128, 1.198, 0.014)):
+            _petal_front(f"ChestPetalLow_{int(sx)}_{int(cx * 1000)}", (sx * cx, z0), (sx * cx, z1), hw)
+
 
 # ---------------------------------------------------------------- belt and kilt
 KILT_TOP = 1.075
-KILT_BOT = 0.71
+KILT_BOT = 0.715
 
 
 def kilt_radii(z):
     v = clamp01((KILT_TOP - z) / (KILT_TOP - KILT_BOT))
     k = v ** 0.85
-    return 0.170 + 0.090 * k, 0.112 + 0.085 * k
+    return 0.166 + 0.064 * k, 0.110 + 0.062 * k
 
 
 def build_belt_and_kilt():
@@ -93,36 +134,54 @@ def build_belt_and_kilt():
     grid("Kilt", kilt_closed, 48, 8, CLOTH, gap=0.0, thick=0.006, bind="deform", trim=False,
          axis_fn=lambda c: Vector((0, 0.02, c.z)))
 
-    # Layered red tassets: three lapped rows of small pointed plates, front and sides only.
-    rows = ((1.060, 0.972, 0.050, R), (0.985, 0.892, 0.040, R), (0.905, 0.808, 0.031, RD))
-    cols = ((0.16, 0.50), (0.47, 0.84), (0.81, 1.18), (1.15, 1.50))
-    for r, (ztop, zbot, extra, mat) in enumerate(rows):
+    # Layered red tassets: three lapped rows of flat hanging plates with straight seams,
+    # front and sides only. Lower corners are chamfered and each plate hangs a little
+    # different, so the lower edge is slightly uneven.
+    rows = ((1.060, 0.985, 0.042, R, 0.000), (0.985, 0.907, 0.032, R, 0.020),
+            (0.907, 0.828, 0.024, RD, 0.000))
+    cols = ((0.13, 0.50), (0.47, 0.83), (0.80, 1.14), (1.11, 1.39))
+    for r, (ztop, zbot, extra, mat, shift) in enumerate(rows):
         for sx in (-1.0, 1.0):
-            for k, (a0, a1) in enumerate(cols):
-                def plate(u, v, sx=sx, ztop=ztop, zbot=zbot, extra=extra, a0=a0, a1=a1):
-                    a = (a0 + (a1 - a0) * u) * sx
-                    zb = zbot - 0.022 * (1.0 - abs(u * 2 - 1)) ** 1.3
+            for k, (c0, c1) in enumerate(cols):
+                a0 = (c0 + shift) * sx
+                a1 = (c1 + shift) * sx
+
+                def plate(u, v, sx=sx, ztop=ztop, zbot=zbot, extra=extra, a0=a0, a1=a1, r=r, k=k):
+                    jit = 0.007 * math.sin(r * 2.3 + k * 1.7 + (1.0 if sx > 0 else 2.0))
+                    zb = zbot + jit - 0.012 * max(0.0, (abs(u - 0.5) - 0.36) / 0.14)
                     z = ztop + v * (zb - ztop)
+                    e = extra + 0.004 * v
                     rx, ry = kilt_radii(z)
-                    e = extra + 0.006 * v
-                    return Vector(((rx + e) * math.sin(a), 0.02 - (ry + e) * math.cos(a), z))
+                    p0 = Vector(((rx + e) * math.sin(a0), 0.02 - (ry + e) * math.cos(a0), z))
+                    p1 = Vector(((rx + e) * math.sin(a1), 0.02 - (ry + e) * math.cos(a1), z))
+                    return p0 + (p1 - p0) * u       # flat panel: straight seams, no bulge
 
-                grid(f"Tasset_{r}_{int(sx)}_{k}", plate, 5, 3, mat, gap=0.0, thick=0.007,
-                     bind=PEL, trim=True, trim_w=0.0036,
+                grid(f"Tasset_{r}_{int(sx)}_{k}", plate, 6, 2, mat, gap=0.0, thick=0.006,
+                     bind=PEL, trim=True, trim_w=0.0026,
                      axis_fn=lambda c: Vector((0, 0.02, c.z)))
+                # Engraved lotus-petal outline on the plate face.
+                nrm = Vector((math.sin(0.5 * (a0 + a1)), -math.cos(0.5 * (a0 + a1)), 0.0))
+                lv = ((0.50, 0.22), (0.36, 0.42), (0.38, 0.62), (0.50, 0.84),
+                      (0.62, 0.62), (0.64, 0.42), (0.50, 0.22))
+                lpts = []
+                for uu, vv in lv:
+                    q = plate(uu, vv)
+                    lpts.append(q + nrm * 0.0035)
+                curve_tube(f"TassetLeaf_{r}_{int(sx)}_{k}", lpts, [1.0] * len(lpts), 0.0020, RD,
+                           bind=PEL, res=0, ures=2)
 
-    # Pointed red front tabard over the tassets.
+    # Pointed red front tabard over the tassets, hanging close to the plates.
     def tabard(u, v):
-        half = 0.072 * (1.0 - 0.24 * v)
+        half = 0.070 * (1.0 - 0.26 * v)
         x = (u * 2 - 1) * half
-        zb = KILT_BOT - 0.020 - 0.075 * (1.0 - abs(u * 2 - 1)) ** 1.3
+        zb = KILT_BOT - 0.005 - 0.070 * (1.0 - abs(u * 2 - 1)) ** 1.3
         z = KILT_TOP + v * (zb - KILT_TOP)
         rx, ry = kilt_radii(z)
-        bulge = 1.0 - (x / max(rx + 0.05, 1e-3)) ** 2
-        y = 0.02 - (ry + 0.062) * math.sqrt(max(0.05, bulge)) - 0.006 * v
+        bulge = math.sqrt(max(0.05, 1.0 - (x / max(rx + 0.04, 1e-3)) ** 2))
+        y = 0.02 - (ry + 0.040 + 0.015 * (1.0 - v)) * bulge
         return Vector((x, y, z))
 
-    grid("Tabard", tabard, 10, 10, R, gap=0.0, thick=0.008, bind=PEL, trim=True, trim_w=0.0042,
+    grid("Tabard", tabard, 10, 10, R, gap=0.0, thick=0.008, bind=PEL, trim=True, trim_w=0.0040,
          axis_fn=lambda c: Vector((0, 0.02, c.z)))
 
 
@@ -147,31 +206,41 @@ def build_legs():
         limb_spiral(f"ShinStrapA_{int(sx)}", sx, 0.105, 0.480, 1.25, 0.0, 0.028, LEATHER, pad=0.003, thick=0.004)
         limb_spiral(f"ShinStrapB_{int(sx)}", sx, 0.105, 0.480, 1.25, math.pi, 0.028, LEATHER, pad=0.003, thick=0.004)
 
-    # Simple leather sandals: foot shell, thin sole, ankle wraps and instep straps.
-    shell("Sandals", lambda c, n: c.z <= 0.080 and abs(c.x) < 0.26, gap=0.007, thick=0.005,
-          mat=LEATHER, trim=False, pre_smooth=1)
+    # Open-toed leather sandals: heel and mid-foot shell, thin sole, ankle wrap, two
+    # instep straps and one strap over the toes; the toes themselves stay bare skin.
     for sx in (-1.0, 1.0):
         cx, cy, ymin, ymax = foot_bounds(sx)
+        flen = ymax - ymin
+        ytoe = ymin + 0.30 * flen            # front of the foot (toes) stays uncovered
+        shell(f"Sandals_{int(sx)}",
+              lambda c, n, sx=sx, ytoe=ytoe: c.z <= 0.080 and 0.0 < c.x * sx < 0.26 and c.y > ytoe,
+              gap=0.007, thick=0.005, mat=LEATHER, trim=False, pre_smooth=1)
         rx = 0.5 * (max(v.x for v in _body_verts if v.z < 0.05 and v.x * sx > 0)
                     - min(v.x for v in _body_verts if v.z < 0.05 and v.x * sx > 0)) + 0.012
-        ry = 0.5 * (ymax - ymin) + 0.012
+        ry = 0.5 * flen + 0.012
         sole = prim("cyl", f"Sole_{int(sx)}", M["sole"], pos=(cx, cy, 0.006), scale=(rx, ry, 0.011),
                     r1=1.0, r2=1.0, seg=20, bevel=0.002)
         attach(sole, "foot_r" if sx < 0 else "foot_l")
         limb_band(f"AnkleWrap_{int(sx)}", 0.082, 0.160, 0.010, LEATHER_D, thick=0.005,
                   sides=(sx,), bind="deform", trim=False)
-        for i, (y0, w) in enumerate(((cy - 0.050, 0.022), (cy - 0.005, 0.022))):
+        for i, (y0, w) in enumerate(((cy - 0.050, 0.022), (cy - 0.005, 0.022),
+                                      (ytoe + 0.018, 0.024))):
             foot_strap(f"FootStrap_{int(sx)}_{i}", sx, y0, w, LEATHER)
 
 
 # ---------------------------------------------------------------- arms
-def pauldron_cap(name, sx, theta0, theta1, radius, mat):
-    """Spherical shoulder cap centered on the shoulder joint (narrow, lapped lames)."""
+def pauldron_frame(sx):
     top_z = max((v.z for v in _body_verts if v.x * sx > 0.17 and 1.38 < v.z < 1.56), default=1.50)
     S = Vector((sx * 0.212, 0.062, top_z - 0.046))
     e3 = Vector((sx * 0.56, 0.0, 0.83)).normalized()
     e1 = Vector((sx * 0.91, 0.0, -0.42)).normalized()
     e2 = Vector((0.0, 1.0, 0.0))
+    return S, e1, e2, e3
+
+
+def pauldron_cap(name, sx, theta0, theta1, radius, mat):
+    """Spherical shoulder cap centered on the shoulder joint (narrow, lapped lames)."""
+    S, e1, e2, e3 = pauldron_frame(sx)
 
     def pt(u, v):
         phi = 2 * math.pi * u * 1.02
@@ -188,6 +257,19 @@ def build_arms():
         # Pauldrons: two short lapped lames over the shoulder cap only.
         pauldron_cap(f"Pauldron_{int(sx)}_0", sx, 0.10, 1.12, 0.088, R)
         pauldron_cap(f"Pauldron_{int(sx)}_1", sx, 0.80, 1.62, 0.098, RD)
+
+        # Engraved lotus-petal ribs across the front of the upper lame.
+        S, e1, e2, e3 = pauldron_frame(sx)
+        for j, th0 in enumerate((0.22, 0.42, 0.62)):
+            pts = []
+            for i in range(5):
+                t = i / 4
+                phi = -0.5 * math.pi + (-1.0 + 2.0 * t)
+                th = th0 + 0.09 * math.sin(math.pi * t)
+                rr = 0.088 * (1.0 + 0.10 * (th / 1.6) ** 2) + 0.0035
+                pts.append(S + (e3 * math.cos(th) + (e1 * math.cos(phi) + e2 * math.sin(phi)) * math.sin(th)) * rr)
+            curve_tube(f"PauldronRib_{int(sx)}_{j}", pts, [0.5, 0.9, 1.0, 0.9, 0.5], 0.0022, RD,
+                       bind="deform", res=0, ures=2)
 
         # Forearm: left arm gets the red bracer with the sun emblem, right arm gets leather wraps.
         p0, p1 = EL[sx], WR[sx]
@@ -234,8 +316,8 @@ def build_arms():
 # ---------------------------------------------------------------- back gear: quiver, bow
 def build_back():
     # Quiver: diagonal across the back, mouth over the left shoulder blade.
-    qb = Vector((-0.020, back_y(-0.020, 0.99) + 0.050, 0.99))
-    qt = Vector((0.175, back_y(0.175, 1.56) + 0.054, 1.56))
+    qb = Vector((-0.080, back_y(-0.080, 0.985) + 0.050, 0.985))
+    qt = Vector((0.225, back_y(0.225, 1.555) + 0.054, 1.555))
     qd = (qt - qb).normalized()
     qlen = (qt - qb).length
     attach(prim("cyl", "Quiver", LEATHER, pos=(qb + qt) / 2, rot=zquat(qd), scale=(1, 1, qlen),
@@ -378,18 +460,18 @@ def build_head():
     attach(prim("torus", "TopknotWrap", HAIR, pos=(kx, ky + 0.002, kz + 0.034), R=0.035, r=0.012, seg=18),
            HEAD_BONE)
 
-    # Long hair falling down the back to the shoulder blades: overlapping tapered locks.
-    for k in range(-2, 3):
-        x0 = k * 0.022
-        long_ = 1.0 - 0.045 * abs(k)
-        pts = [(x0, 0.074, 1.800),
-               (x0 * 1.15 + 0.004, 0.098, 1.735),
-               (x0 * 1.25 - 0.004, 0.122, 1.650),
-               (x0 * 1.30 + 0.005, 0.132, 1.570),
-               (x0 * 1.25, 0.122, 1.500),
-               (x0 * 1.15 + 0.004, 0.112, 1.800 - (1.800 - 1.500) * long_ - 0.040 * long_)]
-        curve_tube(f"BackLock_{k}", pts, [0.7, 1.0, 1.05, 1.0, 0.8, 0.3], 0.022, HAIR, bind=HEAD_BONE,
-                   res=1, ures=3)
+    # Long hair falling down the back to the shoulder blades: three wide locks that
+    # start together at the topknot root and spread out lower down.
+    for k in (-1, 0, 1):
+        x0 = k * 0.040
+        pts = [(x0 * 0.30, 0.070, 1.815),
+               (x0 * 0.80 + 0.004, 0.098, 1.772),
+               (x0 * 1.00 - 0.004, 0.122, 1.705),
+               (x0 * 1.08 + 0.004, 0.136, 1.630),
+               (x0 * 1.04 - 0.003, 0.134, 1.555),
+               (x0 * 0.98, 0.128, 1.478 + 0.034 * abs(k))]
+        curve_tube(f"BackLock_{k}", pts, [0.85, 1.05, 1.12, 1.05, 0.85, 0.30], 0.036, HAIR,
+                   bind=HEAD_BONE, res=2, ures=3)
 
     # Side locks (thicker clump) and two loose thin strands falling by the ears.
     for sx in (-1.0, 1.0):

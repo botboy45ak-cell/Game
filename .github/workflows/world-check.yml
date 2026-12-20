@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "scripts/kurukshetra.gd"
+      - "scripts/world/**"
       - "scenes/kurukshetra.tscn"
       - ".github/workflows/world-check.yml"
   workflow_dispatch:

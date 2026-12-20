@@ -3,6 +3,8 @@ extends RefCounted
 ## Ground, hills, grass, rocks and trees for the Kurukshetra plain.
 ## Grass, rocks and trees use the CC0 Kenney Nature Kit models, copied into
 ## assets/nature by CI. If they are missing, simple primitives are used instead.
+## The kit's own vertex colours come out pink and cyan in Godot, so every
+## instance gets a flat colour material of its own.
 
 const GROUND_TEX := "res://assets/textures/dry_mud_field_diff_1k.jpg"
 const NATURE := "res://assets/nature/"
@@ -19,14 +21,14 @@ static func build(parent: Node3D) -> void:
 static func _ground(parent: Node3D) -> void:
 	var ground := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(2000.0, 2000.0)
+	plane.size = Vector2(3000.0, 3000.0)
 	ground.mesh = plane
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(1.0, 1.0, 1.0)
 	mat.roughness = 1.0
 	if ResourceLoader.exists(GROUND_TEX):
 		mat.albedo_texture = load(GROUND_TEX)
-		mat.uv1_scale = Vector3(260.0, 260.0, 1.0)
+		mat.uv1_scale = Vector3(390.0, 390.0, 1.0)
 	else:
 		mat.albedo_color = Color(0.33, 0.29, 0.18)
 	ground.material_override = mat
@@ -51,9 +53,10 @@ static func _ground(parent: Node3D) -> void:
 
 
 static func _hills(parent: Node3D) -> void:
+	# Low dust hills, wide and flat, so the plain reads as a valley not a desert.
 	var rows := [
-		[130.0, Color(0.30, 0.26, 0.25), 14.0, 26.0],
-		[185.0, Color(0.40, 0.34, 0.32), 20.0, 34.0],
+		[150.0, Color(0.40, 0.34, 0.27), 9.0, 40.0],
+		[215.0, Color(0.44, 0.38, 0.32), 14.0, 55.0],
 	]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 20261220
@@ -65,7 +68,7 @@ static func _hills(parent: Node3D) -> void:
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = col
 		mat.roughness = 1.0
-		for i in range(14):
+		for i in range(16):
 			var hill := MeshInstance3D.new()
 			var sphere := SphereMesh.new()
 			sphere.radius = 1.0
@@ -73,11 +76,11 @@ static func _hills(parent: Node3D) -> void:
 			hill.mesh = sphere
 			hill.material_override = mat
 			var angle := rng.randf_range(0.0, TAU)
-			var radius := dist + rng.randf_range(-25.0, 25.0)
+			var radius := dist + rng.randf_range(-30.0, 30.0)
 			var h := hs * rng.randf_range(0.55, 1.0)
 			var w := ws * rng.randf_range(0.6, 1.25)
-			hill.scale = Vector3(w, h, w * 0.7)
-			hill.position = Vector3(cos(angle) * radius, -h * 0.35, sin(angle) * radius)
+			hill.scale = Vector3(w, h, w * 0.6)
+			hill.position = Vector3(cos(angle) * radius, -h * 0.5, sin(angle) * radius)
 			parent.add_child(hill)
 
 
@@ -85,20 +88,16 @@ static func _grass(parent: Node3D) -> void:
 	var big := _load_mesh(NATURE + "grass_large.glb")
 	var small := _load_mesh(NATURE + "plant_bushSmall.glb")
 	if big != null:
-		_scatter(parent, big, 700, 70.0, 25.0, 0.6, 1.4, 0.0, 553)
+		_scatter(parent, big, 700, 70.0, 25.0, 0.6, 1.4, 0.0, 553, Color(0.42, 0.44, 0.22))
 	if small != null:
-		_scatter(parent, small, 260, 65.0, 20.0, 0.5, 1.2, 0.0, 887)
+		_scatter(parent, small, 260, 65.0, 20.0, 0.5, 1.2, 0.0, 887, Color(0.33, 0.36, 0.18))
 	if big == null and small == null:
 		var tuft := CylinderMesh.new()
 		tuft.top_radius = 0.0
 		tuft.bottom_radius = 0.10
 		tuft.height = 0.5
 		tuft.radial_segments = 3
-		var tuft_mat := StandardMaterial3D.new()
-		tuft_mat.albedo_color = Color(0.45, 0.42, 0.24)
-		tuft_mat.roughness = 1.0
-		tuft.material = tuft_mat
-		_scatter(parent, tuft, 900, 70.0, 25.0, 0.7, 1.4, 0.0, 771)
+		_scatter(parent, tuft, 900, 70.0, 25.0, 0.7, 1.4, 0.0, 771, Color(0.45, 0.42, 0.24))
 
 
 static func _rocks(parent: Node3D) -> void:
@@ -113,29 +112,26 @@ static func _rocks(parent: Node3D) -> void:
 		var count := 45 if big else 90
 		var s0 := 0.8 if big else 0.4
 		var s1 := 2.0 if big else 1.1
-		_scatter(parent, mesh, count, 68.0, 20.0, s0, s1, 0.0, 300 + i)
+		var shade := Color(0.50, 0.45, 0.38) if big else Color(0.56, 0.51, 0.43)
+		_scatter(parent, mesh, count, 68.0, 20.0, s0, s1, 0.0, 300 + i, shade)
 	if found == 0:
 		var rock := SphereMesh.new()
 		rock.radius = 0.5
 		rock.height = 0.7
 		rock.radial_segments = 5
 		rock.rings = 3
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = Color(0.40, 0.36, 0.30)
-		mat.roughness = 1.0
-		rock.material = mat
-		_scatter(parent, rock, 220, 70.0, 22.0, 0.25, 0.8, 0.05, 5531)
+		_scatter(parent, rock, 220, 70.0, 22.0, 0.25, 0.8, 0.05, 5531, Color(0.42, 0.38, 0.32))
 
 
 static func _trees(parent: Node3D) -> void:
 	var mesh := _load_mesh(NATURE + "tree_simple.glb")
 	if mesh == null:
 		return
-	_scatter(parent, mesh, 9, 55.0, 8.0, 1.4, 2.4, 0.0, 4242, Vector2(-70.0, -30.0))
+	_scatter(parent, mesh, 9, 55.0, 8.0, 1.4, 2.4, 0.0, 4242, Color(0.28, 0.33, 0.17), Vector2(-70.0, -30.0))
 
 
 # Scatters `count` copies of a mesh over a rectangle. z_min/z_max narrow the band.
-static func _scatter(parent: Node3D, mesh: Mesh, count: int, half_x: float, half_z: float, s0: float, s1: float, y: float, seed_value: int, z_band: Vector2 = Vector2(-80.0, 25.0)) -> void:
+static func _scatter(parent: Node3D, mesh: Mesh, count: int, half_x: float, half_z: float, s0: float, s1: float, y: float, seed_value: int, tint: Color, z_band: Vector2 = Vector2(-80.0, 25.0)) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	var mm := MultiMesh.new()
@@ -150,6 +146,10 @@ static func _scatter(parent: Node3D, mesh: Mesh, count: int, half_x: float, half
 		mm.set_instance_transform(i, Transform3D(basis, Vector3(x, y, z)))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = mm
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = tint
+	mat.roughness = 1.0
+	node.material_override = mat
 	parent.add_child(node)
 
 

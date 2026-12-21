@@ -1,0 +1,46 @@
+name: Rules check (headless)
+
+# Runs the rule checks that do not need a viewport: chapter 3's gap timing and
+# chapter 5's volley timing. Each one prints PASS or FAIL and sets the exit code,
+# so a broken rule shows up here before it ever reaches the phone.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/world/gap_watch.gd"
+      - "scripts/world/volley.gd"
+      - "tools/gap_watch_check.gd"
+      - "tools/volley_check.gd"
+      - ".github/workflows/rules-check.yml"
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.4.1"
+
+jobs:
+  rules:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Install Godot engine
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip -d "$HOME/godot-bin"
+          mv "$HOME/godot-bin/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "$HOME/godot-bin/godot"
+          chmod +x "$HOME/godot-bin/godot"
+          echo "$HOME/godot-bin" >> "$GITHUB_PATH"
+
+      - name: Import project
+        run: godot --headless --path . --import || true
+
+      - name: Chapter 3 gap rules
+        run: godot --headless --path . --script tools/gap_watch_check.gd
+
+      - name: Chapter 5 volley rules
+        run: godot --headless --path . --script tools/volley_check.gd

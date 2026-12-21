@@ -25,6 +25,7 @@ var watch := GapWatch.new()
 var cam: Camera3D
 var hud: Label
 var _rider_nodes := {}
+var _down := {}
 
 
 func _ready() -> void:
@@ -33,6 +34,7 @@ func _ready() -> void:
 	var placed := Armies.build_spiral(self, CENTER, Color(0.18, 0.28, 0.52), Color(0.80, 0.64, 0.30), 3.0, 6.0, OUTER_RADIUS, 2.6, GAP_ANGLE, watch.gap_width_deg)
 	print("coil soldiers: ", placed)
 	_build_arjuna()
+	_build_gap_gate()
 	_build_hud()
 	_build_camera()
 	watch.reset()
@@ -117,10 +119,50 @@ func _draw_riders() -> void:
 			_rider_nodes[id] = node
 		else:
 			node.position = pos
-		if state == GapWatch.STOPPED:
-			# He is down: keep him short so the line reads as broken.
-			node.scale = Vector3(node.scale.x, node.scale.y * 0.45, node.scale.z)
+		if state == GapWatch.STOPPED and not _down.has(id):
+			# He is down: lay him out once, so the line reads as broken.
+			_down[id] = true
 			node.rotation_degrees = Vector3(0.0, node.rotation_degrees.y, 78.0)
+			node.position = pos + Vector3(0.0, 0.25, 0.0)
+
+
+# Two tall banners at the mouth of the gap, so the opening reads at 20 m.
+func _build_gap_gate() -> void:
+	var cloth := StandardMaterial3D.new()
+	cloth.albedo_color = Color(0.52, 0.10, 0.09)
+	cloth.roughness = 0.85
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.28, 0.19, 0.12)
+	wood.roughness = 0.9
+	var half := watch.gap_width_deg * 0.5 + 2.5
+	for sign_x in [-1.0, 1.0]:
+		var a := deg_to_rad(GAP_ANGLE + sign_x * half)
+		var foot := CENTER + Vector3(cos(a), 0.0, sin(a)) * (OUTER_RADIUS + 1.5)
+		var pole := MeshInstance3D.new()
+		var pole_mesh := CylinderMesh.new()
+		pole_mesh.top_radius = 0.09
+		pole_mesh.bottom_radius = 0.12
+		pole_mesh.height = 6.4
+		pole_mesh.radial_segments = 8
+		pole.mesh = pole_mesh
+		pole.material_override = wood
+		pole.position = foot + Vector3(0.0, 3.2, 0.0)
+		add_child(pole)
+		var flag := MeshInstance3D.new()
+		var flag_mesh := BoxMesh.new()
+		flag_mesh.size = Vector3(0.06, 2.6, 1.1)
+		flag.mesh = flag_mesh
+		flag.material_override = cloth
+		flag.position = foot + Vector3(0.0, 4.6, 0.0)
+		add_child(flag)
+		var tip := MeshInstance3D.new()
+		var tip_mesh := SphereMesh.new()
+		tip_mesh.radius = 0.14
+		tip_mesh.height = 0.28
+		tip.mesh = tip_mesh
+		tip.material_override = cloth
+		tip.position = foot + Vector3(0.0, 6.5, 0.0)
+		add_child(tip)
 
 
 func _build_hud() -> void:

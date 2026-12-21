@@ -25,3 +25,5 @@ CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_04.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_05.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_06.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_07.png
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2378)

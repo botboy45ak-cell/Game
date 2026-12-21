@@ -416,7 +416,8 @@ func _run_capture() -> void:
 	await _save(dir, "chapter5_00")
 	# 2. An arrow in the air, close enough to read.
 	volley.time = 4.9
-	volley.arrows = [{"id": 1, "born": 4.0, "state": VolleyScript.AIR}]
+	volley.arrows.clear()
+	volley.arrows.append({"id": 1, "born": 4.0, "state": VolleyScript.AIR})
 	_draw_arrows()
 	await get_tree().create_timer(0.2).timeout
 	await _save(dir, "chapter5_01")

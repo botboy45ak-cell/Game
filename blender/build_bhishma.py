@@ -48,89 +48,87 @@ def v2_remove_faulty():
     log("v2: removed faulty head, beard, brow, shoulder and neck pieces:", n)
 
 
-def v2_skin_shell(name, keep, offset, mat, smooth_iters=2):
-    """A thin shell cut from the head's own skin faces (keep(world_point) picks them) and offset outward,
-    so it lies on the skin and cannot float. Rigid to the head bone."""
-    mw = body.matrix_world.copy()
-    bm = bmesh.new()
-    bm.from_mesh(body.data)
-    bm.normal_update()
-    bmesh.ops.transform(bm, matrix=mw, verts=bm.verts)
-    bm.normal_update()
-    kept = {v for v in bm.verts if keep(v.co)}
-    gone = [f for f in bm.faces if not all(v in kept for v in f.verts)]
-    bmesh.ops.delete(bm, geom=gone, context="FACES_ONLY")
-    loose = [v for v in bm.verts if not v.link_faces]
-    bmesh.ops.delete(bm, geom=loose, context="VERTS")
-    bm.normal_update()
-    for v in bm.verts:
-        v.co = v.co + v.normal * offset
-    for _ in range(smooth_iters):
-        new_co = {}
-        for v in bm.verts:
-            if any(e.is_boundary for e in v.link_edges):
-                continue
-            nb = [e.other_vert(v).co for e in v.link_edges]
-            if nb:
-                avg = sum(nb, Vector((0.0, 0.0, 0.0))) / len(nb)
-                new_co[v] = v.co + (avg - v.co) * 0.5
-        for v, co in new_co.items():
-            v.co = co
-    me = bpy.data.meshes.new(name)
-    bm.to_mesh(me)
-    bm.free()
-    obj = bpy.data.objects.new(name, me)
-    coll.objects.link(obj)
-    obj.data.materials.append(mat)
-    smooth(obj)
-    attach(obj, HEAD_BONE)
-    log("v2:", name, "faces", len(me.polygons))
-    return obj
+# ---------------------------------------------------------------- head: hair, beard and brows
+# Copied from the Jayadratha head code (blender/jayadratha_parts.py); hair, beard and brows recoloured
+# white-grey for Bhishma. The gold circlet from the Bhishma build is kept.
+def _import_hair(key, name, mat, zsquash=1.0, zanchor="top"):
+    cands = sorted(glob.glob(os.path.join(BASE_DIR, "**", f"{key}.gltf"), recursive=True))
+    rig = [p for p in cands if "Rigged to Head Bone" in p]
+    path = (rig or cands or [None])[0]
+    if path is None:
+        log("WARNING: missing hairstyle", key)
+        return None
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = list(bpy.context.selected_objects)
+    mesh = next((o for o in new if o.type == "MESH" and key.split("_")[0].lower() in o.name.lower()), None)
+    mesh = mesh or next((o for o in new if o.type == "MESH"), None)
+    h_arm = next((o for o in new if o.type == "ARMATURE"), None)
+    mw = mesh.matrix_world.copy()
+    for m in list(mesh.modifiers):
+        if m.type == "ARMATURE":
+            mesh.modifiers.remove(m)
+    mesh.parent = None
+    mesh.matrix_world = mw
+    if h_arm is not None:
+        bpy.data.objects.remove(h_arm, do_unlink=True)
+    # the kit files ship stray helper meshes (icospheres, a ground plane); drop them
+    for o in list(bpy.context.selected_objects):
+        if o.type in ("ARMATURE", "MESH") and o != mesh:
+            bpy.data.objects.remove(o, do_unlink=True)
+    for o in list(bpy.context.scene.objects):
+        if o.type == "MESH" and o.name.lower().startswith("icosphere"):
+            bpy.data.objects.remove(o, do_unlink=True)
+    mesh.name = name
+    mesh.data.materials.clear()
+    mesh.data.materials.append(mat)
+    smooth(mesh)
+    if zsquash != 1.0:
+        zs = [v.co.z for v in mesh.data.vertices]
+        anchor = max(zs) if zanchor == "top" else min(zs)
+        for v in mesh.data.vertices:
+            v.co.z = anchor + (v.co.z - anchor) * zsquash
+    attach(mesh, HEAD_BONE)
+    return mesh
 
 
-def v2_hair_dome():
-    """A thin white cap that hugs the skull: skin above a soft, uneven hairline (widow's peak in the
-    middle, a little dip at the temples), down the back of the head to the nape. No rim."""
-    zt = max(p.z for p in _body_verts if p.z < 2.0)
-    head = [p for p in _body_verts if zt - 0.12 < p.z < zt - 0.01]
-    cy = 0.5 * (min(p.y for p in head) + max(p.y for p in head))
-
-    def keep(p):
-        if p.z < 1.55 or p.z > 2.0:
-            return False
-        front_line = zt - 0.060 + 0.006 * math.sin(p.x * 150.0) + 0.012 * math.exp(-((p.x / 0.028) ** 2))
-        if p.y > cy:                                  # back of the head: down to the nape, skip the ears
-            if abs(p.x) > 0.072:
-                return p.z > zt - 0.070
-            return p.z > zt - 0.130
-        return p.z > front_line
-
-    v2_skin_shell("HairCap", keep, 0.0105, HAIR, smooth_iters=3)
-
-
-def v2_beard():
-    """Short neat beard: a thin shell on the chin, along the jaw and the cheek edges, and a thin moustache.
-    The lips stay visible between the moustache and the chin. Nothing sits on the cheeks."""
-    def keep(p):
-        if p.y > -0.02 or p.z < 1.545 or p.z > 1.645 or abs(p.x) > 0.085:
-            return False
-        chin = p.z < 1.603 and abs(p.x) < 0.072
-        jaw = abs(p.x) > 0.054 and 1.600 < p.z < 1.640
-        moustache = abs(p.x) < 0.036 and 1.623 < p.z < 1.640
-        return chin or jaw or moustache
-
-    v2_skin_shell("Beard", keep, 0.0048, HAIR, smooth_iters=2)
+def bhishma_beard_and_brows():
+    beard = _import_hair("Hair_Beard", "Beard", HAIR, zsquash=0.99, zanchor="top")
+    if beard is not None:
+        mwb = beard.matrix_world.copy()
+        invb = mwb.inverted()
+        cen = Vector((0.0, 0.0, 1.665))
+        for v in beard.data.vertices:
+            w = mwb @ v.co
+            anchor = Vector((0.0, 0.0, 1.634))
+            w = anchor + (w - anchor) * 0.950        # short beard, trimmed close to the jaw
+            d = w - cen
+            if d.length > 1e-6:
+                w += d.normalized() * 0.0060
+            v.co = invb @ w
+        beard.data.update()
+    brows = _import_hair("Eyebrows_Regular", "Brows", BROW, zsquash=0.86, zanchor="bottom")
+    if brows is not None:
+        mwb = brows.matrix_world.copy()
+        invb = mwb.inverted()
+        cen = Vector((0.0, 0.0, 1.716))
+        for v in brows.data.vertices:
+            w = mwb @ v.co
+            # furrowed: inner ends pulled down and in, so the brows scowl
+            w.z -= 0.0050 * clamp01(1.0 - abs(w.x) / 0.040)
+            d = w - cen
+            if d.length > 1e-6:
+                w += d.normalized() * 0.0022
+            v.co = invb @ w
+        brows.data.update()
 
 
-def v2_brows():
-    """Thin, short, flat brows lying on the brow ridge (ribbons on the skin, not tubes)."""
-    for sx in (-1.0, 1.0):
-        def pt(u, v, sx=sx):
-            x = sx * (0.020 + 0.046 * u)
-            z = 1.714 + 0.010 * math.sin(math.pi * u) - 0.002 * u + (v - 0.5) * 0.0075 * (1.0 - 0.55 * u)
-            return Vector((x, front_y_or(x, z, -0.095) - 0.0035, z))
 
-        grid(f"Brow_{int(sx)}", pt, 12, 2, BROW_GREY, gap=0.0, thick=0.0016, bind=HEAD_BONE, trim=False)
+def bhishma_head():
+    global BROW
+    BROW = BROW_GREY
+    hair = _import_hair("Hair_SimpleParted", "HairCap", HAIR)
+    log("bhishma hair:", hair is not None)
+    bhishma_beard_and_brows()
 
 
 def v2_neck_ring():
@@ -174,9 +172,7 @@ def v2_shoulders():
 
 def v2_rebuild():
     v2_remove_faulty()
-    step("v2 hair", v2_hair_dome)
-    step("v2 beard", v2_beard)
-    step("v2 brows", v2_brows)
+    step("bhishma head", bhishma_head)
     step("v2 neck ring", v2_neck_ring)
     step("v2 shoulders", v2_shoulders)
 

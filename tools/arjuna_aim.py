@@ -56,6 +56,7 @@ bpy.context.view_layer.update()
 # and the top of Gorget_trim), the body skin and the bow keep their arm weights.
 FIX_TORSO = ("Gorget", "Gorget_trim")       # only the parts below the shoulder line
 FIX_ALL = ("Sash", "KneeBand_-1")           # every arm-weighted vertex
+BODY = "SuperHero_Male"                     # base body: its hip and trouser region picks up arm weight
 
 
 def fix_armour_weights():
@@ -64,7 +65,7 @@ def fix_armour_weights():
     for side in ("l", "r"):
         arm_names.update(ARM[side])
     for o in meshes:
-        if o.name not in FIX_TORSO + FIX_ALL:
+        if o.name not in FIX_TORSO + FIX_ALL + (BODY,):
             continue
         g_rest = o.vertex_groups.get(rest) or o.vertex_groups.new(name=rest)
         moved = 0
@@ -75,6 +76,8 @@ def fix_armour_weights():
             wp = o.matrix_world @ v.co
             if o.name in FIX_TORSO and abs(wp.x) > 0.20 and wp.z > 1.38:
                 continue                              # shoulder pad region stays on the arm
+            if o.name == BODY and not (wp.z < 1.36 and abs(wp.x) < 0.18):
+                continue                              # body: only the hip and trouser region, not the arm skin
             total = sum(w for _, w in arm_w)
             for gi, _ in arm_w:
                 o.vertex_groups[gi].remove([v.index])

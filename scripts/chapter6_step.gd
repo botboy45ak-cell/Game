@@ -1,13 +1,13 @@
 extends "res://scripts/chapter6_ring.gd"
 
-## Chapter 6 input and the boy, on top of the ring scene.
+## Chapter 6 input and the men of the ring, on top of the ring scene.
 ##
 ## A tap on the open gap steps through it: on a phone there is no key for it, and
 ## a shot with no pull on the string is a tap that does nothing, so that same tap
 ## is given to the gap.
-## The boy in the middle is laid down after the model has built its own skeleton:
-## the death clip moves his root, so his own transform is set a frame later and
-## left alone, and he stays down like a man who fell.
+## A cut man goes down on his own death clip and stays down, so a fallen spoke
+## lies like a body instead of tipping over like a post.
+## The ring turns faster as the clock runs down, so the forty seconds can be felt.
 
 
 func _ready() -> void:
@@ -23,6 +23,45 @@ func lay_boy() -> void:
 		return
 	boy.rotation_degrees = Vector3(-90.0, 40.0, 0.0)
 	boy.position = MIDDLE + Vector3(0.0, 0.18, 0.0)
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	if state != "play" or t <= 0.0:
+		return
+	# The wheel winds up as the ring closes: up to three times the first speed.
+	var hurry: float = 1.0 + 2.0 * clampf(t / RING_SECONDS, 0.0, 1.0)
+	spin += SPIN * (hurry - 1.0) * delta
+
+
+func _drop_spoke(id: int) -> void:
+	super._drop_spoke(id)
+	if id < 0 or id >= spokes.size() or spokes[id] == null:
+		return
+	var node := spokes[id]
+	for child in node.find_children("*", "AnimationPlayer", true, false):
+		var ap := child as AnimationPlayer
+		if ap == null:
+			continue
+		for clip in ap.get_animation_list():
+			if String(clip).contains("Death"):
+				ap.play(clip)
+				ap.seek(1.4, true)
+				ap.pause()
+				node.rotation_degrees = Vector3(0.0, 0.0, 0.0)
+				return
+
+
+func _stand_spoke(id: int) -> void:
+	if id < 0 or id >= spokes.size() or spokes[id] == null:
+		return
+	var node := spokes[id]
+	for child in node.find_children("*", "AnimationPlayer", true, false):
+		var ap := child as AnimationPlayer
+		if ap != null:
+			ap.stop()
+	node.rotation_degrees = Vector3(0.0, 0.0, 0.0)
+	super._stand_spoke(id)
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -40,7 +40,7 @@ jobs:
       - name: Commit the GLB and proof renders back to the branch
         if: always()
         run: |
-          git add tools/arjuna_clips.py .github/workflows/design-arjuna-clips.yml assets/characters/arjuna_v9.glb design/renders/arjuna_v9_draw_midframe.png design/renders/arjuna_v9_release_frame.png design/renders/arjuna-clips-log.txt || true
+          git add tools/arjuna_clips.py .github/workflows/design-arjuna-clips.yml assets/characters/arjuna_v9.glb design/renders/arjuna_v9_*.png design/renders/arjuna-clips-log.txt || true
           if git diff --cached --quiet; then
             echo "nothing new to commit"
           else

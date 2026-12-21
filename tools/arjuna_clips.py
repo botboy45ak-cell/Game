@@ -71,13 +71,21 @@ BONES = [bn(n) for n in ("upperarm_l", "lowerarm_l", "hand_l", "upperarm_r", "lo
 log("clip bones", BONES)
 
 
-# ---- props parented to bones: skin them 100% to that bone so they follow it
-def rigid_to_bones():
+# ---- props that are not skinned (bow, shoulder plates, armour pieces, ...): skin every vertex 100%
+# to the nearest bone segment, so each piece follows the bone it sits on in the clips.
+def dist_point_segment(p, a, b):
+    ab = b - a
+    L2 = ab.length_squared
+    t = 0.0 if L2 < 1e-12 else max(0.0, min(1.0, (p - a).dot(ab) / L2))
+    return (p - (a + ab * t)).length
+
+
+def skin_rigid_meshes():
+    segs = [(b.name, arm.matrix_world @ b.head_local, arm.matrix_world @ b.tail_local) for b in arm.data.bones]
     n = 0
     for o in list(scene.objects):
-        if o.type != "MESH" or o.parent_type != "BONE":
+        if o.type != "MESH" or any(m.type == "ARMATURE" for m in o.modifiers):
             continue
-        bone = o.parent_bone
         mw = o.matrix_world.copy()
         for v in o.data.vertices:
             v.co = mw @ v.co
@@ -86,16 +94,21 @@ def rigid_to_bones():
         o.parent = arm
         o.parent_type = "OBJECT"
         o.matrix_parent_inverse = arm.matrix_world.inverted()
-        vg = o.vertex_groups.get(bone) or o.vertex_groups.new(name=bone)
-        vg.add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
+        groups = {}
+        for v in o.data.vertices:
+            best = min(((dist_point_segment(v.co, a, b), name) for name, a, b in segs), key=lambda t: t[0])
+            groups.setdefault(best[1], []).append(v.index)
+        for name, idx in groups.items():
+            vg = o.vertex_groups.get(name) or o.vertex_groups.new(name=name)
+            vg.add(idx, 1.0, "REPLACE")
         mod = o.modifiers.new("Armature", "ARMATURE")
         mod.object = arm
         n += 1
-        log("skinned to", bone, ":", o.name)
-    log("bone-attached props skinned:", n)
+        log("skinned", o.name, "to", sorted(groups.keys())[:4], "...", len(groups), "bones")
+    log("rigid meshes skinned to bones:", n)
 
 
-rigid_to_bones()
+skin_rigid_meshes()
 
 
 def turn(pb, direction):
@@ -295,7 +308,8 @@ for pb in arm.pose.bones:
     pb.matrix_basis = Matrix.Identity(4)
 bpy.context.view_layer.update()
 bpy.ops.export_scene.gltf(filepath=os.path.abspath(GLB), export_format="GLB", export_skins=True,
-                          export_morph=False, export_animations=True, export_animation_mode="ACTIONS")
+                          export_morph=False, export_animations=True, export_animation_mode="ACTIONS",
+                          export_nla_strips=False)
 log("EXPORTED", GLB)
 
 # ---- check: re-import the exported file

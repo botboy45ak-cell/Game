@@ -1,9 +1,10 @@
 extends Node3D
 
 ## Chapter 3, first playable piece: Drona's coil, the gap in it, and the riders
-## coming out of the gap toward Arjuna. The gap walks around the coil and closes,
-## one rider at a time comes through, and the run ends when enough get past.
-## Shooting is not wired yet: this scene proves the field, the timing and the riders.
+## coming out of the gap toward Arjuna. The gap walks around the coil, one rider at
+## a time comes through, and the player drags to aim and lets go to shoot. A shot
+## that lands while a rider is still in the opening stops him; three through and the
+## gap is lost, six stopped and it holds.
 ## Run with `-- --capture` to save review frames into res://captures (used by CI).
 
 const Terrain := preload("res://scripts/world/terrain.gd")
@@ -19,6 +20,8 @@ const HERO := "res://assets/characters/arjuna_v8.glb"
 const PLAYER_SPOT := Vector3(0.0, 0.0, -8.0)
 const OUT_RUN := 14.0            # metres a rider covers before he is clear
 const BREACH_LIMIT := 3          # riders through before the gap is lost
+const HITS_TO_HOLD := 6          # stops that hold the gap
+const AIM_DISTANCE := 20.0       # metres from Arjuna to the mouth of the gap
 const HDRI := "res://assets/hdri/kiara_2_sunrise_1k.hdr"
 
 var watch := GapWatch.new()
@@ -26,6 +29,13 @@ var cam: Camera3D
 var hud: Label
 var _rider_nodes := {}
 var _down := {}
+var aim_yaw := 0.0
+var aim_marker: MeshInstance3D
+var draw := 0.0
+var drawing := false
+var hits := 0
+var ended := false
+var end_card: Label
 
 
 func _ready() -> void:
@@ -36,6 +46,7 @@ func _ready() -> void:
 	_build_arjuna()
 	_build_gap_gate()
 	_build_hud()
+	_build_aim_marker()
 	_build_camera()
 	watch.reset()
 	if "--capture" in OS.get_cmdline_user_args():
@@ -45,9 +56,106 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if "--capture" in OS.get_cmdline_user_args():
+		return
+	if ended:
+		return
 	watch.tick(delta)
 	_draw_riders()
 	_draw_hud()
+	_place_aim_marker()
+	# Hold to draw, let go to shoot, the same hand as chapter 2.
+	if Input.is_action_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		drawing = true
+		draw = minf(1.0, draw + delta * 0.9)
+	elif drawing:
+		_release()
+	if watch.through >= BREACH_LIMIT:
+		_end("The gap is lost.")
+	elif hits >= HITS_TO_HOLD:
+		_end("The gap holds.")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if ended:
+		if event is InputEventScreenTouch and event.pressed:
+			get_tree().change_scene_to_file("res://scenes/title.tscn")
+		return
+	if "--capture" in OS.get_cmdline_user_args():
+		return
+	var rel := Vector2.ZERO
+	var dragged := false
+	if event is InputEventScreenDrag:
+		rel = event.relative
+		dragged = true
+	elif event is InputEventMouseMotion:
+		rel = event.relative
+		dragged = event.button_mask != 0
+	if not dragged:
+		return
+	aim_yaw = clampf(aim_yaw - rel.x * 0.18, -40.0, 40.0)
+	_place_aim_marker()
+
+
+# Where the arrow would land, as an angle around the coil, from the player's yaw.
+func _aim_angle() -> float:
+	var lateral := AIM_DISTANCE * tan(deg_to_rad(aim_yaw))
+	return GAP_ANGLE - rad_to_deg(atan2(lateral, OUTER_RADIUS))
+
+
+func _release() -> void:
+	drawing = false
+	if draw < 0.2:
+		draw = 0.0
+		return
+	draw = 0.0
+	var result := watch.shoot(_aim_angle(), watch.gap_width_deg * 0.5)
+	if result == "hit":
+		hits += 1
+	_draw_riders()
+	_draw_hud()
+
+
+func _build_aim_marker() -> void:
+	aim_marker = MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.0
+	mesh.bottom_radius = 0.35
+	mesh.height = 1.6
+	mesh.radial_segments = 8
+	aim_marker.mesh = mesh
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.98, 0.94, 0.72)
+	mat.emission_enabled = true
+	mat.emission = Color(0.95, 0.80, 0.35)
+	aim_marker.material_override = mat
+	add_child(aim_marker)
+	_place_aim_marker()
+
+
+func _place_aim_marker() -> void:
+	if aim_marker == null:
+		return
+	var a := deg_to_rad(_aim_angle())
+	aim_marker.position = CENTER + Vector3(cos(a), 0.0, sin(a)) * (OUTER_RADIUS + 2.0) + Vector3(0.0, 1.2, 0.0)
+	aim_marker.rotation_degrees = Vector3(180.0, 0.0, 0.0)
+
+
+func _end(text: String) -> void:
+	ended = true
+	if end_card == null:
+		var layer := CanvasLayer.new()
+		add_child(layer)
+		end_card = Label.new()
+		end_card.set_anchors_preset(Control.PRESET_FULL_RECT)
+		end_card.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		end_card.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		end_card.add_theme_font_size_override("font_size", 64)
+		end_card.add_theme_color_override("font_color", Color(0.98, 0.95, 0.88))
+		end_card.add_theme_color_override("font_outline_color", Color(0.10, 0.08, 0.06))
+		end_card.add_theme_constant_override("outline_size", 12)
+		layer.add_child(end_card)
+	end_card.text = text + "\n\nStopped %d  |  Through %d\n\nTap to the title" % [watch.stopped, watch.through]
 
 
 func _build_sky_and_light() -> void:
@@ -209,6 +317,9 @@ func _run_capture() -> void:
 	for i in range(shots.size()):
 		# Let a rider appear so the frames show the mechanic, not an empty field.
 		watch.tick(1.1)
+		if i == 2:
+			# One clean shot so the frame shows a rider down.
+			watch.shoot(watch.gap_angle_at())
 		_draw_riders()
 		_draw_hud()
 		cam.position = shots[i][0]

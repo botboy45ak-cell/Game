@@ -11,12 +11,12 @@ const Armies := preload("res://scripts/world/armies.gd")
 const Characters := preload("res://scripts/world/characters.gd")
 const GapWatch := preload("res://scripts/world/gap_watch.gd")
 
-const CENTER := Vector3(0.0, 0.0, -20.0)
+const CENTER := Vector3(0.0, 0.0, -58.0)
 const OUTER_RADIUS := 30.0
 const GAP_ANGLE := 90.0
 const RIDER_PATH := "res://assets/characters/base_human_knight.glb"
 const HERO := "res://assets/characters/arjuna_v8.glb"
-const PLAYER_SPOT := Vector3(0.0, 0.0, 14.0)
+const PLAYER_SPOT := Vector3(0.0, 0.0, -8.0)
 const OUT_RUN := 14.0            # metres a rider covers before he is clear
 const BREACH_LIMIT := 3          # riders through before the gap is lost
 const HDRI := "res://assets/hdri/kiara_2_sunrise_1k.hdr"
@@ -150,8 +150,8 @@ func _build_camera() -> void:
 	cam.far = 900.0
 	add_child(cam)
 	cam.current = true
-	cam.position = PLAYER_SPOT + Vector3(0.6, 2.4, 4.2)
-	cam.look_at(Vector3(0.0, 1.4, -8.0))
+	cam.position = PLAYER_SPOT + Vector3(0.9, 2.7, 5.2)
+	cam.look_at(Vector3(0.0, 1.3, -28.0))
 
 
 func _run_capture() -> void:
@@ -159,17 +159,14 @@ func _run_capture() -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	var gap := Armies.spiral_gap_point(CENTER, OUTER_RADIUS, GAP_ANGLE)
 	var shots := [
-		[PLAYER_SPOT + Vector3(0.6, 2.4, 4.2), Vector3(0.0, 1.4, -8.0)],   # over Arjuna's shoulder at the gap
-		[Vector3(0.0, 46.0, 36.0), CENTER],                                 # the whole coil
-		[gap + Vector3(8.0, 3.0, 12.0), gap + Vector3(0, 1.0, 6.0)],        # riders coming out of the gap
-		[Vector3(14.0, 2.0, 10.0), gap],                                    # from the side of the mouth
+		[PLAYER_SPOT + Vector3(0.9, 2.7, 5.2), Vector3(0.0, 1.3, -28.0)],   # over Arjuna's shoulder at the gap
+		[Vector3(0.0, 52.0, -12.0), CENTER],                                # the whole coil
+		[gap + Vector3(9.0, 3.5, 9.0), gap + Vector3(0, 1.0, 2.0)],         # riders coming out of the gap
+		[Vector3(16.0, 2.2, -18.0), gap],                                   # from the side of the mouth
 	]
 	for i in range(shots.size()):
-		# Let a few riders appear so the frames show the mechanic, not an empty field.
-		if i < 2:
-			watch.tick(1.2)
-		else:
-			watch.tick(4.0)
+		# Let a rider appear so the frames show the mechanic, not an empty field.
+		watch.tick(1.1)
 		_draw_riders()
 		_draw_hud()
 		cam.position = shots[i][0]

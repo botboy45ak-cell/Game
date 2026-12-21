@@ -322,6 +322,46 @@ def build_bow():
 
 
 # ---------------------------------------------------------------- head: gold helmet, sun crest, black beard
+def _import_hair(key, name, mat, zsquash=1.0, zanchor="top"):
+    cands = sorted(glob.glob(os.path.join(BASE_DIR, "**", f"{key}.gltf"), recursive=True))
+    rig = [p for p in cands if "Rigged to Head Bone" in p]
+    path = (rig or cands or [None])[0]
+    if path is None:
+        log("WARNING: missing hairstyle", key)
+        return None
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = list(bpy.context.selected_objects)
+    mesh = next((o for o in new if o.type == "MESH" and key.split("_")[0].lower() in o.name.lower()), None)
+    mesh = mesh or next((o for o in new if o.type == "MESH"), None)
+    h_arm = next((o for o in new if o.type == "ARMATURE"), None)
+    mw = mesh.matrix_world.copy()
+    for m in list(mesh.modifiers):
+        if m.type == "ARMATURE":
+            mesh.modifiers.remove(m)
+    mesh.parent = None
+    mesh.matrix_world = mw
+    if h_arm is not None:
+        bpy.data.objects.remove(h_arm, do_unlink=True)
+    # the kit files ship stray helper meshes (icospheres, a ground plane); drop them
+    for o in list(bpy.context.selected_objects):
+        if o.type in ("ARMATURE", "MESH") and o != mesh:
+            bpy.data.objects.remove(o, do_unlink=True)
+    for o in list(bpy.context.scene.objects):
+        if o.type == "MESH" and o.name.lower().startswith("icosphere"):
+            bpy.data.objects.remove(o, do_unlink=True)
+    mesh.name = name
+    mesh.data.materials.clear()
+    mesh.data.materials.append(mat)
+    smooth(mesh)
+    if zsquash != 1.0:
+        zs = [v.co.z for v in mesh.data.vertices]
+        anchor = max(zs) if zanchor == "top" else min(zs)
+        for v in mesh.data.vertices:
+            v.co.z = anchor + (v.co.z - anchor) * zsquash
+    attach(mesh, HEAD_BONE)
+    return mesh
+
+
 def _beard_and_brows():
     beard = _import_hair("Hair_Beard", "Beard", HAIR, zsquash=0.99, zanchor="top")
     if beard is not None:

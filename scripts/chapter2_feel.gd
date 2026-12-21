@@ -4,8 +4,8 @@ extends "res://scripts/chapter2_bow.gd"
 ## the armour, a miss kicks up dust where the arrow lands. Everything else comes
 ## from the scripts below (the bow, the aim, the draw, Bhishma).
 
-const SPARK_LIFETIME := 0.85
-const DUST_LIFETIME := 0.9
+const SPARK_LIFE := 0.6
+const DUST_LIFE := 0.7
 
 
 func _resolve_shot(shot_draw: float) -> void:
@@ -13,50 +13,39 @@ func _resolve_shot(shot_draw: float) -> void:
 	var on_target := Vector2(point.x - TARGET_POS.x, point.y - TARGET_POS.y).length() <= HIT_RADIUS
 	super(shot_draw)
 	if on_target:
-		_burst(point, Color(1.0, 0.82, 0.42), 18, 3.2, 0.020, SPARK_LIFETIME, 0.35)
+		_burst(point, Color(1.0, 0.82, 0.42), 14, 2.6, 0.030, SPARK_LIFE, -1.5, true)
 	else:
-		_burst(point, Color(0.62, 0.52, 0.38), 14, 1.4, 0.035, DUST_LIFETIME, 9.8)
+		_burst(point, Color(0.60, 0.50, 0.36), 10, 1.1, 0.050, DUST_LIFE, 2.0, false)
 
 
-# One short burst of small pieces at a point. Sparks glow and fly flat; dust is
-# bigger, dull and falls back down.
-func _burst(at: Vector3, colour: Color, amount: int, speed: float, size: float, life: float, gravity: float) -> void:
-	var parts := CPUParticles3D.new()
-	parts.amount = amount
-	parts.lifetime = life
-	parts.one_shot = true
-	parts.explosiveness = 0.95
-	parts.direction = Vector3(0.0, 0.4, 1.0)
-	parts.spread = 70.0
-	parts.initial_velocity_min = speed * 0.4
-	parts.initial_velocity_max = speed
-	parts.gravity = Vector3(0.0, -gravity, 0.0)
-	parts.scale_amount_min = size * 0.6
-	parts.scale_amount_max = size
-	parts.emitting = true
-
-	var piece := QuadMesh.new()
-	piece.size = Vector2.ONE
+# One short burst of small balls at a point. They fly out, fall a little and
+# shrink to nothing. Sparks glow warm (lift is negative, so they drift up);
+# dust is dull and drops.
+func _burst(at: Vector3, colour: Color, amount: int, speed: float, size: float, life: float, lift: float, glow: bool) -> void:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = colour
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color.a = 0.95
-	if gravity < 9.0:
+	if glow:
 		mat.emission_enabled = true
 		mat.emission = colour
-		mat.emission_energy_multiplier = 2.2
-	piece.material = mat
-	parts.mesh = piece
-
-	add_child(parts)
-	parts.global_position = at
-	parts.emitting = true
-	_clear_later(parts, life + 0.4)
-
-
-func _clear_later(node: Node, wait: float) -> void:
-	await get_tree().create_timer(wait).timeout
-	if is_instance_valid(node):
-		node.queue_free()
+		mat.emission_energy_multiplier = 2.4
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	for i in range(amount):
+		var ball := MeshInstance3D.new()
+		var mesh := SphereMesh.new()
+		mesh.radius = size * rng.randf_range(0.6, 1.0)
+		mesh.height = mesh.radius * 2.0
+		mesh.radial_segments = 6
+		mesh.rings = 3
+		ball.mesh = mesh
+		ball.material_override = mat
+		add_child(ball)
+		ball.global_position = at + Vector3(rng.randf_range(-0.05, 0.05), rng.randf_range(-0.05, 0.05), 0.0)
+		var dir := Vector3(rng.randf_range(-0.8, 0.8), rng.randf_range(0.0, 0.9), rng.randf_range(-0.2, 0.7)).normalized()
+		var away := at + dir * speed * rng.randf_range(0.5, 1.0) * life + Vector3(0.0, lift * life * life, 0.0)
+		var tween := create_tween()
+		tween.set_parallel(true)
+		tween.tween_property(ball, "global_position", away, life).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_property(ball, "scale", Vector3.ZERO, life).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tween.chain().tween_callback(ball.queue_free)

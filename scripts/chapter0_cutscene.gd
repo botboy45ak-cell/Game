@@ -6,9 +6,6 @@ extends "res://scripts/kurukshetra.gd"
 ## A tap moves to the next beat; each beat also moves on by itself.
 ## Run with `-- --capture` to save one review frame per beat into res://captures.
 
-const Characters := preload("res://scripts/world/characters.gd")
-const KRISHNA := "res://assets/characters/krishna_v1.glb"
-
 const SHOTS := [
 	{"pos": Vector3(-10.0, 11.0, 20.0), "look": Vector3(-16.0, 2.0, -50.0), "line": "Two armies. One field. One family."},
 	{"pos": Vector3(12.0, 1.2, -46.0), "look": Vector3(-26.0, 2.4, -56.0), "line": "On the other side stand the men who taught me to fight."},
@@ -47,7 +44,7 @@ func _ready() -> void:
 
 func _build_krishna() -> void:
 	# Krishna stands at the back of the car with the reins, facing the horses,
-	# clear of the parasol pole on his left.
+	# clear of the parasol pole on his left. Uses the shared helper from the world base.
 	Characters.stand(self, KRISHNA, 1.86, Vector3(0.0, 0.84, 8.35), 188.0)
 
 

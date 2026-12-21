@@ -1,11 +1,11 @@
 [jayadratha] base dir /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE
-15:27:05 | INFO: Data are loaded, start creating Blender stuff
-15:27:05 | INFO: Blender create Mesh node Face
-15:27:05 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
-15:27:05 | INFO: Blender create Mesh node Face.001
-15:27:05 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
-15:27:05 | INFO: Blender create Mesh node Sphere.005_Retopology.004
-15:27:05 | INFO: glTF import finished in 0.07s
+16:28:49 | INFO: Data are loaded, start creating Blender stuff
+16:28:49 | INFO: Blender create Mesh node Face
+16:28:49 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+16:28:49 | INFO: Blender create Mesh node Face.001
+16:28:49 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+16:28:49 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+16:28:49 | INFO: glTF import finished in 0.06s
 [jayadratha] armature bones 65 body verts 7281 eyes Eyes
 [jayadratha] pose baked
 [jayadratha] face: proud and angry
@@ -22,28 +22,28 @@
 [jayadratha] shell Gorget verts 127 z 1.414 1.538 y -0.108 0.169
 [jayadratha] shell Bracer_l verts 128 z 0.988 1.183 y 0.024 0.13
 [jayadratha] shell Bracer_r verts 129 z 0.989 1.195 y 0.009 0.127
-15:27:07 | INFO: Data are loaded, start creating Blender stuff
-15:27:07 | INFO: Blender create Mesh node Plane.006
-15:27:07 | INFO: glTF import finished in 0.02s
-15:27:07 | INFO: Data are loaded, start creating Blender stuff
-15:27:07 | INFO: Blender create Mesh node Cube.001
-15:27:07 | INFO: glTF import finished in 0.02s
+16:28:51 | INFO: Data are loaded, start creating Blender stuff
+16:28:51 | INFO: Blender create Mesh node Plane.006
+16:28:51 | INFO: glTF import finished in 0.02s
+16:28:51 | INFO: Data are loaded, start creating Blender stuff
+16:28:51 | INFO: Blender create Mesh node Cube.001
+16:28:51 | INFO: glTF import finished in 0.02s
 [jayadratha] helmet frame zt 1.81 zb 1.705 rx 0.122 ry 0.139
 [jayadratha] bone-parented props skinned: 33
 [jayadratha] body top before crown 1.81
-[jayadratha] height before scale 1.857 feet -0.0268
-[jayadratha] scaled by 1.0088 lifted 0.027 -> height 1.9 feet -0.0
+[jayadratha] height before scale 1.836 feet -0.0268
+[jayadratha] scaled by 1.02 lifted 0.0273 -> height 1.9 feet 0.0
 /home/runner/work/Game/Game/blender/build_jayadratha.py:44: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   world.use_nodes = True
-00:23.130  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_front.png'
+00:21.867  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_front.png'
 [jayadratha] RENDERED jayadratha_v1_front.png
-00:43.872  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_threequarter.png'
+00:41.586  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_threequarter.png'
 [jayadratha] RENDERED jayadratha_v1_threequarter.png
-01:04.683  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_back.png'
+01:01.928  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_back.png'
 [jayadratha] RENDERED jayadratha_v1_back.png
-01:21.885  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_side.png'
+01:18.693  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_side.png'
 [jayadratha] RENDERED jayadratha_v1_side.png
-01:38.360  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_face.png'
+01:35.691  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_face.png'
 [jayadratha] RENDERED jayadratha_v1_face.png
 [jayadratha] merged 72 meshes into 14 objects
 [jayadratha] decimate Boot_-1 2704 -> 1362
@@ -66,55 +66,55 @@
 [jayadratha] texture T_Superhero_Male_Dark (2048, 2048) -> (2048, 2048) jpeg 70758
 [jayadratha] texture T_Superhero_Male_Normal (2048, 2048) -> (2048, 2048) jpeg 129348
 [jayadratha] texture T_Superhero_Male_Roughness (2048, 2048) -> (2048, 2048) jpeg 163002
-[jayadratha] mesh Eyes z 1.725 1.756 x -0.049 0.049 parent Armature
-[jayadratha] mesh SuperHero_Male z 0.017 1.853 x -0.318 0.311 parent Armature
-[jayadratha] mesh Boot_-1 z 0.0 0.524 x -0.21 0.21 parent Armature
-[jayadratha] mesh BootSole_-1 z 0.027 0.039 x -0.206 0.206 parent Armature
-[jayadratha] mesh BootCuff_-1 z 0.236 1.216 x -0.206 0.309 parent Armature
-[jayadratha] mesh Greave_-1 z 0.148 1.874 x -0.343 0.463 parent Armature
-[jayadratha] mesh Greave_-1_trim z 0.187 1.9 x -0.341 0.343 parent Armature
-[jayadratha] mesh Dhoti z 0.392 1.253 x -0.238 0.242 parent Armature
-[jayadratha] mesh Dhoti_trim z 0.391 1.877 x -0.236 0.245 parent Armature
-[jayadratha] mesh Belt z 1.095 1.22 x -0.335 0.342 parent Armature
-[jayadratha] mesh CuirassLap z 1.159 1.293 x -0.34 0.331 parent Armature
-[jayadratha] mesh Longbow z 0.169 1.776 x 0.239 0.456 parent Armature
-[jayadratha] mesh Beard z 1.591 1.73 x -0.083 0.083 parent Armature
-[jayadratha] mesh Brows z 1.734 1.763 x -0.065 0.065 parent Armature
+[jayadratha] mesh Eyes z 1.745 1.775 x -0.05 0.05 parent Armature
+[jayadratha] mesh SuperHero_Male z 0.018 1.874 x -0.322 0.314 parent Armature
+[jayadratha] mesh Boot_-1 z 0.0 0.53 x -0.212 0.212 parent Armature
+[jayadratha] mesh BootSole_-1 z 0.027 0.04 x -0.208 0.208 parent Armature
+[jayadratha] mesh BootCuff_-1 z 0.239 1.232 x -0.208 0.313 parent Armature
+[jayadratha] mesh Greave_-1 z 0.15 1.895 x -0.347 0.468 parent Armature
+[jayadratha] mesh Greave_-1_trim z 0.189 1.9 x -0.345 0.347 parent Armature
+[jayadratha] mesh Dhoti z 0.397 1.267 x -0.241 0.245 parent Armature
+[jayadratha] mesh Dhoti_trim z 0.395 1.855 x -0.239 0.248 parent Armature
+[jayadratha] mesh Belt z 1.107 1.234 x -0.338 0.346 parent Armature
+[jayadratha] mesh CuirassLap z 1.171 1.308 x -0.344 0.335 parent Armature
+[jayadratha] mesh Longbow z 0.171 1.795 x 0.242 0.461 parent Armature
+[jayadratha] mesh Beard z 1.608 1.75 x -0.084 0.084 parent Armature
+[jayadratha] mesh Brows z 1.753 1.783 x -0.065 0.065 parent Armature
 INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-15:28:44 | INFO: Starting glTF 2.0 export
-15:28:44 | INFO: Extracting primitive: Plane.006
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: Belt
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
-15:28:44 | INFO: Extracting primitive: Boot_-1
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: BootCuff_-1
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: BootSole_-1
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: Cube.001
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: CuirassLap
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: Dhoti
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: Dhoti_trim
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: Face.002
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: Greave_-1
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: Greave_-1_trim
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: Longbow
-15:28:44 | INFO: Primitives created: 1
-15:28:44 | INFO: Extracting primitive: Sphere.005_Retopology.001
-15:28:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-15:28:44 | INFO: Primitives created: 1
-15:28:45 | INFO: Finished glTF 2.0 export in 0.33683323860168457 s
+16:30:25 | INFO: Starting glTF 2.0 export
+16:30:25 | INFO: Extracting primitive: Plane.006
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: Belt
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+16:30:25 | INFO: Extracting primitive: Boot_-1
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: BootCuff_-1
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: BootSole_-1
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: Cube.001
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: CuirassLap
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: Dhoti
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: Dhoti_trim
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: Face.002
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: Greave_-1
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: Greave_-1_trim
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: Longbow
+16:30:25 | INFO: Primitives created: 1
+16:30:25 | INFO: Extracting primitive: Sphere.005_Retopology.001
+16:30:26 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:30:26 | INFO: Primitives created: 1
+16:30:26 | INFO: Finished glTF 2.0 export in 0.3214542865753174 s
 
 [jayadratha] EXPORTED assets/characters/jayadratha_v1.glb
 [jayadratha] GLB size MB 1.96 | meshes 14 | verts 20521 | materials 14 | images [('T_Eye_Normal', 'image/png', 0.02), ('T_Eye_Brown', 'image/png', 0.04), ('T_Superhero_Male_Normal', 'image/jpeg', 0.21), ('Jayadratha_Skin_Tan', 'image/jpeg', 0.05), ('T_Superhero_Male_Roughness', 'image/jpeg', 0.32)]
-[jayadratha] GLB bounds gltf-xyz min [-0.343, 0.0, -0.219] max [0.463, 1.9, 0.217] | height 1.899 | feet y 0.0
+[jayadratha] GLB bounds gltf-xyz min [-0.347, 0.0, -0.221] max [0.468, 1.9, 0.219] | height 1.899 | feet y 0.0
 [jayadratha] HEIGHT CHECK 1.899 in [1.86, 1.94]: True

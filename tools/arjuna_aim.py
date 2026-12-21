@@ -225,8 +225,81 @@ def check_pose(tag):
     return moved
 
 
+def clear_groups(o):
+    for g in list(o.vertex_groups):
+        o.vertex_groups.remove(g)
+
+
+def bind_all_to(o, bone):
+    """Rigid to one bone: every vertex 100% on that bone."""
+    clear_groups(o)
+    vg = o.vertex_groups.new(name=bone)
+    vg.add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
+
+
+def skin_to_arm(o):
+    """Make o a skinned child of the armature (world placement kept), with an Armature modifier."""
+    mw = o.matrix_world.copy()
+    o.parent = None
+    for v in o.data.vertices:
+        v.co = mw @ v.co
+    o.matrix_world = Matrix.Identity(4)
+    o.parent = arm
+    o.parent_type = "OBJECT"
+    o.matrix_parent_inverse = arm.matrix_world.inverted()
+    if not any(m.type == "ARMATURE" for m in o.modifiers):
+        mod = o.modifiers.new("Armature", "ARMATURE")
+        mod.object = arm
+
+
+def bind_bow_to_left_hand():
+    """Bow and string move with the left hand. Rest-pose vertices are placed so that, in the aim pose,
+    the bow sits upright with its centre on the hand bone. Arrows and quiver stay on the back."""
+    apply_aim()
+    hb = arm.data.bones[ARM["l"][2]]
+    P = arm.pose.bones[ARM["l"][2]].matrix.copy()     # hand, aim pose, armature space
+    R = hb.matrix_local.copy()                        # hand, rest, armature space
+    P_inv = P.inverted()
+    hand_mid = (P @ Vector((0.0, 0.0, 0.0)) + P @ Vector((0.0, hb.length, 0.0))) * 0.5
+    bows = [o for o in meshes if o.name in ("Gandiva", "BowString")]
+    pts = [o.matrix_world @ v.co for o in bows for v in o.data.vertices]
+    C0 = Vector(((min(p.x for p in pts) + max(p.x for p in pts)) / 2,
+                 (min(p.y for p in pts) + max(p.y for p in pts)) / 2,
+                 (min(p.z for p in pts) + max(p.z for p in pts)) / 2))
+    dt = hand_mid - C0
+    for o in bows:
+        skin_to_arm(o)
+        for v in o.data.vertices:
+            v.co = R @ P_inv @ (v.co + dt)            # rest position that lands on v + dt in the aim pose
+        bind_all_to(o, ARM["l"][2])
+        o.data.update()
+        log(f"bow: {o.name} bound 100% to {ARM['l'][2]}")
+    apply_aim()
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev_pts = []
+    for o in bows:
+        ev = o.evaluated_get(dg)
+        me = ev.to_mesh()
+        ev_pts += [(ev.matrix_world @ v.co).copy() for v in me.vertices]
+        ev.to_mesh_clear()
+    xs = [p.x for p in ev_pts]; ys = [p.y for p in ev_pts]; zs = [p.z for p in ev_pts]
+    dims = (max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs))
+    cen = Vector(((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2, (max(zs) + min(zs)) / 2))
+    log(f"bow in the aim pose: size x {dims[0]:.3f} y {dims[1]:.3f} z {dims[2]:.3f} (upright if z is largest), "
+        f"centre {[round(c, 3) for c in cen]}, hand centre {[round(c, 3) for c in hand_mid]}")
+
+
+def rebind_props():
+    sash = [o for o in meshes if o.name == "Sash"]
+    for o in sash:
+        bind_all_to(o, bn("pelvis"))
+        log("Sash: all vertices bound 100% to pelvis (the wedge)")
+    bind_bow_to_left_hand()
+
+
 try:
     add_aim()
+    rebind_props()
     apply_aim()
     moved_front = check_pose("pose")
 except Exception:

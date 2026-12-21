@@ -18,5 +18,7 @@ WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio_server.cpp:246)
 
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter5_00.png
-SCRIPT ERROR: Invalid assignment of property or key 'arrows' with value of type 'Array' on a base object of type 'RefCounted (volley.gd)'.
-          at: _run_capture (res://scripts/chapter5_duel.gd:419)
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter5_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter5_02.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter5_03.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter5_04.png

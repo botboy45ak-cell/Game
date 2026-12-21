@@ -1,11 +1,11 @@
 extends "res://scripts/chapter5_duel.gd"
 
-## Chapter 5 dialogue, on top of the duel rule in chapter5_duel.gd.
+## Chapter 5 dialogue and look, on top of the duel rule in chapter5_duel.gd.
 ## Karna speaks while he shoots, so the fight has a voice and the player hears
-## how different his road was. His string snap is called out as it happens.
-## A bow is built in his hands, so the arrows at the player come from somewhere.
-## This file also stops the chapter taking its own review frames when it plays
-## inside the chapter runner, which already takes one frame per chapter.
+## how different his road was. A bow is built in his hands, so the arrows at the
+## player come from somewhere. He is tinted copper and the armies are pushed
+## wide, so the one man shooting at you is never lost among the watchers.
+## This file also stops the chapter taking its own frames inside the runner.
 
 const BEATS := [
 	[4.4, "Karna:  You learned to shoot from a teacher. I learned from hunger."],
@@ -18,11 +18,15 @@ const BEATS := [
 const BOW_R := 0.55
 const SEGMENTS := 7
 const ARC_DEG := 70.0
+const CAM := Vector3(0.92, 1.64, 2.15)
 
 
 func _ready() -> void:
 	super()
+	_frame_shot()
 	_build_bow()
+	_mark_karna()
+	_widen_watchers()
 	if "--capture" in OS.get_cmdline_user_args():
 		return
 	_run_beats()
@@ -34,6 +38,37 @@ func _run_beats() -> void:
 		if state != "play":
 			return
 		_say(String(beat[1]), 3.0)
+
+
+## Arjuna's ear filled the left of the frame, so the camera steps out of him.
+func _frame_shot() -> void:
+	cam.position = CAM
+	cam.look_at(KARNA_CHEST, Vector3.UP)
+
+
+## Copper arms and armour, so the man in the middle is clearly the duellist.
+func _mark_karna() -> void:
+	if karna == null:
+		return
+	var copper := StandardMaterial3D.new()
+	copper.albedo_color = Color(0.52, 0.30, 0.16)
+	copper.metallic = 0.35
+	copper.roughness = 0.5
+	for mesh in karna.find_children("*", "MeshInstance3D", true, false):
+		var m := mesh as MeshInstance3D
+		m.material_override = copper
+
+
+## The watching ranks stand back, so they frame the duel instead of crowding it.
+func _widen_watchers() -> void:
+	for child in get_children():
+		var node := child as Node3D
+		if node == null:
+			continue
+		if node.position.z > -12.0:
+			continue
+		node.position.x *= 1.7
+		node.position.z -= 3.0
 
 
 ## A curved bow of short boxes in Karna's hands, with a string between the tips.

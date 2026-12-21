@@ -1,0 +1,92 @@
+12:19:25 | INFO: Data are loaded, start creating Blender stuff
+12:19:25 | INFO: Blender create Mesh node Arrow_0
+12:19:25 | INFO: Blender create Mesh node Belt
+12:19:25 | INFO: Blender create Mesh node BowString
+12:19:25 | INFO: Blender create Mesh node Cube.001
+12:19:25 | INFO: Blender create Mesh node Face.002
+12:19:25 | INFO: Blender create Mesh node Fletch_0_0
+12:19:25 | INFO: Blender create Mesh node Fletch_0_1
+12:19:25 | INFO: Blender create Mesh node Gandiva
+12:19:25 | INFO: Blender create Mesh node Gorget
+12:19:25 | INFO: Blender create Mesh node Gorget_trim
+12:19:25 | INFO: Blender create Mesh node GorgetBase
+12:19:25 | INFO: Blender create Mesh node Plane.002
+12:19:25 | INFO: Blender create Mesh node KneeBand_-1
+12:19:25 | INFO: Blender create Mesh node Sash
+12:19:25 | INFO: Blender create Mesh node Sole_-1
+12:19:25 | INFO: Blender create Mesh node Sphere.005_Retopology.001
+12:19:25 | INFO: glTF import finished in 0.14s
+[arjuna-clips] before: verts 24083 min [-0.9511, -1.0, -1.0] max [0.9511, 1.0, 1.98] meshes 17
+[arjuna-clips] bones 65 animations already in file: 0
+[arjuna-clips] clip bones ['upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r', 'thigh_l', 'calf_l', 'thigh_r', 'calf_r']
+[arjuna-clips] clip draw: frames 1-31 = 1.25 s
+[arjuna-clips] clip release: frames 1-13 = 0.50 s
+[arjuna-clips] clip walk: frames 1-49 = 2.00 s
+/home/runner/work/Game/Game/tools/arjuna_clips.py:168: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:13.648  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_midframe.png'
+[arjuna-clips] RENDERED arjuna_v9_draw_midframe.png clip draw frame 16
+00:26.772  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_frame.png'
+[arjuna-clips] RENDERED arjuna_v9_release_frame.png clip release frame 4
+INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+12:19:52 | INFO: Starting glTF 2.0 export
+12:19:52 | INFO: Extracting primitive: Arrow_0
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Belt
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: BowString
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Cube.001
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Face.002
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Fletch_0_0
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Fletch_0_1
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Gandiva
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Gorget
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Gorget_trim
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: GorgetBase
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Plane.002
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: KneeBand_-1
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Sash
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Sole_-1
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Extracting primitive: Sphere.005_Retopology.001
+12:19:52 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:19:52 | INFO: Primitives created: 1
+12:19:52 | INFO: Finished glTF 2.0 export in 0.7160940170288086 s
+
+[arjuna-clips] EXPORTED assets/characters/arjuna_v9.glb
+12:19:52 | INFO: Data are loaded, start creating Blender stuff
+12:19:52 | INFO: Blender create Mesh node Arrow_0
+12:19:52 | INFO: Blender create Mesh node Belt
+12:19:52 | INFO: Blender create Mesh node BowString
+12:19:52 | INFO: Blender create Mesh node Cube.001
+12:19:52 | INFO: Blender create Mesh node Face.002
+12:19:52 | INFO: Blender create Mesh node Fletch_0_0
+12:19:52 | INFO: Blender create Mesh node Fletch_0_1
+12:19:52 | INFO: Blender create Mesh node Gandiva
+12:19:52 | INFO: Blender create Mesh node Gorget
+12:19:52 | INFO: Blender create Mesh node Gorget_trim
+12:19:52 | INFO: Blender create Mesh node GorgetBase
+12:19:52 | INFO: Blender create Mesh node Plane.002
+12:19:52 | INFO: Blender create Mesh node KneeBand_-1
+12:19:52 | INFO: Blender create Mesh node Sash
+12:19:52 | INFO: Blender create Mesh node Sole_-1
+12:19:52 | INFO: Blender create Mesh node Sphere.005_Retopology.001
+12:19:53 | INFO: glTF import finished in 0.20s
+[arjuna-clips] after: verts 24557 min [-0.9511, -1.0, -1.0] max [0.9511, 1.0, 1.98] meshes 17
+[arjuna-clips] geometry unchanged: False
+[arjuna-clips] animations in GLB: ['draw', 'release', 'walk']
+[arjuna-clips]   draw: frames 1-31
+[arjuna-clips]   release: frames 1-13
+[arjuna-clips]   walk: frames 1-49

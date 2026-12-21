@@ -183,9 +183,9 @@ def build_dhoti():
 # ---------------------------------------------------------------- torso
 def build_torso():
     """Bronze heart guard on the chest (character's left), fitted to the front surface."""
-    shell("HeartGuard", lambda c, n: 1.160 <= c.z <= 1.300 and 0.010 <= c.x <= 0.150
+    shell("HeartGuard", lambda c, n: 1.135 <= c.z <= 1.345 and 0.000 <= c.x <= 0.175
           and n.y < -0.35 and not is_arm(c, 0.05),
-          gap=0.010, thick=0.008, mat=BRONZE, trim=True, trim_w=0.0040, trim_mat=G, boundary_smooth=8)
+          gap=0.009, thick=0.008, mat=BRONZE, trim=True, trim_w=0.0040, trim_mat=G, boundary_smooth=8)
 
 
 def build_shawl():
@@ -216,12 +216,12 @@ def build_bow():
     pts, rad = [], []
     for i in range(13):
         t = -1 + 2 * i / 12
-        z = 1.10 + 0.24 * t
-        x = -0.06 + 0.03 * t
-        y = back_y_or(x, z) + 0.035 + 0.050 * (1 - t * t)
+        z = 1.12 + 0.26 * t
+        x = -0.10 + 0.04 * t
+        y = back_y_or(x, z) + 0.060 + 0.070 * (1 - t * t)   # bulges out from the back
         pts.append((x, y, z))
-        rad.append(0.8)
-    curve_tube("ShortBow", pts, rad, 0.0130, M["wood"], bind="deform", res=2, ures=2)
+        rad.append(1.0)
+    curve_tube("ShortBow", pts, rad, 0.0160, M["wood"], bind="deform", res=2, ures=2)
 
 
 # ---------------------------------------------------------------- head: grey hair, short beard

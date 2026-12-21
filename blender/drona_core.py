@@ -86,32 +86,67 @@ for img in bpy.data.images:
 
 
 # ---------------------------------------------------------------- broaden the build
+def _laplacian(sel, iters, lam):
+    """Relax the selected body vertices toward their neighbours: softens muscle cuts, keeps the outline."""
+    me = body.data
+    nb = [[] for _ in me.vertices]
+    for e in me.edges:
+        a, b = e.vertices
+        nb[a].append(b)
+        nb[b].append(a)
+    idx = [i for i, v in enumerate(me.vertices) if sel(v.co)]
+    for _ in range(iters):
+        co = [v.co.copy() for v in me.vertices]
+        for i in idx:
+            if nb[i]:
+                avg = sum((co[j] for j in nb[i]), Vector((0.0, 0.0, 0.0))) / len(nb[i])
+                me.vertices[i].co = co[i] + (avg - co[i]) * lam
+    me.update()
+
+
 def broaden_body():
-    """Drona: a lean old teacher. Narrower shoulders and chest, slim neck, straight back, lighter legs."""
-    for v in body.data.vertices:
+    """Drona: an older, softer build. Narrower shoulders, slimmer arms, a flatter chest plate for the
+    heart guard, a softer chest with no muscle cuts, a slightly fuller waist. Legs lighter than the base."""
+    verts = body.data.vertices
+    front = sorted(v.co.y for v in verts if abs(v.co.x) < 0.17 and 1.12 < v.co.z < 1.36 and v.co.y < 0.0)
+    y_plane = front[len(front) // 2] if front else 0.0
+    for v in verts:
         x, y, z = v.co
         ax = abs(x)
         sx = 1.0 if x >= 0 else -1.0
-        if z > 1.20:                                  # shoulders and chest: narrower than the base
+        if z > 1.20:                                  # shoulders and chest
             w = clamp01((z - 1.20) / 0.12)
-            x *= 1.0 - 0.060 * w
+            x *= 1.0 - 0.10 * w                       # narrower shoulders
             if ax < 0.20 and z < 1.52:
-                y *= 1.0 - 0.030 * w
+                y *= 1.0 - 0.05 * w                   # shallower chest and back
             if z > 1.44 and ax < 0.080:               # slimmer neck
                 k = clamp01((z - 1.44) / 0.06)
-                x *= 1.0 - 0.040 * k
-                y *= 1.0 - 0.030 * k
-        elif 0.86 <= z <= 1.20:                       # waist: a little slimmer
-            k = clamp01(1.0 - abs(z - 1.06) / 0.16)
-            y *= 1.0 - 0.020 * k
-            x *= 1.0 - 0.015 * k
-        else:                                         # legs: slightly lighter than the base
+                x *= 1.0 - 0.05 * k
+                y *= 1.0 - 0.04 * k
+        elif 0.86 <= z <= 1.20:                       # waist: softer and a little fuller
+            k = clamp01(1.0 - abs(z - 1.02) / 0.18)
+            y += 0.020 * k
+            x *= 1.0 - 0.02 * clamp01(1.0 - abs(z - 1.06) / 0.16)
+        else:                                         # legs: lighter than the base
             cx = 0.114 * sx
             if ax > 0.02:
                 x = cx + (x - cx) * 0.97
                 y = 0.05 + (y - 0.05) * 0.97
+        if abs(x) < 0.17 and 1.12 < z < 1.36 and y < 0.0:   # flat chest plate
+            y = y_plane + (y - y_plane) * 0.35
         v.co = (x, y, z)
+    for v in verts:                                   # slimmer arms: pull the surface toward the arm axis
+        x, y, z = v.co
+        if abs(x) > 0.16 and 0.90 < z < 1.40:
+            sx = 1.0 if x >= 0 else -1.0
+            t = clamp01((1.455 - z) / 0.491)
+            axx = sx * (0.212 + 0.047 * t)
+            axy = 0.065 + (0.052 - 0.065) * t
+            if abs(x - axx) < 0.12:
+                v.co = (axx + (x - axx) * 0.84, axy + (y - axy) * 0.84, z)
     body.data.update()
+    _laplacian(lambda c: 1.00 < c.z < 1.42 and abs(c.x) < 0.22, 8, 0.5)   # soften the chest
+    log("drona body: narrow shoulders, slim arms, soft chest")
 
 
 step("broaden body", broaden_body)
@@ -134,6 +169,10 @@ def pose_drona():
         pb.matrix = arm.matrix_world.inverted() @ newm
         bpy.context.view_layer.update()
 
+    # slight stoop: the upper spine leans forward, the head comes with it
+    turn(arm.pose.bones["spine_01"], (0.0, -0.20, 0.98))
+    turn(arm.pose.bones["spine_02"], (0.0, -0.22, 0.975))
+    bpy.context.view_layer.update()
     for side, sx in (("l", 1.0), ("r", -1.0)):
         if side == "l":
             # bow hand: straight arm hanging a little out from the body

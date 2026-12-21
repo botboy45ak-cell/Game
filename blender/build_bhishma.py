@@ -18,7 +18,6 @@ Coordinates: meters, Z up, feet at z=0, character faces -Y (camera side).
 """
 import os
 import sys
-import bmesh
 os.environ.setdefault("BHISHMA_VERSION", "v2")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 

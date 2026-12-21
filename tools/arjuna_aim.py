@@ -279,6 +279,53 @@ def look(loc, target, lens):
 
 # the character's right side is -X
 VIEWS = {"front": ((0.0, -3.6, 1.15), (0, 0, 1.10)), "side": ((-3.6, 0.0, 1.15), (0, 0, 1.10))}
+# ---- diagnostic: how far each mesh moves from rest to the aim pose, and each mesh alone in the side view
+def eval_positions():
+    dg = bpy.context.evaluated_depsgraph_get()
+    out = {}
+    for o in meshes:
+        ev = o.evaluated_get(dg)
+        me = ev.to_mesh()
+        out[o.name] = [(ev.matrix_world @ v.co).copy() for v in me.vertices]
+        ev.to_mesh_clear()
+    return out
+
+
+for pb in arm.pose.bones:
+    pb.matrix_basis = Matrix.Identity(4)
+bpy.context.view_layer.update()
+rest_pos = eval_positions()
+apply_aim()
+aim_pos = eval_positions()
+rows = []
+for o in meshes:
+    a, b = rest_pos[o.name], aim_pos[o.name]
+    if len(a) != len(b) or not a:
+        continue
+    d = [(x - y).length for x, y in zip(a, b)]
+    rows.append((max(d), sum(1 for q in d if q > 0.10), o.name))
+for mx, big, nm in sorted(rows, reverse=True):
+    log(f"diag {nm}: max displacement {mx:.3f} m, vertices moved more than 10 cm: {big}")
+
+DIAG = os.path.join(OUT, "arjuna_v10_diag")
+os.makedirs(DIAG, exist_ok=True)
+scene.render.resolution_x, scene.render.resolution_y = 240, 330
+scene.cycles.samples = 8
+look((-3.6, 0.0, 1.15), (0, 0, 1.10), 50)
+for o in meshes:
+    for m in meshes:
+        m.hide_render = m is not o
+    scene.frame_set(1)
+    bpy.context.view_layer.update()
+    safe = "".join(c if c.isalnum() else "_" for c in o.name)
+    scene.render.filepath = os.path.abspath(os.path.join(DIAG, f"diag_{safe}_side.png"))
+    bpy.ops.render.render(write_still=True)
+for m in meshes:
+    m.hide_render = False
+scene.render.resolution_x, scene.render.resolution_y = 480, 660
+scene.cycles.samples = 48
+log("diag renders written to", DIAG)
+
 scene.frame_set(1)
 bpy.context.view_layer.update()
 for view, (loc, tgt) in VIEWS.items():

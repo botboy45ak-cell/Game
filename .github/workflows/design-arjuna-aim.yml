@@ -40,7 +40,7 @@ jobs:
       - name: Commit the GLB, stills and log back to the branch
         if: always()
         run: |
-          git add tools/arjuna_aim.py .github/workflows/design-arjuna-aim.yml assets/characters/arjuna_v10.glb design/renders/arjuna_v10_aim_*.png design/renders/arjuna-aim-log.txt || true
+          git add tools/arjuna_aim.py .github/workflows/design-arjuna-aim.yml assets/characters/arjuna_v10.glb design/renders/arjuna_v10_aim_*.png design/renders/arjuna-aim-log.txt design/renders/arjuna_v10_diag/*.png || true
           if git diff --cached --quiet; then
             echo "nothing new to commit"
           else

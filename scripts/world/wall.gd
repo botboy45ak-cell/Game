@@ -7,6 +7,7 @@ extends Node3D
 
 const Characters := preload("res://scripts/world/characters.gd")
 const SOLDIER := "res://assets/characters/base_human_knight.glb"
+const JAYADRATHA := "res://assets/characters/jayadratha_v1.glb"
 
 const GAP_CHANCE := 0.34      # share of the chapter he is out in the open
 const HIT_RADIUS := 0.55      # metres, how close a shot must land to take a man
@@ -32,9 +33,10 @@ func build(at: Vector3) -> void:
 		front.append(_man(x, FRONT_Z, 0.0))
 	for x in BACK_X:
 		back.append(_man(x, BACK_Z, 0.0))
-	# Jayadratha waits in the middle of the second rank, in plain armour until
-	# his own model is built.
-	jayadratha = Characters.stand(self, SOLDIER, 1.86, origin + Vector3(0.0, 0.0, BACK_Z + 0.9), 0.0)
+	# Jayadratha waits behind the second rank in his own red and gold.
+	jayadratha = Characters.stand(self, JAYADRATHA, 1.90, origin + Vector3(0.0, 0.0, BACK_Z + 0.9), 0.0)
+	if jayadratha == null:
+		jayadratha = Characters.stand(self, SOLDIER, 1.86, origin + Vector3(0.0, 0.0, BACK_Z + 0.9), 0.0)
 	if jayadratha != null:
 		jayadratha.visible = false
 

@@ -8,12 +8,13 @@ const SPARK_LIFE := 0.6
 const DUST_LIFE := 0.7
 
 
-static func spark(parent: Node3D, at: Vector3, amount: int = 14, speed: float = 2.6) -> void:
-	_burst(parent, at, Color(1.0, 0.82, 0.42), amount, speed, 0.030, SPARK_LIFE, -1.5, true)
+## `size` and `life` are scaled up for far hits, so a spark still reads at 20 m.
+static func spark(parent: Node3D, at: Vector3, amount: int = 14, speed: float = 2.6, size: float = 0.030, life: float = SPARK_LIFE) -> void:
+	_burst(parent, at, Color(1.0, 0.82, 0.42), amount, speed, size, life, -1.5, true)
 
 
-static func dust(parent: Node3D, at: Vector3, amount: int = 10, speed: float = 1.1) -> void:
-	_burst(parent, at, Color(0.60, 0.50, 0.36), amount, speed, 0.050, DUST_LIFE, 2.0, false)
+static func dust(parent: Node3D, at: Vector3, amount: int = 10, speed: float = 1.1, size: float = 0.050, life: float = DUST_LIFE) -> void:
+	_burst(parent, at, Color(0.60, 0.50, 0.36), amount, speed, size, life, 2.0, false)
 
 
 static func _burst(parent: Node3D, at: Vector3, colour: Color, amount: int, speed: float, size: float, life: float, lift: float, glow: bool) -> void:

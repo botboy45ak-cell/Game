@@ -44,7 +44,6 @@ var ended := false
 var end_card: Label
 var _clock := 0.0                  # seconds since the chapter started (scaled by slow motion)
 var _through_since := {}           # rider id -> _clock when he got through
-var _down := {}                    # rider id -> ground position where he fell
 var _closing := false              # the winning stop has landed; the end card is coming
 var _flash_rect: ColorRect
 

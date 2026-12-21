@@ -1,21 +1,21 @@
-18:28:14 | INFO: Data are loaded, start creating Blender stuff
-18:28:14 | INFO: Blender create Mesh node Arrow_0
-18:28:14 | INFO: Blender create Mesh node Belt
-18:28:14 | INFO: Blender create Mesh node BowString
-18:28:14 | INFO: Blender create Mesh node Cube.001
-18:28:14 | INFO: Blender create Mesh node Face.002
-18:28:14 | INFO: Blender create Mesh node Fletch_0_0
-18:28:14 | INFO: Blender create Mesh node Fletch_0_1
-18:28:14 | INFO: Blender create Mesh node Gandiva
-18:28:14 | INFO: Blender create Mesh node Gorget
-18:28:14 | INFO: Blender create Mesh node Gorget_trim
-18:28:14 | INFO: Blender create Mesh node GorgetBase
-18:28:14 | INFO: Blender create Mesh node Plane.002
-18:28:14 | INFO: Blender create Mesh node KneeBand_-1
-18:28:14 | INFO: Blender create Mesh node Sash
-18:28:14 | INFO: Blender create Mesh node Sole_-1
-18:28:14 | INFO: Blender create Mesh node Sphere.005_Retopology.001
-18:28:14 | INFO: glTF import finished in 0.16s
+18:30:19 | INFO: Data are loaded, start creating Blender stuff
+18:30:19 | INFO: Blender create Mesh node Arrow_0
+18:30:19 | INFO: Blender create Mesh node Belt
+18:30:19 | INFO: Blender create Mesh node BowString
+18:30:19 | INFO: Blender create Mesh node Cube.001
+18:30:19 | INFO: Blender create Mesh node Face.002
+18:30:19 | INFO: Blender create Mesh node Fletch_0_0
+18:30:19 | INFO: Blender create Mesh node Fletch_0_1
+18:30:19 | INFO: Blender create Mesh node Gandiva
+18:30:19 | INFO: Blender create Mesh node Gorget
+18:30:19 | INFO: Blender create Mesh node Gorget_trim
+18:30:19 | INFO: Blender create Mesh node GorgetBase
+18:30:19 | INFO: Blender create Mesh node Plane.002
+18:30:19 | INFO: Blender create Mesh node KneeBand_-1
+18:30:19 | INFO: Blender create Mesh node Sash
+18:30:19 | INFO: Blender create Mesh node Sole_-1
+18:30:19 | INFO: Blender create Mesh node Sphere.005_Retopology.001
+18:30:20 | INFO: glTF import finished in 0.17s
 [arjuna-aim] vertices before 24083 meshes 17
 [arjuna-aim] keyed bones ['upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r', 'neck_01', 'Head']
 [arjuna-aim] armour Gorget: 871 vertices moved from the arms to pelvis
@@ -26,6 +26,12 @@
 [arjuna-aim] ik r: shoulder [-0.212, 0.065, 1.506] hand target [-0.1, -0.1, 1.6] reach 0.221 of 0.488
 [arjuna-aim] ik r: shoulder [-0.212, 0.065, 1.506] hand target [-0.1, -0.1, 1.6] reach 0.221 of 0.488
 [arjuna-aim] clip Aim: frames 1-30 = 1.25 s
+[arjuna-aim] Sash: all vertices bound 100% to pelvis (the wedge)
+[arjuna-aim] ik r: shoulder [-0.212, 0.065, 1.506] hand target [-0.1, -0.1, 1.6] reach 0.221 of 0.488
+[arjuna-aim] bow: BowString bound 100% to hand_l
+[arjuna-aim] bow: Gandiva bound 100% to hand_l
+[arjuna-aim] ik r: shoulder [-0.212, 0.065, 1.506] hand target [-0.1, -0.1, 1.6] reach 0.221 of 0.488
+[arjuna-aim] bow in the aim pose: size x 0.475 y 0.064 z 1.568 (upright if z is largest), centre [0.264, -0.45, 1.506], hand centre [0.264, -0.45, 1.506]
 [arjuna-aim] ik r: shoulder [-0.212, 0.065, 1.506] hand target [-0.1, -0.1, 1.6] reach 0.221 of 0.488
 [arjuna-aim] pose l: elbow bend 0.00 deg (0 = straight), shoulder z 1.506, elbow [0.237, -0.181, 1.506], wrist [0.261, -0.42, 1.506]
 [arjuna-aim] pose r: elbow bend 126.25 deg (0 = straight), shoulder z 1.506, elbow [-0.308, -0.162, 1.497], wrist [-0.1, -0.1, 1.6]
@@ -33,10 +39,11 @@
 [arjuna-aim] pose bow hand height 1.506 vs shoulder 1.506
 [arjuna-aim] pose head facing (XY) yaw from -Y: 10.0 deg
 [arjuna-aim] pose bones outside the aim set that moved: none
-/home/runner/work/Game/Game/tools/arjuna_aim.py:238: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+/home/runner/work/Game/Game/tools/arjuna_aim.py:311: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   world.use_nodes = True
 [arjuna-aim] ik r: shoulder [-0.212, 0.065, 1.506] hand target [-0.1, -0.1, 1.6] reach 0.221 of 0.488
-[arjuna-aim] diag Sash: max displacement 0.909 m, vertices moved more than 10 cm: 687
+[arjuna-aim] diag Gandiva: max displacement 1.275 m, vertices moved more than 10 cm: 207
+[arjuna-aim] diag BowString: max displacement 1.271 m, vertices moved more than 10 cm: 16
 [arjuna-aim] diag SuperHero_Male: max displacement 0.897 m, vertices moved more than 10 cm: 2701
 [arjuna-aim] diag Gorget_trim: max displacement 0.476 m, vertices moved more than 10 cm: 105
 [arjuna-aim] diag Gorget: max displacement 0.465 m, vertices moved more than 10 cm: 39
@@ -47,91 +54,90 @@
 [arjuna-aim] diag Eyes: max displacement 0.020 m, vertices moved more than 10 cm: 0
 [arjuna-aim] diag Belt: max displacement 0.003 m, vertices moved more than 10 cm: 0
 [arjuna-aim] diag Sole_-1: max displacement 0.000 m, vertices moved more than 10 cm: 0
+[arjuna-aim] diag Sash: max displacement 0.000 m, vertices moved more than 10 cm: 0
 [arjuna-aim] diag Icosphere: max displacement 0.000 m, vertices moved more than 10 cm: 0
-[arjuna-aim] diag Gandiva: max displacement 0.000 m, vertices moved more than 10 cm: 0
 [arjuna-aim] diag Fletch_0_1: max displacement 0.000 m, vertices moved more than 10 cm: 0
 [arjuna-aim] diag Fletch_0_0: max displacement 0.000 m, vertices moved more than 10 cm: 0
-[arjuna-aim] diag BowString: max displacement 0.000 m, vertices moved more than 10 cm: 0
 [arjuna-aim] diag Arrow_0: max displacement 0.000 m, vertices moved more than 10 cm: 0
-00:01.434  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Arrow_0_side.png'
-00:02.034  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Belt_side.png'
-00:02.662  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_BowString_side.png'
-00:03.259  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Brows_side.png'
-00:03.857  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Eyes_side.png'
-00:04.468  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Fletch_0_0_side.png'
-00:05.072  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Fletch_0_1_side.png'
-00:05.678  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Gandiva_side.png'
-00:06.306  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Gorget_side.png'
-00:06.928  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Gorget_trim_side.png'
-00:07.542  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_GorgetBase_side.png'
-00:08.144  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_HairCap_side.png'
-00:08.761  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_KneeBand__1_side.png'
-00:09.385  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Sash_side.png'
-00:09.978  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Sole__1_side.png'
-00:10.681  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_SuperHero_Male_side.png'
-00:11.270  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Icosphere_side.png'
+00:01.572  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Arrow_0_side.png'
+00:02.228  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Belt_side.png'
+00:02.897  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_BowString_side.png'
+00:03.549  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Brows_side.png'
+00:04.206  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Eyes_side.png'
+00:04.865  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Fletch_0_0_side.png'
+00:05.517  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Fletch_0_1_side.png'
+00:06.176  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Gandiva_side.png'
+00:06.855  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Gorget_side.png'
+00:07.533  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Gorget_trim_side.png'
+00:08.198  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_GorgetBase_side.png'
+00:08.857  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_HairCap_side.png'
+00:09.523  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_KneeBand__1_side.png'
+00:10.192  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Sash_side.png'
+00:10.849  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Sole__1_side.png'
+00:11.607  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_SuperHero_Male_side.png'
+00:12.253  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_diag/diag_Icosphere_side.png'
 [arjuna-aim] diag renders written to design/renders/arjuna_v10_diag
-00:16.364  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_aim_front.png'
+00:17.697  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_aim_front.png'
 [arjuna-aim] RENDERED arjuna_v10_aim_front.png
-00:21.091  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_aim_side.png'
+00:22.601  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v10_aim_side.png'
 [arjuna-aim] RENDERED arjuna_v10_aim_side.png
 INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-18:28:35 | INFO: Starting glTF 2.0 export
-18:28:35 | INFO: Extracting primitive: Arrow_0
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Belt
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: BowString
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Cube.001
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Face.002
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Fletch_0_0
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Fletch_0_1
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Gandiva
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Gorget
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Gorget_trim
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: GorgetBase
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Plane.002
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: KneeBand_-1
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Sash
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Sole_-1
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Extracting primitive: Sphere.005_Retopology.001
-18:28:35 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-18:28:35 | INFO: Primitives created: 1
-18:28:35 | INFO: Finished glTF 2.0 export in 0.46935558319091797 s
+18:30:42 | INFO: Starting glTF 2.0 export
+18:30:42 | INFO: Extracting primitive: Arrow_0
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Belt
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: BowString
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Cube.001
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Face.002
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Fletch_0_0
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Fletch_0_1
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Gandiva
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Gorget
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Gorget_trim
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: GorgetBase
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Plane.002
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: KneeBand_-1
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Sash
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Sole_-1
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Extracting primitive: Sphere.005_Retopology.001
+18:30:42 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+18:30:42 | INFO: Primitives created: 1
+18:30:42 | INFO: Finished glTF 2.0 export in 0.48621296882629395 s
 
 [arjuna-aim] EXPORTED assets/characters/arjuna_v10.glb
-18:28:35 | INFO: Data are loaded, start creating Blender stuff
-18:28:35 | INFO: Blender create Mesh node Arrow_0
-18:28:35 | INFO: Blender create Mesh node Belt
-18:28:35 | INFO: Blender create Mesh node BowString
-18:28:35 | INFO: Blender create Mesh node Cube.001
-18:28:35 | INFO: Blender create Mesh node Face.002
-18:28:35 | INFO: Blender create Mesh node Fletch_0_0
-18:28:35 | INFO: Blender create Mesh node Fletch_0_1
-18:28:35 | INFO: Blender create Mesh node Gandiva
-18:28:35 | INFO: Blender create Mesh node Gorget
-18:28:35 | INFO: Blender create Mesh node Gorget_trim
-18:28:36 | INFO: Blender create Mesh node GorgetBase
-18:28:36 | INFO: Blender create Mesh node Plane.002
-18:28:36 | INFO: Blender create Mesh node KneeBand_-1
-18:28:36 | INFO: Blender create Mesh node Sash
-18:28:36 | INFO: Blender create Mesh node Sole_-1
-18:28:36 | INFO: Blender create Mesh node Sphere.005_Retopology.001
-18:28:36 | INFO: glTF import finished in 0.20s
-[arjuna-aim] vertices after 24556 meshes 17
+18:30:42 | INFO: Data are loaded, start creating Blender stuff
+18:30:42 | INFO: Blender create Mesh node Arrow_0
+18:30:42 | INFO: Blender create Mesh node Belt
+18:30:42 | INFO: Blender create Mesh node BowString
+18:30:42 | INFO: Blender create Mesh node Cube.001
+18:30:42 | INFO: Blender create Mesh node Face.002
+18:30:42 | INFO: Blender create Mesh node Fletch_0_0
+18:30:42 | INFO: Blender create Mesh node Fletch_0_1
+18:30:42 | INFO: Blender create Mesh node Gandiva
+18:30:42 | INFO: Blender create Mesh node Gorget
+18:30:42 | INFO: Blender create Mesh node Gorget_trim
+18:30:42 | INFO: Blender create Mesh node GorgetBase
+18:30:42 | INFO: Blender create Mesh node Plane.002
+18:30:42 | INFO: Blender create Mesh node KneeBand_-1
+18:30:42 | INFO: Blender create Mesh node Sash
+18:30:42 | INFO: Blender create Mesh node Sole_-1
+18:30:42 | INFO: Blender create Mesh node Sphere.005_Retopology.001
+18:30:42 | INFO: glTF import finished in 0.21s
+[arjuna-aim] vertices after 24568 meshes 17
 [arjuna-aim] actions: [('Aim', 0.0, 0.0)]
 [arjuna-aim] first vs last frame, largest difference 0.000000 (0 = holds)
 [arjuna-aim] bones outside the aim set that move in the clip: none

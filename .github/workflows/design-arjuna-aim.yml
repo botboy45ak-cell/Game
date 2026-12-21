@@ -1,0 +1,55 @@
+name: Arjuna aim pose (v10)
+
+on:
+  push:
+    paths:
+      - "tools/arjuna_aim.py"
+      - ".github/workflows/design-arjuna-aim.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  aim:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Blender Python module (bpy) and its system libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxi6 libxxf86vm1 libxkbcommon0 libsm6 libgl1 libxfixes3 libxext6 > /dev/null
+          python -m pip install --upgrade pip
+          python -m pip install bpy==5.0.1
+
+      - name: Build the Aim clip into arjuna_v10.glb and render the two stills
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p design/renders
+          python -u tools/arjuna_aim.py 2>&1 | tee design/renders/arjuna-aim-log.txt
+
+      - name: Commit the GLB, stills and log back to the branch
+        if: always()
+        run: |
+          git add tools/arjuna_aim.py .github/workflows/design-arjuna-aim.yml assets/characters/arjuna_v10.glb design/renders/arjuna_v10_aim_*.png design/renders/arjuna-aim-log.txt || true
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+          else
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git commit -m "Arjuna v10 Aim clip and stills from build ${{ github.run_number }} [skip ci]"
+            for attempt in 1 2 3 4; do
+              git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin HEAD:"${GITHUB_REF_NAME}" && break
+              echo "push attempt $attempt failed, retrying"
+              sleep 5
+            done
+          fi

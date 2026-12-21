@@ -41,5 +41,8 @@ CAPTURE saved /home/runner/work/Game/Game/captures/chapter4_01.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter4_02.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter4_03.png
 wall: front standing 4, back 6
+CAPTURE saved /home/runner/work/Game/Game/captures/story_04.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_pause.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_end.png
 WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
      at: cleanup (core/object/object.cpp:2378)

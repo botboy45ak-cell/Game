@@ -83,9 +83,6 @@ def fix_armour_weights():
         log(f"armour {o.name}: {moved} vertices moved from the arms to {rest}")
 
 
-fix_armour_weights()
-
-
 def stats(objs):
     n = sum(len(o.data.vertices) for o in objs)
     return n
@@ -111,6 +108,8 @@ log("keyed bones", ALL)
 
 # character's left is +X (bow side); the bow hand must be on +X
 assert arm.data.bones[ARM["l"][0]].head_local.x > 0, "bow arm is not on +X"
+
+fix_armour_weights()
 
 # ---- aim targets (metres, the same space as the v9 clips)
 FWD = Vector((0.10, -1.0, 0.0)).normalized()  # in front of him (-Y), a little toward his left

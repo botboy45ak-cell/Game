@@ -8,8 +8,8 @@ extends "res://scripts/kurukshetra.gd"
 ## Arjuna's first-person bow and hands come with his arm rig; until then the aim
 ## readout and the reticle carry the shot.
 
-const BASE_POS := Vector3(0.0, 0.0, -16.0)
-const TARGET_POS := Vector3(0.0, 1.0, -16.0)
+const BASE_POS := Vector3(0.0, 0.0, -9.0)
+const TARGET_POS := Vector3(0.0, 1.05, -9.0)
 const BHISHMA := "res://assets/characters/bhishma_v1.glb"
 const TARGET_RADIUS := 1.1
 const HIT_RADIUS := 0.55

@@ -38,11 +38,11 @@ func _draw_riders() -> void:
 			node.position = pos
 
 
-# A rider and his horse under one carrier, so the pair moves as one.
+# A rider and his horse under one carrier, so the pair moves as one. The pair is
+# built at the origin first: the model helpers measure the body in world space,
+# so the carrier only moves once the rider is standing on his horse correctly.
 func _mount(pos: Vector3, yaw: float) -> Node3D:
 	var carrier := Node3D.new()
-	carrier.position = pos
-	carrier.rotation_degrees = Vector3(0.0, yaw, 0.0)
 	add_child(carrier)
 	var body := Characters.stand(carrier, RIDER_PATH, 1.75, Vector3(0.0, RIDE_HEIGHT, 0.0), 0.0)
 	if body == null:
@@ -50,6 +50,8 @@ func _mount(pos: Vector3, yaw: float) -> Node3D:
 		return null
 	body.name = "body"
 	_add_horse(carrier)
+	carrier.position = pos
+	carrier.rotation_degrees = Vector3(0.0, yaw, 0.0)
 	return carrier
 
 

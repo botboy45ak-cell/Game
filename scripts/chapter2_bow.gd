@@ -96,7 +96,8 @@ func _stick(mat: StandardMaterial3D, radius: float) -> MeshInstance3D:
 	return node
 
 
-# A one-metre stick placed between two points, so a limb or the string can move.
+# A one-metre stick placed between two points: scale it to the span first, then
+# turn it, then move it to the middle of the span.
 func _place_stick(node: MeshInstance3D, a: Vector3, b: Vector3) -> void:
 	var span := b - a
 	var length := span.length()
@@ -104,5 +105,6 @@ func _place_stick(node: MeshInstance3D, a: Vector3, b: Vector3) -> void:
 		node.visible = false
 		return
 	node.visible = true
-	var basis := Basis(Quaternion(Vector3.UP, span.normalized()))
-	node.transform = Transform3D(basis.scaled(Vector3(1.0, length, 1.0)), (a + b) * 0.5)
+	var turn := Basis(Quaternion(Vector3.UP, span.normalized()))
+	var stretch := Basis.from_scale(Vector3(1.0, length, 1.0))
+	node.transform = Transform3D(turn * stretch, (a + b) * 0.5)

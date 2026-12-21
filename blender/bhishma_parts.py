@@ -114,12 +114,12 @@ def build_legs():
         # knee-high leather boot: full foot cover, sole, then a shaft up under the dhoti
         ytoe = ymin + 0.34 * (ymax - ymin)      # the toe box covers the toes
         shell(f"Boot_{int(sx)}",
-              lambda c, n, sx=sx, ytoe=ytoe: c.z <= 0.095 and 0.0 < c.x * sx < 0.26 and c.y > ytoe,
+              lambda c, n, sx=sx, ytoe=ytoe: c.z <= 0.100 and 0.0 < c.x * sx < 0.26,
               gap=0.013, thick=0.007, mat=M["boot"], trim=False, pre_smooth=1)
         # rounded toe box in front of the ankle (the kit foot has bare toes; a boot must not)
         tlen = max(0.02, 0.5 * (ymax - ymin))
         attach(prim("sphere", f"BootToe_{int(sx)}", M["boot"],
-                    pos=(cx, ytoe - 0.014, 0.042), scale=(0.046, tlen * 0.58, 0.043), seg=18, rings=10),
+                    pos=(cx, ytoe - 0.020, 0.040), scale=(0.050, tlen * 0.80, 0.042), seg=18, rings=10),
                "foot_r" if sx < 0 else "foot_l")
         cx0, cy0 = leg_axis(sx, 0.05)
         cx1, cy1 = leg_axis(sx, 0.48)
@@ -145,7 +145,7 @@ def build_legs():
 
 
 # ---------------------------------------------------------------- dhoti, hem, belt
-DH_TOP, DH_BOT = 1.065, 0.375
+DH_TOP, DH_BOT = 1.215, 0.375
 GREAVE_LO, GREAVE_HI = 0.165, 0.390
 ADD_LOCKS = True
 
@@ -153,26 +153,29 @@ ADD_LOCKS = True
 def hull_r_max(ang, z):
     """Widest hull radius in a small window, so the cloth keeps clear of the legs."""
     best = 0.0
-    for da in (-0.18, -0.09, 0.0, 0.09, 0.18):
-        for dz in (-0.035, 0.0, 0.035):
+    for da in (-0.10, -0.05, 0.0, 0.05, 0.10):
+        for dz in (-0.030, 0.0, 0.030, 0.060):
             best = max(best, hull_r(ang + da, z + dz))
     return best
 
 
 def _dh_radius(ang, z):
     t = clamp01((z - DH_BOT) / (DH_TOP - DH_BOT))       # 0 hem, 1 waist
-    loose = 0.013 + 0.013 * (1.0 - t) ** 1.15
-    folds = (1.0 - t) ** 1.3 * (0.007 + 0.005 * math.cos(ang * 8.0 + 0.5)
-                                + 0.003 * math.cos(ang * 13.0 + 2.3))
+    loose = 0.010 + 0.008 * (1.0 - t) ** 1.15
+    folds = (1.0 - t) ** 1.2 * (0.008 + 0.010 * math.cos(ang * 8.0 + 0.5)
+                                + 0.006 * math.cos(ang * 13.0 + 2.3))
     knee = 0.007 * math.exp(-((z - 0.50) / 0.06) ** 2)
-    low = 0.010 * clamp01((0.45 - z) / 0.10)
+    low = 0.008 * clamp01((0.45 - z) / 0.10)
     return hull_r_max(ang, z) + loose + folds + knee + low
 
 
 def build_dhoti():
+    def hem_dip(ang):
+        return 0.009 * math.cos(ang * 5.0 + 0.9) + 0.005 * math.cos(ang * 11.0)
+
     def dhoti_pt(u, v):
         ang = 2 * math.pi * u
-        z = DH_TOP + (DH_BOT - DH_TOP) * v
+        z = DH_TOP + (DH_BOT + hem_dip(ang) - DH_TOP) * v
         r = _dh_radius(ang, z)
         return Vector((_CX + r * math.sin(ang), _CY - r * math.cos(ang), z))
 
@@ -181,8 +184,8 @@ def build_dhoti():
 
     # pale gold hem band around the bottom edge
     def hem_band(u, v):
-        z = DH_BOT + 0.026 * v
         ang = 2 * math.pi * u
+        z = DH_BOT + hem_dip(ang) + 0.026 * v
         r = _dh_radius(ang, z) + 0.0055
         return Vector((_CX + r * math.sin(ang), _CY - r * math.cos(ang), z))
 
@@ -190,14 +193,14 @@ def build_dhoti():
          axis_fn=lambda c: Vector((_CX, _CY, c.z)))
 
     # leather belt over the waist of the dhoti, thin gold edges
-    shell_band("Belt", 0.998, 1.072, 0.030, 0.010, LEATH, keep_x=0.21, trim=True, trim_w=0.0030,
-               trim_mat=G, arm_margin=0.05)
+    shell_band("Belt", 1.080, 1.158, 0.030, 0.010, LEATH, keep_x=0.30, trim=True, trim_w=0.0030,
+               trim_mat=G, arm_margin=0.045)
 
 
 # ---------------------------------------------------------------- torso plate, gorget, pauldrons
 def build_torso():
     def torso(c, n):
-        if is_arm(c, 0.072):
+        if is_arm(c, 0.050):
             return False
         if c.z > 1.475:
             return False
@@ -205,10 +208,10 @@ def build_torso():
             return False
         return True
 
-    shell("Cuirass", lambda c, n: torso(c, n) and 1.045 <= c.z <= 1.475,
+    shell("Cuirass", lambda c, n: torso(c, n) and 1.205 <= c.z <= 1.475,
           gap=0.013, thick=0.008, mat=SIL, trim=True, trim_w=0.0050, trim_mat=G, boundary_smooth=10)
     # lapped lower band of the same plate over the waist
-    shell("CuirassLap", lambda c, n: torso(c, n) and 0.995 <= c.z <= 1.110,
+    shell("CuirassLap", lambda c, n: torso(c, n) and 1.150 <= c.z <= 1.240,
           gap=0.024, thick=0.008, mat=SIL_D, trim=True, trim_w=0.0044, trim_mat=G, boundary_smooth=8)
     # plain gorget around the base of the neck
     shell("Gorget",
@@ -297,8 +300,8 @@ def build_straps():
 
 # ---------------------------------------------------------------- quiver on the right hip
 def build_quiver():
-    qb = Vector((-0.240, 0.115, 0.640))
-    qt = Vector((-0.248, 0.170, 1.030))
+    qb = Vector((-0.188, 0.158, 0.620))
+    qt = Vector((-0.200, 0.196, 0.960))
     qd = (qt - qb).normalized()
     qlen = (qt - qb).length
     attach(prim("cyl", "Quiver", LEATH, pos=(qb + qt) / 2, rot=zquat(qd), scale=(1, 1, qlen),
@@ -313,9 +316,9 @@ def build_quiver():
     side1 = qd.cross(Vector((0, 1, 0))).normalized()
     side2 = qd.cross(side1).normalized()
     for k in range(5):
-        off = side1 * (0.022 * math.cos(k * 1.256 + 0.4)) + side2 * (0.022 * math.sin(k * 1.256 + 0.4))
+        off = side1 * (0.016 * math.cos(k * 1.256 + 0.4)) + side2 * (0.016 * math.sin(k * 1.256 + 0.4))
         base = qt - qd * 0.10 + off
-        tip = qt + qd * (0.235 + 0.026 * (k % 3)) + off * 0.45
+        tip = qt + qd * (0.200 + 0.022 * (k % 3)) + off * 0.45
         attach(seg_between(f"Arrow_{k}", base, tip, 0.0036, M["arrow"], seg=8), PEL)
         for j in range(2):
             ang = math.pi * j + k * 0.7
@@ -332,7 +335,7 @@ def build_quiver():
 # ---------------------------------------------------------------- long unstrung bow in the left hand
 def build_bow():
     grip = (WR[1.0] + HEND[1.0]) * 0.5
-    center = Vector((grip.x + 0.045, grip.y - 0.045, grip.z + 0.010))
+    center = Vector((grip.x + 0.018, grip.y - 0.030, grip.z + 0.010))
     e_s = Vector((0.12, 0.0, 0.993)).normalized()      # mostly vertical, slight lean
     e_u = Vector((0.950, 0.300, -0.10)).normalized()   # curve away from the body, a little toward camera
     L = 0.800
@@ -422,10 +425,10 @@ def build_head():
         inv = mw.inverted()
         for v in cap.data.vertices:
             w = mw @ v.co
-            if w.y < 0.030 and w.z < 1.812:
-                t = clamp01((1.812 - w.z) / 0.075)
-                w.y += 0.014 * t
-                w.z += 0.010 * t
+            if w.y < 0.030 and w.z < 1.800:
+                t = clamp01((1.800 - w.z) / 0.075)
+                w.y += 0.005 * t
+                w.z += 0.004 * t
                 # a soft widow's peak in the middle of the hairline
                 w.z -= 0.012 * t * math.exp(-((w.x / 0.026) ** 2))
             if w.y > 0.010 and w.z < 1.735:      # narrow the nape so the hair is not a hood
@@ -436,17 +439,19 @@ def build_head():
     top = max((cap.matrix_world @ v.co).z for v in cap.data.vertices) if cap else 1.84
     log("hair cap top", round(top, 3))
     # short, tidy beard (the kit beard shortened) lifted clear of the skin so it does not z-fight
-    beard = _import_hair("Hair_Beard", "Beard", HAIR, zsquash=0.94, zanchor="top")
+    beard = _import_hair("Hair_Beard", "Beard", HAIR, zsquash=0.99, zanchor="top")
     if beard is not None:
         mwb = beard.matrix_world.copy()
         invb = mwb.inverted()
         cen = Vector((0.0, 0.0, 1.665))
         for v in beard.data.vertices:
             w = mwb @ v.co
-            w.x *= 0.94                       # trimmed closer to the jaw
+            w.x *= 1.00                       # trimmed closer to the jaw
+            anchor = Vector((0.0, 0.0, 1.634))
+            w = anchor + (w - anchor) * 0.968
             d = w - cen
             if d.length > 1e-6:
-                w += d.normalized() * 0.0045
+                w += d.normalized() * 0.0060
             v.co = invb @ w
         beard.data.update()
     brows = _import_hair("Eyebrows_Regular", "Brows", BROW, zsquash=0.86, zanchor="bottom")
@@ -469,24 +474,24 @@ def build_head():
         n = 12
         for i in range(n):
             t = i / (n - 1)
-            z = 1.790 - 0.196 * t
-            x = sx * (0.074 + 0.020 * t + 0.005 * math.sin(t * math.pi * 2.2))
-            y = -0.010 + 0.052 * t * t
+            z = 1.778 - 0.186 * t
+            x = sx * (0.082 + 0.012 * t + 0.004 * math.sin(t * math.pi * 2.2))
+            y = 0.030 + 0.040 * t * t
             pts.append((x, y, z))
             rad.append(0.55 + 0.45 * math.sin(math.pi * min(1.0, t * 1.15)) ** 0.7)
         rad[-1] = 0.16
-        curve_tube(f"SideLock_{int(sx)}", pts, rad, 0.0140, HAIR, bind=HEAD_BONE, res=2, ures=3)
+        curve_tube(f"SideLock_{int(sx)}", pts, rad, 0.0092, HAIR, bind=HEAD_BONE, res=2, ures=3)
         # a second, shorter lock behind the ear
         pts2, rad2 = [], []
         for i in range(9):
             t = i / 8
             z = 1.786 - 0.286 * t
-            x = sx * (0.080 + 0.014 * t)
-            y = 0.030 + 0.010 * t + 0.006 * math.sin(t * math.pi * 1.8)
+            x = sx * (0.084 + 0.010 * t)
+            y = 0.042 + 0.008 * t + 0.005 * math.sin(t * math.pi * 1.8)
             pts2.append((x, y, z))
             rad2.append(0.55 + 0.45 * math.sin(math.pi * min(1.0, t * 1.15)) ** 0.7)
         rad2[-1] = 0.18
-        curve_tube(f"SideMass_{int(sx)}", pts2, rad2, 0.0155, M["hair_hi"], bind=HEAD_BONE, res=2, ures=3)
+        curve_tube(f"SideMass_{int(sx)}", pts2, rad2, 0.0125, M["hair_hi"], bind=HEAD_BONE, res=2, ures=3)
 
     # back of the head: five narrower locks, layered and staggered, down to the shoulders
     for k in ((-2, -1, 0, 1, 2) if ADD_LOCKS else ()):
@@ -503,7 +508,7 @@ def build_head():
             pts.append((x, y, z))
             rad.append(0.55 + 0.45 * math.sin(math.pi * min(1.0, t * 1.12)) ** 0.7)
         rad[-1] = 0.15
-        curve_tube(f"BackLock_{k}", pts, rad, 0.0205, HAIR if k % 2 else M["hair_hi"], bind=HEAD_BONE,
+        curve_tube(f"BackLock_{k}", pts, rad, 0.0170, HAIR if k % 2 else M["hair_hi"], bind=HEAD_BONE,
                    res=2, ures=3)
 
     # plain silver circlet on the brow, in front of the hairline

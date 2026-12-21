@@ -1,8 +1,6 @@
-extends Node3D
+[gd_scene load_steps=2 format=3]
 
-## Chapter 7, "The Night of the Vow". Kept as its own file so a later overlay can
-## sit on top of it the way chapter6_step.gd sits on chapter6_ring.gd.
+[ext_resource type="Script" path="res://scripts/chapter7_vow.gd" id="1"]
 
-
-func _ready() -> void:
-	pass
+[node name="Chapter7" type="Node3D"]
+script = ExtResource("1")

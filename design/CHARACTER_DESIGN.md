@@ -236,5 +236,23 @@ All visual choices below are original to this game.
   (parts merged by material and decimated, kit textures resized to 1024 px JPEG). Skinned to
   the same 65-bone humanoid armature as Arjuna. Preview script:
   `scripts/krishna_preview.gd`. No animation clips yet; no facial blendshapes yet.
+- Bhishma v1 (assets/characters/bhishma_v1.glb, renders in design/renders/bhishma_v1_*.png):
+  the chapter 2 boss, built by `blender/build_bhishma.py` (modules `bhishma_core.py`,
+  `bhishma_kit.py`, `bhishma_fit.py`, `bhishma_parts.py`, `bhishma_export.py`; CI workflow
+  `.github/workflows/design-bhishma.yml`). Base body: the same CC0 Quaternius Universal Base
+  Characters Standard kit; the body is broadened at the shoulders and chest, the neck is
+  thicker and the legs are heavier, and the whole figure is scaled to 1.98 units tall. The
+  pose is baked into the rest pose: left arm down holding the long unstrung bow, right arm
+  relaxed, straight back. Weathered tan skin (the painted skin map recoloured), calm level
+  mouth, hollow cheeks, heavier jaw, white brows. White hair to the shoulders (kit hair cap
+  plus tidy swept-back side and back locks) and a short white beard, under a plain thin
+  silver circlet on the brow. Dull silver-white plate with thin gold trim over chest and
+  shoulders (gorget, lapped waist band, two-lame pauldrons, bracers, greaves over the shins),
+  a brown leather belt, a white dhoti to mid-calf with a pale gold hem, a pale sash across
+  the chest, a leather quiver strap over the left shoulder, a full quiver low on the right
+  hip with white fletching, a long dark-wood longbow with silver tips and a leather grip in
+  the left hand, knee-high dark brown boots. No shield, no cloth on the back. Skinned to the
+  same 65-bone humanoid armature as Arjuna and Krishna. Preview script:
+  `scripts/bhishma_preview.gd`. No animation clips yet; no facial blendshapes yet.
 - Not yet done: animation clips (idle, walk, draw bow), facial expression blendshapes,
   and swapping the preview for the playable scene.

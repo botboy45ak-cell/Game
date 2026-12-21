@@ -11,6 +11,7 @@ const Terrain := preload("res://scripts/world/terrain.gd")
 const Armies := preload("res://scripts/world/armies.gd")
 const Characters := preload("res://scripts/world/characters.gd")
 const GapWatch := preload("res://scripts/world/gap_watch.gd")
+const Sfx := preload("res://scripts/world/sfx.gd")
 
 const CENTER := Vector3(0.0, 0.0, -58.0)
 const OUTER_RADIUS := 30.0
@@ -131,6 +132,7 @@ func _release() -> void:
 # A real arrow: it leaves the bow and reaches the aim point in ARROW_FLIGHT seconds.
 # The shot only counts when it lands, so a rider can still walk out of the gap in between.
 func _loose(angle: float) -> void:
+	Sfx.play("bow", self)
 	var arrow := Node3D.new()
 	add_child(arrow)
 	var shaft := MeshInstance3D.new()
@@ -162,6 +164,7 @@ func _resolve(angle: float) -> void:
 	var result := watch.shoot(angle, watch.gap_width_deg * 0.5)
 	if result == "hit":
 		hits += 1
+		Sfx.play("hit", self)
 		_kick_camera()
 		_flash()
 		if hits >= HITS_TO_HOLD:
@@ -212,6 +215,7 @@ func _win_slowmo() -> void:
 
 func _finish_win() -> void:
 	Engine.time_scale = 1.0
+	Sfx.play("win", self)
 	_end("The gap holds.")
 
 

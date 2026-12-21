@@ -51,3 +51,39 @@ func _end(result: String) -> void:
 	super(result)
 	if readout != null:
 		readout.visible = false
+
+
+## The capture also shows the win card, so the close of the chapter is checked
+## and not only its middle. Same frames as chapter4_sunset.gd, then the card.
+func _run_capture() -> void:
+	var dir := ProjectSettings.globalize_path("res://captures")
+	DirAccess.make_dir_recursive_absolute(dir)
+	light.set_time(0.15)
+	await _save(dir, "chapter4_00")
+	t = 30.0
+	light.set_time(0.45)
+	aim_yaw = -6.0
+	_apply_aim()
+	draw = 0.85
+	_refresh_draw_bar()
+	await _save(dir, "chapter4_01")
+	# Two men down and Jayadratha out in the open.
+	wall.hit_test(WALL_SPOT + Vector3(-1.0, 0.9, 0.0))
+	wall.hit_test(WALL_SPOT + Vector3(2.9, 0.9, 0.0))
+	if wall.jayadratha != null:
+		wall.jayadratha.visible = true
+		wall.exposed = true
+	await get_tree().create_timer(0.5).timeout
+	light.set_time(0.62)
+	await _save(dir, "chapter4_02")
+	light.set_time(0.9)
+	light.cover(1.0)
+	await _save(dir, "chapter4_03")
+	# The win: the man behind the wall goes down, the card reads back.
+	hits = 1
+	arrows_left = 3
+	_end("won")
+	await get_tree().create_timer(0.4).timeout
+	await _save(dir, "chapter4_04")
+	if get_parent() == get_tree().root:
+		get_tree().quit()

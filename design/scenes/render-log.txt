@@ -23,7 +23,6 @@ CAPTURE saved /home/runner/work/Game/Game/captures/story_00.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter1_00.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter1_01.png
 CAPTURE saved /home/runner/work/Game/Game/captures/story_01.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter1_02.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_00.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_01.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_02.png
@@ -36,5 +35,11 @@ CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_02.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_03.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_04.png
 riders: spawned 3, through 1, stopped 1
+CAPTURE saved /home/runner/work/Game/Game/captures/story_03.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter4_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter4_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter4_02.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter4_03.png
+wall: front standing 4, back 6
 WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
      at: cleanup (core/object/object.cpp:2378)

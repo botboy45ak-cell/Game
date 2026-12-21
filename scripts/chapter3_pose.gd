@@ -3,6 +3,7 @@ extends "res://scripts/chapter3_spiral.gd"
 ## Chapter 3 with a body: Arjuna turns with your aim and leans into the draw,
 ## and he kicks back a little when the string is let go. Drona speaks a line as
 ## the opening starts and again when you hold it, and a thin bar shows the draw.
+## The rigged draw and release clips play on his body as well.
 ## Everything else in the chapter comes from chapter3_spiral.gd.
 
 var _hero_ref: Node3D
@@ -10,9 +11,12 @@ var _hero_home := Vector3.ZERO
 var _line: Label
 var _draw_bar: ColorRect
 var _draw_bar_bg: ColorRect
+var _anim: AnimationPlayer
+var _drawn_clip: bool = false
 
 
 const DRONA := "res://assets/characters/drona_v1.glb"
+const ARJUNA_CLIPS := "res://assets/characters/arjuna_v9.glb"
 
 
 func _ready() -> void:
@@ -31,10 +35,13 @@ func _build_drona() -> void:
 
 
 func _build_arjuna() -> void:
-	_hero_ref = Characters.stand(self, HERO, 1.82, PLAYER_SPOT, 180.0)
+	_hero_ref = Characters.stand(self, ARJUNA_CLIPS, 1.82, PLAYER_SPOT, 180.0)
 	if _hero_ref == null:
-		push_error("Arjuna model missing: " + HERO)
+		_hero_ref = Characters.stand(self, HERO, 1.82, PLAYER_SPOT, 180.0)
+	if _hero_ref == null:
+		push_error("Arjuna model missing: " + ARJUNA_CLIPS)
 		return
+	_anim = _hero_ref.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	_hero_home = _hero_ref.position
 
 
@@ -130,14 +137,33 @@ func _pose_hero() -> void:
 	if _hero_ref == null:
 		return
 	_hero_ref.rotation_degrees = Vector3(2.5 * draw, 180.0 + aim_yaw * 0.35, 0.0)
+	_play_clips()
+
+
+# The rigged draw plays once the string comes back, and the release clip runs as the arrow goes.
+func _play_clips() -> void:
+	if _anim == null or _drawn_clip:
+		return
+	if draw > 0.08:
+		_drawn_clip = true
+		_blend_to("draw", 0.12)
+
+
+func _blend_to(clip: String, fade: float) -> void:
+	if _anim == null or not _anim.has_animation(clip):
+		return
+	_anim.play(clip, fade)
 
 
 # A short kick back when the arrow leaves, then he settles on his feet.
 func _release() -> void:
 	var was_drawn := draw >= 0.2
 	super()
-	if not was_drawn or _hero_ref == null:
+	if _hero_ref == null:
 		return
+	if was_drawn:
+		_drawn_clip = false
+		_blend_to("release", 0.06)
 	var tw := create_tween()
 	tw.tween_property(_hero_ref, "position", _hero_home + Vector3(0.0, 0.0, 0.07), 0.06)
 	tw.tween_property(_hero_ref, "position", _hero_home, 0.22)

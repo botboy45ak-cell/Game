@@ -3,7 +3,8 @@ extends "res://scripts/kurukshetra.gd"
 ## Chapter 0 cutscene: "The Field Between Armies".
 ## Uses the finished Kurukshetra world and plays nine camera beats from
 ## design/CHAPTERS_0-2.md with their spoken line on screen.
-## A tap moves to the next beat; each beat also moves on by itself.
+## A tap moves to the next beat; each beat also moves on by itself, and the
+## camera keeps pushing in slowly so no frame is a frozen still.
 ## Run with `-- --capture` to save one review frame per beat into res://captures.
 
 const SHOTS := [
@@ -22,6 +23,8 @@ var subtitle: Label
 var hint: Label
 var shot_index := 0
 var shot_timer := 0.0
+var shot_base := Vector3.ZERO
+var shot_look := Vector3.ZERO
 const SHOT_TIME := 3.0
 
 
@@ -60,8 +63,10 @@ func _build_cutscene_camera() -> void:
 
 func _place_shot(index: int) -> void:
 	var shot: Dictionary = SHOTS[index]
-	cam.position = shot["pos"]
-	cam.look_at(shot["look"])
+	shot_base = shot["pos"]
+	shot_look = shot["look"]
+	cam.position = shot_base
+	cam.look_at(shot_look)
 	if subtitle != null:
 		subtitle.text = shot["line"]
 
@@ -107,6 +112,11 @@ func _process(delta: float) -> void:
 	if "--capture" in OS.get_cmdline_user_args():
 		return
 	shot_timer += delta
+	# A slow push in on every beat, so the frame is never frozen.
+	var t: float = clampf(shot_timer / SHOT_TIME, 0.0, 1.0)
+	var toward := (shot_look - shot_base).normalized()
+	cam.position = shot_base + toward * (1.6 * t)
+	cam.look_at(shot_look)
 	if shot_timer >= SHOT_TIME and shot_index < SHOTS.size() - 1:
 		_next_shot()
 

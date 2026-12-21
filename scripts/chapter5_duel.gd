@@ -17,10 +17,10 @@ const Sfx := preload("res://scripts/world/sfx.gd")
 
 const HERO := "res://assets/characters/arjuna_v8.glb"
 const RIVAL := "res://assets/characters/base_human_knight.glb"
-const EYE := Vector3(0.0, 1.7, 1.2)
-const KARNA_SPOT := Vector3(0.0, 0.0, -22.0)
-const KARNA_CHEST := Vector3(0.0, 1.45, -21.6)
-const PLAYER_CHEST := Vector3(0.0, 1.45, 1.2)
+const EYE := Vector3(0.62, 1.72, 1.5)
+const KARNA_SPOT := Vector3(0.0, 0.0, -15.0)
+const KARNA_CHEST := Vector3(0.0, 1.45, -14.6)
+const PLAYER_CHEST := Vector3(0.0, 1.45, 1.5)
 const ARROW_FLIGHT := 0.22        # the player's own arrow, from bow to target
 const BREAK_RADIUS := 0.9         # how close the aim has to be to an arrow
 const KARNA_RADIUS := 0.8         # how close the aim has to be to Karna
@@ -347,12 +347,12 @@ func _draw_arrows() -> void:
 func _make_arrow() -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.018
-	mesh.bottom_radius = 0.018
-	mesh.height = 0.85
+	mesh.top_radius = 0.02
+	mesh.bottom_radius = 0.02
+	mesh.height = 1.0
 	node.mesh = mesh
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.24, 0.20, 0.17)
+	mat.albedo_color = Color(0.55, 0.46, 0.34)
 	node.material_override = mat
 	arrow_root.add_child(node)
 	return node
@@ -400,6 +400,7 @@ func _end(result: String) -> void:
 	draw_bar_bg.visible = false
 	for mark in wound_marks:
 		mark.visible = false
+	readout.visible = false
 	end_card.visible = true
 	if result == "won":
 		Sfx.play("win", self)
@@ -411,7 +412,7 @@ func _end(result: String) -> void:
 func _run_capture() -> void:
 	var dir := ProjectSettings.globalize_path("res://captures")
 	DirAccess.make_dir_recursive_absolute(dir)
-	# 1. The two chariots at dusk, nothing in the air yet.
+	# 1. The two archers at dusk, nothing in the air yet.
 	await get_tree().create_timer(0.4).timeout
 	await _save(dir, "chapter5_00")
 	# 2. An arrow in the air, close enough to read.

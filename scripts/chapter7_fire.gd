@@ -7,12 +7,15 @@ extends "res://scripts/chapter7_vow.gd"
 ## not as moons. The sky stays dark at the top and the horizon keeps its seam.
 ## The camera sits closer than the base spot, so the men and the fire fill the frame.
 
+const CAM_NEARER := Vector3(0.35, 0.15, -1.8)
+
 
 func _ready() -> void:
 	super()
 	_darken()
 	_fire_tongues()
 	cam.position = EYE + CAM_NEARER
+	cam.look_at(FIRE + Vector3(0.0, 1.2, 0.0), Vector3.UP)
 
 
 func _darken() -> void:

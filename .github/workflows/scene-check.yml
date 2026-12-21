@@ -59,16 +59,23 @@ jobs:
             exit 1
           fi
 
-      - name: Commit frames back to the branch
+      - name: Commit frames and render log back to the branch
         if: always()
         run: |
+          mkdir -p "design/scenes"
           if ls captures/*.png > /dev/null 2>&1; then
-            mkdir -p "design/scenes"
             cp captures/*.png design/scenes/
-            git config user.name "github-actions"
-            git config user.email "github-actions@users.noreply.github.com"
-            git add design/scenes
-            git commit -m "Render $SCENE frames from build ${{ github.run_number }} [skip ci]"
+          fi
+          if [ -f captures/scene-log.txt ]; then
+            cp captures/scene-log.txt "design/scenes/${SCENE}-log.txt"
+          fi
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add design/scenes
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+          else
+            git commit -m "Render ${SCENE} frames and log from build ${{ github.run_number }} [skip ci]"
             for i in 1 2 3; do
               git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
               if git push origin HEAD:"${GITHUB_REF_NAME}"; then break; fi

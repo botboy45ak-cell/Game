@@ -45,9 +45,9 @@ const EXCHANGES := [
 			{"text": "I will fight, and I will see clearly.", "focus": "knowledge"},
 		],
 		"answers": {
-			"duty": "I will fight.",
-			"devotion": "I will fight.",
-			"knowledge": "I will fight.",
+			"duty": "Then stand for what is right. I will drive.",
+			"devotion": "Then fight without hate. That is the harder war.",
+			"knowledge": "Then see them clearly, and still raise the bow.",
 		},
 	},
 ]

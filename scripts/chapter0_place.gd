@@ -17,7 +17,7 @@ func _place_shot(index: int) -> void:
 	if look.distance_to(Vector3(1.45, 1.52, 10.35)) < 0.7:
 		_aim(Vector3(0.85, 1.66, 5.0), Vector3(-0.15, 1.62, 7.6), shot["line"])
 	elif look.distance_to(Vector3(0.6, 1.5, 9.2)) < 0.7:
-		_aim(Vector3(-3.0, 1.95, 10.8), Vector3(0.0, 1.6, 8.4), shot["line"])
+		_aim(Vector3(-2.4, 1.85, 6.2), Vector3(0.0, 1.62, 8.4), shot["line"])
 	else:
 		super(index)
 

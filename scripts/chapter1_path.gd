@@ -5,7 +5,7 @@ extends "res://scripts/chapter1_dialogue.gd"
 ## aimed at that pair. The closing card also shows the path your answers took.
 ## Everything else comes from chapter1_dialogue.gd. The scene uses this script.
 
-const HERO_SPOT := Vector3(-0.25, 0.84, 7.15)
+const HERO_SPOT := Vector3(-0.20, 0.84, 7.60)
 const HERO_YAW := 200.0
 
 
@@ -20,13 +20,13 @@ func _set_shot(shot: Array) -> void:
 	var look: Vector3 = shot[1]
 	if look.distance_to(Vector3(1.45, 1.5, 10.4)) < 0.7:
 		# Arjuna's close-up, taken from in front of the car.
-		super([Vector3(0.95, 1.68, 4.55), Vector3(-0.15, 1.62, 7.15)])
+		super([Vector3(0.95, 1.68, 4.9), Vector3(-0.2, 1.62, 7.6)])
 	elif look.distance_to(Vector3(0.3, 1.52, 8.35)) < 0.7:
 		# Krishna's close-up, from the right side so Arjuna does not block him.
-		super([Vector3(2.75, 1.92, 6.2), Vector3(0.05, 1.6, 8.4)])
+		super([Vector3(2.75, 1.92, 6.3), Vector3(0.05, 1.6, 8.4)])
 	elif look.distance_to(Vector3(0.5, 1.45, 9.2)) < 0.9:
 		# The two-shot from the flank of the car.
-		super([Vector3(7.4, 1.85, 9.4), Vector3(0.1, 1.55, 8.1)])
+		super([Vector3(7.4, 1.85, 9.4), Vector3(0.1, 1.55, 8.3)])
 	else:
 		super([shot[0], look])
 

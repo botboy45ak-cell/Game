@@ -18,8 +18,6 @@ const OUTER_RADIUS := 30.0
 const GAP_ANGLE := 90.0
 const RIDER_PATH := "res://assets/characters/base_human_knight.glb"
 const HERO := "res://assets/characters/arjuna_v8.glb"
-const DRONA := "res://assets/characters/drona_v1.glb"
-const DRONA_LINE := "Drona: Hold the gap, Arjuna. Let them come to you."
 const PLAYER_SPOT := Vector3(0.0, 0.0, -8.0)
 const OUT_RUN := 14.0            # metres a rider covers before he is clear
 const BREACH_LIMIT := 3          # riders through before the gap is lost
@@ -60,8 +58,6 @@ func _ready() -> void:
 	_build_arjuna()
 	_build_gap_gate()
 	_build_hud()
-	Characters.stand(self, DRONA, 1.86, CENTER, 0.0)
-	_build_teacher_line()
 	_build_aim_marker()
 	_build_camera()
 	_build_flash()
@@ -447,17 +443,6 @@ func _build_hud() -> void:
 	hud.add_theme_constant_override("outline_size", 8)
 	layer.add_child(hud)
 	_draw_hud()
-
-
-func _build_teacher_line() -> void:
-	var line := Label.new()
-	line.text = DRONA_LINE
-	line.position = Vector2(28.0, 96.0)
-	line.add_theme_font_size_override("font_size", 26)
-	line.add_theme_color_override("font_color", Color(0.96, 0.86, 0.56))
-	line.add_theme_color_override("font_outline_color", Color(0.10, 0.08, 0.06))
-	line.add_theme_constant_override("outline_size", 6)
-	layer.add_child(line)
 
 
 func _draw_hud() -> void:

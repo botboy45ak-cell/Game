@@ -12,11 +12,22 @@ var _draw_bar: ColorRect
 var _draw_bar_bg: ColorRect
 
 
+const DRONA := "res://assets/characters/drona_v1.glb"
+
+
 func _ready() -> void:
 	super()
 	_build_line()
 	_build_draw_bar()
+	_build_drona()
 	_say("Drona:  The opening walks around the coil. Hold it.", 5.0)
+
+
+# Drona stands at the centre of the coil, facing Arjuna. His opening line is the HUD line.
+func _build_drona() -> void:
+	var teacher := Characters.stand(self, DRONA, 1.86, CENTER, 0.0)
+	if teacher == null:
+		push_error("Drona model missing: " + DRONA)
 
 
 func _build_arjuna() -> void:

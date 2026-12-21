@@ -1,136 +1,141 @@
-13:14:11 | INFO: Data are loaded, start creating Blender stuff
-13:14:11 | INFO: Blender create Mesh node Arrow_0
-13:14:11 | INFO: Blender create Mesh node Belt
-13:14:11 | INFO: Blender create Mesh node BowString
-13:14:11 | INFO: Blender create Mesh node Cube.001
-13:14:11 | INFO: Blender create Mesh node Face.002
-13:14:11 | INFO: Blender create Mesh node Fletch_0_0
-13:14:11 | INFO: Blender create Mesh node Fletch_0_1
-13:14:11 | INFO: Blender create Mesh node Gandiva
-13:14:11 | INFO: Blender create Mesh node Gorget
-13:14:11 | INFO: Blender create Mesh node Gorget_trim
-13:14:11 | INFO: Blender create Mesh node GorgetBase
-13:14:11 | INFO: Blender create Mesh node Plane.002
-13:14:11 | INFO: Blender create Mesh node KneeBand_-1
-13:14:11 | INFO: Blender create Mesh node Sash
-13:14:11 | INFO: Blender create Mesh node Sole_-1
-13:14:11 | INFO: Blender create Mesh node Sphere.005_Retopology.001
-13:14:11 | INFO: glTF import finished in 0.18s
-[arjuna-clips] before: verts 24764 min [-0.9511, -1.0, -1.0] max [0.9511, 1.0, 1.98] meshes 17
+13:16:37 | INFO: Data are loaded, start creating Blender stuff
+13:16:37 | INFO: Blender create Mesh node Arrow_0
+13:16:37 | INFO: Blender create Mesh node Belt
+13:16:37 | INFO: Blender create Mesh node BowString
+13:16:37 | INFO: Blender create Mesh node Cube.001
+13:16:37 | INFO: Blender create Mesh node Face.002
+13:16:37 | INFO: Blender create Mesh node Fletch_0_0
+13:16:37 | INFO: Blender create Mesh node Fletch_0_1
+13:16:37 | INFO: Blender create Mesh node Gandiva
+13:16:37 | INFO: Blender create Mesh node Gorget
+13:16:37 | INFO: Blender create Mesh node Gorget_trim
+13:16:37 | INFO: Blender create Mesh node GorgetBase
+13:16:37 | INFO: Blender create Mesh node Plane.002
+13:16:37 | INFO: Blender create Mesh node KneeBand_-1
+13:16:37 | INFO: Blender create Mesh node Sash
+13:16:37 | INFO: Blender create Mesh node Sole_-1
+13:16:37 | INFO: Blender create Mesh node Sphere.005_Retopology.001
+13:16:37 | INFO: glTF import finished in 0.34s
+[arjuna-clips] before: verts 24871 min [-0.9511, -1.0, -1.0] max [0.9511, 1.0, 1.98] meshes 17
 [arjuna-clips] armature world translation [0.0, 0.0, 0.0]
 [arjuna-clips] clip bones ['upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r', 'thigh_l', 'calf_l', 'thigh_r', 'calf_r']
-[arjuna-clips] skinned Icosphere to ['ball_l', 'ball_leaf_l', 'ball_leaf_r', 'ball_r'] ... 19 bones
-[arjuna-clips] rigid meshes skinned to bones: 1
+[arjuna-clips] reweighted Arrow_0 -> bow hand
+[arjuna-clips] reweighted Belt -> ['calf_l', 'calf_r', 'clavicle_l']
+[arjuna-clips] reweighted BowString -> bow hand
+[arjuna-clips] reweighted Fletch_0_0 -> bow hand
+[arjuna-clips] reweighted Fletch_0_1 -> bow hand
+[arjuna-clips] reweighted Gandiva -> bow hand
+[arjuna-clips] reweighted Gorget -> ['clavicle_l', 'clavicle_r', 'index_04_leaf_l']
+[arjuna-clips] reweighted Gorget_trim -> ['Head', 'calf_l', 'clavicle_l']
+[arjuna-clips] reweighted GorgetBase -> ['clavicle_l', 'clavicle_r', 'index_01_l']
+[arjuna-clips] reweighted KneeBand_-1 -> ['calf_l', 'calf_r', 'clavicle_l']
+[arjuna-clips] reweighted Sash -> ['calf_l', 'calf_r', 'hand_l']
+[arjuna-clips] reweighted Sole_-1 -> ['ball_l', 'ball_r', 'calf_l']
+[arjuna-clips] armour pieces re-weighted: 12
 [arjuna-clips] full draw: string hand [-0.057, -0.086, 1.626] target cheek (-0.11, -0.1, 1.6)
 [arjuna-clips] full draw: bow hand [0.24, -0.471, 1.4] target (0.24, -0.46, 1.4)
 [arjuna-clips] clip draw: frames 1-31 = 1.25 s
 [arjuna-clips] clip release: frames 1-13 = 0.50 s
 [arjuna-clips] clip walk: frames 1-49 = 2.00 s
-/home/runner/work/Game/Game/tools/arjuna_clips.py:242: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+/home/runner/work/Game/Game/tools/arjuna_clips.py:261: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   world.use_nodes = True
-00:03.017  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p000_front.png'
+00:05.636  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p000_front.png'
 [arjuna-clips] RENDERED arjuna_v9_draw_p000_front.png clip draw frame 1
-00:05.187  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p000_side.png'
+00:09.083  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p000_side.png'
 [arjuna-clips] RENDERED arjuna_v9_draw_p000_side.png clip draw frame 1
-00:07.571  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p025_front.png'
+00:13.014  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p025_front.png'
 [arjuna-clips] RENDERED arjuna_v9_draw_p025_front.png clip draw frame 9
-00:09.782  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p025_side.png'
+00:16.627  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p025_side.png'
 [arjuna-clips] RENDERED arjuna_v9_draw_p025_side.png clip draw frame 9
-00:12.236  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p050_front.png'
+00:20.697  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p050_front.png'
 [arjuna-clips] RENDERED arjuna_v9_draw_p050_front.png clip draw frame 16
-00:14.478  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p050_side.png'
+00:24.930  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p050_side.png'
 [arjuna-clips] RENDERED arjuna_v9_draw_p050_side.png clip draw frame 16
-00:16.991  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p075_front.png'
+00:29.128  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p075_front.png'
 [arjuna-clips] RENDERED arjuna_v9_draw_p075_front.png clip draw frame 24
-00:19.385  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p075_side.png'
+00:33.515  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p075_side.png'
 [arjuna-clips] RENDERED arjuna_v9_draw_p075_side.png clip draw frame 24
-00:21.921  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p100_front.png'
+00:37.562  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p100_front.png'
 [arjuna-clips] RENDERED arjuna_v9_draw_p100_front.png clip draw frame 31
-00:24.284  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p100_side.png'
+00:41.938  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_draw_p100_side.png'
 [arjuna-clips] RENDERED arjuna_v9_draw_p100_side.png clip draw frame 31
-00:26.792  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p000_front.png'
+00:45.993  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p000_front.png'
 [arjuna-clips] RENDERED arjuna_v9_release_p000_front.png clip release frame 1
-00:29.183  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p000_side.png'
+00:50.363  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p000_side.png'
 [arjuna-clips] RENDERED arjuna_v9_release_p000_side.png clip release frame 1
-00:31.709  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p025_front.png'
+00:54.605  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p025_front.png'
 [arjuna-clips] RENDERED arjuna_v9_release_p025_front.png clip release frame 4
-00:34.099  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p025_side.png'
+00:58.842  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p025_side.png'
 [arjuna-clips] RENDERED arjuna_v9_release_p025_side.png clip release frame 4
-00:36.578  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p050_front.png'
+01:02.981  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p050_front.png'
 [arjuna-clips] RENDERED arjuna_v9_release_p050_front.png clip release frame 7
-00:38.932  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p050_side.png'
+01:06.881  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p050_side.png'
 [arjuna-clips] RENDERED arjuna_v9_release_p050_side.png clip release frame 7
-00:41.395  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p075_front.png'
+01:10.934  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p075_front.png'
 [arjuna-clips] RENDERED arjuna_v9_release_p075_front.png clip release frame 10
-00:43.686  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p075_side.png'
+01:14.722  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p075_side.png'
 [arjuna-clips] RENDERED arjuna_v9_release_p075_side.png clip release frame 10
-00:46.066  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p100_front.png'
+01:18.508  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p100_front.png'
 [arjuna-clips] RENDERED arjuna_v9_release_p100_front.png clip release frame 13
-00:48.240  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p100_side.png'
+01:21.965  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_release_p100_side.png'
 [arjuna-clips] RENDERED arjuna_v9_release_p100_side.png clip release frame 13
 INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-13:14:59 | INFO: Starting glTF 2.0 export
-13:14:59 | INFO: Extracting primitive: Arrow_0
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Belt
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: BowString
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Cube.001
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Face.002
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Fletch_0_0
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Fletch_0_1
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Gandiva
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Gorget
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Gorget_trim
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: GorgetBase
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Plane.002
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: KneeBand_-1
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Sash
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Sole_-1
-13:14:59 | INFO: Primitives created: 1
-13:14:59 | INFO: Extracting primitive: Sphere.005_Retopology.001
-13:14:59 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-13:14:59 | INFO: Primitives created: 1
-13:15:00 | INFO: Finished glTF 2.0 export in 1.4589941501617432 s
+13:17:58 | INFO: Starting glTF 2.0 export
+13:17:58 | INFO: Extracting primitive: Arrow_0
+13:17:58 | INFO: Primitives created: 1
+13:17:58 | INFO: Extracting primitive: Belt
+13:17:58 | INFO: Primitives created: 1
+13:17:58 | INFO: Extracting primitive: BowString
+13:17:58 | INFO: Primitives created: 1
+13:17:58 | INFO: Extracting primitive: Cube.001
+13:17:58 | INFO: Primitives created: 1
+13:17:58 | INFO: Extracting primitive: Face.002
+13:17:58 | INFO: Primitives created: 1
+13:17:58 | INFO: Extracting primitive: Fletch_0_0
+13:17:58 | INFO: Primitives created: 1
+13:17:58 | INFO: Extracting primitive: Fletch_0_1
+13:17:58 | INFO: Primitives created: 1
+13:17:58 | INFO: Extracting primitive: Gandiva
+13:17:58 | INFO: Primitives created: 1
+13:17:58 | INFO: Extracting primitive: Gorget
+13:17:58 | INFO: Primitives created: 1
+13:17:58 | INFO: Extracting primitive: Gorget_trim
+13:17:59 | INFO: Primitives created: 1
+13:17:59 | INFO: Extracting primitive: GorgetBase
+13:17:59 | INFO: Primitives created: 1
+13:17:59 | INFO: Extracting primitive: Plane.002
+13:17:59 | INFO: Primitives created: 1
+13:17:59 | INFO: Extracting primitive: KneeBand_-1
+13:17:59 | INFO: Primitives created: 1
+13:17:59 | INFO: Extracting primitive: Sash
+13:17:59 | INFO: Primitives created: 1
+13:17:59 | INFO: Extracting primitive: Sole_-1
+13:17:59 | INFO: Primitives created: 1
+13:17:59 | INFO: Extracting primitive: Sphere.005_Retopology.001
+13:17:59 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:17:59 | INFO: Primitives created: 1
+13:17:59 | INFO: Finished glTF 2.0 export in 0.9797708988189697 s
 
 [arjuna-clips] EXPORTED assets/characters/arjuna_v9.glb
-13:15:01 | INFO: Data are loaded, start creating Blender stuff
-13:15:01 | INFO: Blender create Mesh node Arrow_0
-13:15:01 | INFO: Blender create Mesh node Belt
-13:15:01 | INFO: Blender create Mesh node BowString
-13:15:01 | INFO: Blender create Mesh node Cube.001
-13:15:01 | INFO: Blender create Mesh node Face.002
-13:15:01 | INFO: Blender create Mesh node Fletch_0_0
-13:15:01 | INFO: Blender create Mesh node Fletch_0_1
-13:15:01 | INFO: Blender create Mesh node Gandiva
-13:15:01 | INFO: Blender create Mesh node Gorget
-13:15:01 | INFO: Blender create Mesh node Gorget_trim
-13:15:01 | INFO: Blender create Mesh node GorgetBase
-13:15:01 | INFO: Blender create Mesh node Plane.002
-13:15:01 | INFO: Blender create Mesh node KneeBand_-1
-13:15:01 | INFO: Blender create Mesh node Sash
-13:15:01 | INFO: Blender create Mesh node Sole_-1
-13:15:01 | INFO: Blender create Mesh node Sphere.005_Retopology.001
-13:15:01 | INFO: glTF import finished in 0.23s
-[arjuna-clips] after: verts 24871 min [-0.9511, -1.0, -1.0] max [0.9511, 1.0, 1.98] meshes 17
+13:17:59 | INFO: Data are loaded, start creating Blender stuff
+13:17:59 | INFO: Blender create Mesh node Arrow_0
+13:18:00 | INFO: Blender create Mesh node Belt
+13:18:00 | INFO: Blender create Mesh node BowString
+13:18:00 | INFO: Blender create Mesh node Cube.001
+13:18:00 | INFO: Blender create Mesh node Face.002
+13:18:00 | INFO: Blender create Mesh node Fletch_0_0
+13:18:00 | INFO: Blender create Mesh node Fletch_0_1
+13:18:00 | INFO: Blender create Mesh node Gandiva
+13:18:00 | INFO: Blender create Mesh node Gorget
+13:18:00 | INFO: Blender create Mesh node Gorget_trim
+13:18:00 | INFO: Blender create Mesh node GorgetBase
+13:18:00 | INFO: Blender create Mesh node Plane.002
+13:18:00 | INFO: Blender create Mesh node KneeBand_-1
+13:18:00 | INFO: Blender create Mesh node Sash
+13:18:00 | INFO: Blender create Mesh node Sole_-1
+13:18:00 | INFO: Blender create Mesh node Sphere.005_Retopology.001
+13:18:00 | INFO: glTF import finished in 0.23s
+[arjuna-clips] after: verts 24952 min [-0.9511, -1.0, -1.0] max [0.9511, 1.0, 1.98] meshes 17
 [arjuna-clips] animation draw: frames 1-31
-[arjuna-clips] animation draw.001: frames 1-31
-[arjuna-clips] animation draw.002: frames 1-31
 [arjuna-clips] animation release: frames 1-13
-[arjuna-clips] animation release.001: frames 1-13
-[arjuna-clips] animation release.002: frames 1-13
 [arjuna-clips] animation walk: frames 1-49
-[arjuna-clips] animation walk.001: frames 1-49
-[arjuna-clips] animation walk.002: frames 1-49

@@ -4,10 +4,8 @@ extends "res://scripts/kurukshetra.gd"
 ## A playable conversation between Krishna and Arjuna over the finished field.
 ## Three exchanges, three answers each. Every answer moves one focus stat:
 ## duty, devotion or knowledge. A tap moves the talk on unless the answers are up.
+## The camera cuts to whoever is speaking and opens out for the answers.
 ## Run with `-- --capture` to save review frames into res://captures.
-
-const Characters := preload("res://scripts/world/characters.gd")
-const KRISHNA := "res://assets/characters/krishna_v1.glb"
 
 const EXCHANGES := [
 	{
@@ -54,6 +52,10 @@ const EXCHANGES := [
 	},
 ]
 
+const SHOT_TWO := [Vector3(7.6, 1.75, 9.6), Vector3(0.5, 1.45, 9.2)]
+const SHOT_KRISHNA := [Vector3(2.9, 1.72, 6.2), Vector3(0.0, 1.45, 8.35)]
+const SHOT_ARJUNA := [Vector3(3.6, 1.72, 12.9), Vector3(1.45, 1.5, 10.4)]
+
 var focus := {"duty": 0, "devotion": 0, "knowledge": 0}
 var focus_labels := {}
 var exchange_index := 0
@@ -94,8 +96,13 @@ func _build_camera() -> void:
 	cam.far = 800.0
 	add_child(cam)
 	cam.current = true
-	cam.position = Vector3(7.6, 1.75, 9.6)
-	cam.look_at(Vector3(0.5, 1.45, 9.2))
+	_set_shot(SHOT_TWO)
+
+
+func _set_shot(shot: Array) -> void:
+	# Hard cut between the two-shot and a close on whoever is speaking.
+	cam.position = shot[0]
+	cam.look_at(shot[1])
 
 
 func _build_ui() -> void:
@@ -177,6 +184,7 @@ func _show_exchange(index: int) -> void:
 	stage = "krishna"
 	stage_timer = 0.0
 	_clear_choices()
+	_set_shot(SHOT_KRISHNA)
 	subtitle.text = "Krishna:  " + EXCHANGES[index]["krishna"]
 	continue_hint.visible = true
 
@@ -189,6 +197,7 @@ func _clear_choices() -> void:
 
 func _show_choices() -> void:
 	stage = "choice"
+	_set_shot(SHOT_TWO)
 	continue_hint.visible = false
 	_clear_choices()
 	var choices: Array = EXCHANGES[exchange_index]["choices"]
@@ -212,6 +221,7 @@ func _choose(index: int) -> void:
 	_clear_choices()
 	stage = "answer"
 	stage_timer = 0.0
+	_set_shot(SHOT_KRISHNA)
 	subtitle.text = "Krishna:  " + EXCHANGES[exchange_index]["answers"][key]
 	continue_hint.visible = true
 
@@ -220,6 +230,7 @@ func _advance() -> void:
 	if stage == "krishna":
 		stage = "arjuna"
 		stage_timer = 0.0
+		_set_shot(SHOT_ARJUNA)
 		subtitle.text = "Arjuna:  " + EXCHANGES[exchange_index]["arjuna"]
 	elif stage == "arjuna":
 		_show_choices()
@@ -260,10 +271,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _run_capture() -> void:
 	var dir := ProjectSettings.globalize_path("res://captures")
 	DirAccess.make_dir_recursive_absolute(dir)
-	# 1. Krishna's opening line on screen.
+	# 1. Krishna's opening line, on his close-up.
 	await get_tree().create_timer(0.5).timeout
 	await _save(dir, "chapter1_00")
-	# 2. The first choice card.
+	# 2. The first choice card, on the two-shot.
 	stage = "arjuna"
 	_advance()
 	await get_tree().create_timer(0.4).timeout
@@ -278,6 +289,11 @@ func _run_capture() -> void:
 	_advance()
 	await get_tree().create_timer(0.4).timeout
 	await _save(dir, "chapter1_03")
+	# 5. Arjuna's close-up, the line that answers Krishna.
+	stage = "krishna"
+	_advance()
+	await get_tree().create_timer(0.3).timeout
+	await _save(dir, "chapter1_04")
 	get_tree().quit()
 
 

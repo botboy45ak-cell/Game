@@ -207,6 +207,10 @@ func _process(delta: float) -> void:
 	if index < CHAPTERS.size() - 1:
 		_start(index + 1)
 	else:
+		# Freeze the last chapter, so its own end card does not take the tap
+		# that belongs to the closing card with the path on it.
+		if current != null:
+			current.process_mode = Node.PROCESS_MODE_DISABLED
 		_finish_milestone()
 
 

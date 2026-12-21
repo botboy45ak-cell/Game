@@ -372,7 +372,10 @@ func _run_capture() -> void:
 	light.cover(1.0)
 	await _save(dir, "chapter4_03")
 	print("wall: front standing %d, back %d" % [wall.standing_front(), wall.back.size()])
-	get_tree().quit()
+	# Only close the game when this chapter runs on its own, so the story
+	# capture can walk on past it.
+	if get_parent() == get_tree().root:
+		get_tree().quit()
 
 
 func _save(dir: String, name: String) -> void:

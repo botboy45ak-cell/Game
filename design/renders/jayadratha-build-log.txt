@@ -1,0 +1,114 @@
+[jayadratha] base dir /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE
+15:24:10 | INFO: Data are loaded, start creating Blender stuff
+15:24:10 | INFO: Blender create Mesh node Face
+15:24:10 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+15:24:10 | INFO: Blender create Mesh node Face.001
+15:24:10 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+15:24:10 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+15:24:10 | INFO: glTF import finished in 0.05s
+[jayadratha] armature bones 65 body verts 7281 eyes Eyes
+[jayadratha] pose baked
+[jayadratha] face: proud and angry
+[jayadratha] skin texture (2048, 2048) median luminance 0.494
+[jayadratha] tan skin applied, texture nodes swapped: 1 -> /tmp/jayadratha_tex/jayadratha_skin_tan.png
+[jayadratha] landmarks: pelvis 0.949 neck 1.52 arm_r [-0.212, 0.065, 1.456] [-0.267, 0.035, 0.968] arm_l [0.212, 0.065, 1.455] [0.259, 0.052, 0.964]
+[jayadratha] shell Boot_-1 verts 432 z -0.007 0.101 y -0.135 0.145
+[jayadratha] shell Greave_-1 verts 103 z 0.139 0.415 y 0.002 0.116
+[jayadratha] shell Boot_1 verts 432 z -0.007 0.101 y -0.135 0.145
+[jayadratha] shell Greave_1 verts 103 z 0.139 0.415 y 0.002 0.116
+[jayadratha] shell Belt verts 264 z 1.064 1.164 y -0.109 0.13
+[jayadratha] shell Cuirass verts 712 z 1.188 1.495 y -0.131 0.172
+[jayadratha] shell CuirassLap verts 338 z 1.133 1.257 y -0.117 0.134
+[jayadratha] shell Gorget verts 127 z 1.414 1.538 y -0.108 0.169
+[jayadratha] shell Bracer_l verts 128 z 0.988 1.183 y 0.024 0.13
+[jayadratha] shell Bracer_r verts 129 z 0.989 1.195 y 0.009 0.127
+[jayadratha] STEP FAILED: head
+Traceback (most recent call last):
+  File "/home/runner/work/Game/Game/blender/jayadratha_core.py", line 38, in step
+    return fn(*args)
+           ^^^^^^^^^
+  File "/home/runner/work/Game/Game/blender/jayadratha_parts.py", line 402, in build_head
+    _beard_and_brows()
+  File "/home/runner/work/Game/Game/blender/jayadratha_parts.py", line 326, in _beard_and_brows
+    beard = _import_hair("Hair_Beard", "Beard", HAIR, zsquash=0.99, zanchor="top")
+            ^^^^^^^^^^^^
+NameError: name '_import_hair' is not defined
+[jayadratha] bone-parented props skinned: 14
+[jayadratha] body top before crown 1.81
+[jayadratha] height before scale 1.81 feet -0.0268
+[jayadratha] scaled by 1.0344 lifted 0.0277 -> height 1.9 feet 0.0
+/home/runner/work/Game/Game/blender/build_jayadratha.py:44: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:21.634  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_front.png'
+[jayadratha] RENDERED jayadratha_v1_front.png
+00:41.446  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_threequarter.png'
+[jayadratha] RENDERED jayadratha_v1_threequarter.png
+01:01.374  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_back.png'
+[jayadratha] RENDERED jayadratha_v1_back.png
+01:18.138  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_side.png'
+[jayadratha] RENDERED jayadratha_v1_side.png
+01:33.950  render           | Saved: '/home/runner/work/Game/Game/design/renders/jayadratha_v1_face.png'
+[jayadratha] RENDERED jayadratha_v1_face.png
+[jayadratha] merged 53 meshes into 12 objects
+[jayadratha] decimate Boot_-1 2704 -> 1362
+[jayadratha] decimate BootCuff_-1 480 -> 247
+[jayadratha] decimate Greave_-1 3992 -> 2013
+[jayadratha] decimate Greave_-1_trim 7426 -> 3954
+[jayadratha] decimate Dhoti 1950 -> 976
+[jayadratha] decimate Dhoti_trim 1378 -> 697
+[jayadratha] decimate Belt 528 -> 271
+[jayadratha] decimate CuirassLap 676 -> 345
+[jayadratha] decimate Longbow 656 -> 337
+[jayadratha] verts 27899 -> 18311
+[jayadratha] texture Jayadratha_Skin_Tan (2048, 2048) -> (1024, 1024) jpeg 53346
+[jayadratha] texture T_Hair_1_BaseColor (2048, 2048) -> (2048, 2048) jpeg 106086
+[jayadratha] texture T_Hair_1_Normal.png (2048, 2048) -> (1024, 1024) jpeg 172915
+[jayadratha] texture T_Superhero_Male_Dark (2048, 2048) -> (2048, 2048) jpeg 70758
+[jayadratha] texture T_Superhero_Male_Normal (2048, 2048) -> (2048, 2048) jpeg 129348
+[jayadratha] texture T_Superhero_Male_Roughness (2048, 2048) -> (2048, 2048) jpeg 163002
+[jayadratha] mesh Eyes z 1.769 1.8 x -0.05 0.05 parent Armature
+[jayadratha] mesh SuperHero_Male z 0.018 1.9 x -0.326 0.319 parent Armature
+[jayadratha] mesh Boot_-1 z 0.0 0.537 x -0.215 0.215 parent Armature
+[jayadratha] mesh BootSole_-1 z 0.028 0.04 x -0.211 0.211 parent Armature
+[jayadratha] mesh BootCuff_-1 z 0.242 1.247 x -0.211 0.316 parent Armature
+[jayadratha] mesh Greave_-1 z 0.152 1.844 x -0.353 0.475 parent Armature
+[jayadratha] mesh Greave_-1_trim z 0.192 1.665 x -0.35 0.351 parent Armature
+[jayadratha] mesh Dhoti z 0.402 1.285 x -0.244 0.249 parent Armature
+[jayadratha] mesh Dhoti_trim z 0.4 1.517 x -0.242 0.251 parent Armature
+[jayadratha] mesh Belt z 1.123 1.251 x -0.343 0.351 parent Armature
+[jayadratha] mesh CuirassLap z 1.188 1.326 x -0.349 0.339 parent Armature
+[jayadratha] mesh Longbow z 0.174 1.821 x 0.245 0.468 parent Armature
+INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+15:25:44 | INFO: Starting glTF 2.0 export
+15:25:44 | INFO: Extracting primitive: Belt
+15:25:44 | INFO: Primitives created: 1
+15:25:44 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+15:25:44 | INFO: Extracting primitive: Boot_-1
+15:25:44 | INFO: Primitives created: 1
+15:25:44 | INFO: Extracting primitive: BootCuff_-1
+15:25:44 | INFO: Primitives created: 1
+15:25:44 | INFO: Extracting primitive: BootSole_-1
+15:25:44 | INFO: Primitives created: 1
+15:25:44 | INFO: Extracting primitive: CuirassLap
+15:25:44 | INFO: Primitives created: 1
+15:25:44 | INFO: Extracting primitive: Dhoti
+15:25:44 | INFO: Primitives created: 1
+15:25:44 | INFO: Extracting primitive: Dhoti_trim
+15:25:44 | INFO: Primitives created: 1
+15:25:44 | INFO: Extracting primitive: Face.002
+15:25:44 | INFO: Primitives created: 1
+15:25:44 | INFO: Extracting primitive: Greave_-1
+15:25:44 | INFO: Primitives created: 1
+15:25:44 | INFO: Extracting primitive: Greave_-1_trim
+15:25:44 | INFO: Primitives created: 1
+15:25:44 | INFO: Extracting primitive: Longbow
+15:25:44 | INFO: Primitives created: 1
+15:25:44 | INFO: Extracting primitive: Sphere.005_Retopology.001
+15:25:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:25:45 | INFO: Primitives created: 1
+15:25:45 | INFO: Finished glTF 2.0 export in 0.29348325729370117 s
+
+[jayadratha] EXPORTED assets/characters/jayadratha_v1.glb
+[jayadratha] GLB size MB 1.84 | meshes 12 | verts 18363 | materials 12 | images [('T_Eye_Normal', 'image/png', 0.02), ('T_Eye_Brown', 'image/png', 0.04), ('T_Superhero_Male_Normal', 'image/jpeg', 0.21), ('Jayadratha_Skin_Tan', 'image/jpeg', 0.05), ('T_Superhero_Male_Roughness', 'image/jpeg', 0.32)]
+[jayadratha] GLB bounds gltf-xyz min [-0.353, 0.0, -0.225] max [0.475, 1.9, 0.222] | height 1.9 | feet y 0.0
+[jayadratha] HEIGHT CHECK 1.9 in [1.86, 1.94]: True

@@ -9,6 +9,7 @@ const BOW_CURVE := 0.08   # how far the limbs bend away from the string
 const LIMB_SEGMENTS := 6
 const REST_NOCK := 0.0    # the string at rest, in bow space
 const PULL_NOCK := 0.10   # how far the string comes back at full draw
+const ARROW_LEN := 0.30   # how much of the arrow shows past the bow
 
 var bow_root: Node3D
 var string_top: MeshInstance3D
@@ -30,7 +31,7 @@ func _process(delta: float) -> void:
 func _build_first_person_bow() -> void:
 	bow_root = Node3D.new()
 	cam.add_child(bow_root)
-	bow_root.position = Vector3(0.30, -0.28, -0.50)
+	bow_root.position = Vector3(0.30, -0.24, -0.50)
 
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color(0.28, 0.18, 0.11)
@@ -65,7 +66,7 @@ func _build_first_person_bow() -> void:
 	bow_root.add_child(string_bottom)
 
 	# The arrow lying on the string, pointing down the field.
-	arrow_shaft = _stick(wood, 0.004)
+	arrow_shaft = _stick(wood, 0.0035)
 	bow_root.add_child(arrow_shaft)
 	_update_bow()
 
@@ -79,7 +80,7 @@ func _update_bow() -> void:
 	var nock := Vector3(0.0, 0.0, nock_z)
 	_place_stick(string_top, tip_top, nock)
 	_place_stick(string_bottom, tip_bottom, nock)
-	_place_stick(arrow_shaft, nock, nock + Vector3(0.0, 0.0, -0.45))
+	_place_stick(arrow_shaft, nock, nock + Vector3(0.0, 0.0, -ARROW_LEN))
 	# The whole bow comes up a little as the draw builds.
 	bow_root.rotation_degrees = Vector3(-2.0 * draw, 0.0, -1.5 * draw)
 

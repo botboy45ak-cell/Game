@@ -17,13 +17,21 @@ const Sfx := preload("res://scripts/world/sfx.gd")
 
 const HERO := "res://assets/characters/arjuna_v8.glb"
 const RIVAL := "res://assets/characters/base_human_knight.glb"
-const EYE := Vector3(0.62, 1.72, 1.5)
-const KARNA_SPOT := Vector3(0.0, 0.0, -15.0)
-const KARNA_CHEST := Vector3(0.0, 1.45, -14.6)
-const PLAYER_CHEST := Vector3(0.0, 1.45, 1.5)
+const EYE := Vector3(0.55, 1.62, 1.9)
+const KARNA_SPOT := Vector3(0.0, 0.0, -10.0)
+const KARNA_CHEST := Vector3(0.0, 1.45, -9.6)
+const PLAYER_CHEST := Vector3(0.0, 1.45, 1.9)
 const ARROW_FLIGHT := 0.22        # the player's own arrow, from bow to target
 const BREAK_RADIUS := 0.9         # how close the aim has to be to an arrow
 const KARNA_RADIUS := 0.8         # how close the aim has to be to Karna
+
+# Two lines of the two armies, watching the duel and staying out of it.
+const WATCHERS := [
+	Vector3(-6.0, 0.0, -13.5), Vector3(6.0, 0.0, -13.5),
+	Vector3(-9.0, 0.0, -17.0), Vector3(9.0, 0.0, -17.0),
+	Vector3(-4.5, 0.0, -19.0), Vector3(4.5, 0.0, -19.0),
+	Vector3(-11.5, 0.0, -12.0), Vector3(11.5, 0.0, -12.0),
+]
 
 var light: Node3D
 var karna: Node3D
@@ -62,6 +70,7 @@ func _ready() -> void:
 
 	Characters.stand(self, HERO, 1.82, Vector3(0.0, 0.0, 1.2), 180.0)
 	karna = Characters.stand(self, RIVAL, 1.90, KARNA_SPOT, 0.0)
+	_build_watchers()
 
 	volley = VolleyScript.new()
 	arrow_root = Node3D.new()
@@ -73,6 +82,11 @@ func _ready() -> void:
 	else:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		_say("Krishna:  He does not hide. He never has.", 4.0)
+
+
+func _build_watchers() -> void:
+	for spot in WATCHERS:
+		Characters.stand(self, RIVAL, 1.86, spot, 0.0)
 
 
 func _build_camera() -> void:

@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "blender/build_drona.py"
+      - "blender/drona_*.py"
       - ".github/workflows/design-drona.yml"
   workflow_dispatch:
 
@@ -58,7 +59,7 @@ jobs:
       - name: Commit model and renders back to the branch
         if: always()
         run: |
-          git add blender/build_drona.py .github/workflows/design-drona.yml design/renders assets/characters || true
+          git add blender/build_drona.py blender/drona_*.py .github/workflows/design-drona.yml design/renders assets/characters || true
           if git diff --cached --quiet; then
             echo "nothing new to commit"
           else

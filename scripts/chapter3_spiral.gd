@@ -38,6 +38,7 @@ var _rider_nodes := {}
 var _down := {}
 var aim_yaw := 0.0
 var aim_marker: MeshInstance3D
+var _marker_post: MeshInstance3D
 var draw := 0.0
 var drawing := false
 var hits := 0
@@ -228,28 +229,44 @@ func _aim_world(angle: float) -> Vector3:
 	return CENTER + Vector3(cos(a), 0.0, sin(a)) * (OUTER_RADIUS + 2.0) + Vector3(0.0, 1.2, 0.0)
 
 
+# A ring on the ground where the arrow will land, and a thin post so it can be
+# seen over the men in the way. It reads as a target, not a floating shape.
 func _build_aim_marker() -> void:
 	aim_marker = MeshInstance3D.new()
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.0
-	mesh.bottom_radius = 0.35
-	mesh.height = 1.6
-	mesh.radial_segments = 8
-	aim_marker.mesh = mesh
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.34
+	ring.outer_radius = 0.46
+	ring.rings = 24
+	ring.ring_segments = 8
+	aim_marker.mesh = ring
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.98, 0.94, 0.72)
+	mat.albedo_color = Color(0.98, 0.83, 0.42)
 	mat.emission_enabled = true
-	mat.emission = Color(0.95, 0.80, 0.35)
+	mat.emission = Color(0.95, 0.66, 0.22)
+	mat.emission_energy_multiplier = 1.6
 	aim_marker.material_override = mat
 	add_child(aim_marker)
+	_marker_post = MeshInstance3D.new()
+	var post := CylinderMesh.new()
+	post.top_radius = 0.02
+	post.bottom_radius = 0.02
+	post.height = 1.5
+	_marker_post.mesh = post
+	_marker_post.material_override = mat
+	add_child(_marker_post)
 	_place_aim_marker()
 
 
 func _place_aim_marker() -> void:
 	if aim_marker == null:
 		return
-	aim_marker.position = _aim_world(_aim_angle())
-	aim_marker.rotation_degrees = Vector3(180.0, 0.0, 0.0)
+	var point := _aim_world(_aim_angle()) - Vector3(0.0, 1.2, 0.0)
+	aim_marker.position = point + Vector3(0.0, 0.06, 0.0)
+	if _marker_post != null:
+		_marker_post.position = point + Vector3(0.0, 0.75, 0.0)
+	# A slow pulse, so the eye finds the ring at 20 m.
+	var t := 1.0 + 0.06 * sin(Time.get_ticks_msec() / 220.0)
+	aim_marker.scale = Vector3(t, 1.0, t)
 
 
 func _end(text: String) -> void:

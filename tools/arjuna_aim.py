@@ -51,6 +51,41 @@ for pb in arm.pose.bones:
 bpy.context.view_layer.update()
 
 
+# ---- armour that is bound to the arms by the base rig: torso plate, sash and hip band. Their arm weights
+# move to the pelvis, which the aim never moves, so they stay on the torso. The shoulder pads (GorgetBase,
+# and the top of Gorget_trim), the body skin and the bow keep their arm weights.
+FIX_TORSO = ("Gorget", "Gorget_trim")       # only the parts below the shoulder line
+FIX_ALL = ("Sash", "KneeBand_-1")           # every arm-weighted vertex
+
+
+def fix_armour_weights():
+    rest = bn("pelvis")
+    arm_names = set()
+    for side in ("l", "r"):
+        arm_names.update(ARM[side])
+    for o in meshes:
+        if o.name not in FIX_TORSO + FIX_ALL:
+            continue
+        g_rest = o.vertex_groups.get(rest) or o.vertex_groups.new(name=rest)
+        moved = 0
+        for v in o.data.vertices:
+            arm_w = [(g.group, g.weight) for g in v.groups if o.vertex_groups[g.group].name in arm_names]
+            if not arm_w:
+                continue
+            wp = o.matrix_world @ v.co
+            if o.name in FIX_TORSO and abs(wp.x) > 0.20 and wp.z > 1.38:
+                continue                              # shoulder pad region stays on the arm
+            total = sum(w for _, w in arm_w)
+            for gi, _ in arm_w:
+                o.vertex_groups[gi].remove([v.index])
+            g_rest.add([v.index], min(1.0, total), "ADD")
+            moved += 1
+        log(f"armour {o.name}: {moved} vertices moved from the arms to {rest}")
+
+
+fix_armour_weights()
+
+
 def stats(objs):
     n = sum(len(o.data.vertices) for o in objs)
     return n
@@ -259,23 +294,32 @@ bpy.ops.export_scene.gltf(filepath=os.path.abspath(GLB), export_format="GLB", ex
                           export_nla_strips=False)
 log("EXPORTED", GLB)
 
-# ---- re-import and check: one clip, the right name, the first and last pose equal, only aim bones keyed
+# ---- re-import and check: pose at frame 1 and at the last frame must match; other bones must not move
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=os.path.abspath(GLB))
-arm2 = next(o for o in bpy.context.scene.objects if o.type == "ARMATURE")
-meshes2 = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+sc2 = bpy.context.scene
+arm2 = next(o for o in sc2.objects if o.type == "ARMATURE")
+meshes2 = [o for o in sc2.objects if o.type == "MESH"]
 log("vertices after", stats(meshes2), "meshes", len(meshes2))
 acts = list(bpy.data.actions)
 log("actions:", [(a.name, a.frame_start, a.frame_end) for a in acts])
-for a in acts:
-    keyed = set()
-    worst = 0.0
-    for fc in a.fcurves:
-        keyed.add(fc.data_path.split('"')[1] if '"' in fc.data_path else fc.data_path)
-        if len(fc.keyframe_points) >= 2:
-            worst = max(worst, abs(fc.keyframe_points[0].co[1] - fc.keyframe_points[-1].co[1]))
-    log(f"{a.name}: bones keyed {sorted(keyed)}")
-    log(f"{a.name}: largest change between first and last key {worst:.6f} (0 = holds)")
-    extra = sorted(keyed - set(ALL))
-    log(f"{a.name}: keyed bones outside the aim set: {extra if extra else 'none'}")
+arm2.animation_data_create()
+arm2.animation_data.action = acts[0]
+
+
+def pose_at(f):
+    sc2.frame_set(f)
+    bpy.context.view_layer.update()
+    return {pb.name: pb.matrix_basis.copy() for pb in arm2.pose.bones}
+
+
+p1, pmid, plast = pose_at(1), pose_at(15), pose_at(1 + HOLD)
+hold = max((p1[n].translation - plast[n].translation).length + (p1[n].to_quaternion().rotation_difference(plast[n].to_quaternion())).angle
+           for n in p1)
+log(f"first vs last frame, largest difference {hold:.6f} (0 = holds)")
+aim2 = set(ALL)
+still = [n for n in pmid if n not in aim2 and (pmid[n].translation.length > 1e-5 or pmid[n].to_quaternion().angle > 1e-5)]
+log("bones outside the aim set that move in the clip:", still if still else "none")
+moving = [n for n in pmid if n in aim2 and pmid[n].to_quaternion().angle > 1e-4]
+log("aim bones that move between first and middle frame:", len(moving))
 log("DONE")

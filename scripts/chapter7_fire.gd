@@ -2,20 +2,21 @@ extends "res://scripts/chapter7_vow.gd"
 
 ## Chapter 7 look, on top of its own script.
 ##
-## The fire is a fire: three flame tongues over the pyre that breathe, instead of
-## a flat glowing disc. The embers are small and warm, so they read as sparks and
-## not as moons. The sky stays dark at the top and the horizon keeps its seam.
-## The camera sits closer than the base spot, so the men and the fire fill the frame.
+## The fire is a fire: flame tongues over the pyre that breathe, in red and
+## orange and only as tall as a man's chest, with the pyre light kept low so the
+## ground is not a bright disc. The embers are small and warm, so they read as
+## sparks. The camera stands a step in from the base spot.
 
-const CAM_NEARER := Vector3(0.35, 0.15, -1.8)
+const CAM_NEARER := Vector3(0.10, 0.22, -0.6)
 
 
 func _ready() -> void:
 	super()
 	_darken()
+	_lower_pyre_light()
 	_fire_tongues()
 	cam.position = EYE + CAM_NEARER
-	cam.look_at(FIRE + Vector3(0.0, 1.2, 0.0), Vector3.UP)
+	cam.look_at(FIRE + Vector3(0.0, 1.1, 0.0), Vector3.UP)
 
 
 func _darken() -> void:
@@ -32,35 +33,49 @@ func _darken() -> void:
 		light.sun.light_energy = 0.35
 
 
+## A low fire lights the men, not the whole field.
+func _lower_pyre_light() -> void:
+	for child in fire_root.get_children():
+		var lamp := child as OmniLight3D
+		if lamp != null:
+			lamp.light_energy = 3.2
+			lamp.omni_range = 13.0
+
+
 ## Three tongues of flame over the mound, each breathing on its own beat.
 func _fire_tongues() -> void:
 	var warm := StandardMaterial3D.new()
-	warm.albedo_color = Color(1.0, 0.52, 0.14)
+	warm.albedo_color = Color(0.92, 0.30, 0.06)
 	warm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	warm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	warm.albedo_color.a = 0.88
 	var hot := StandardMaterial3D.new()
-	hot.albedo_color = Color(1.0, 0.82, 0.42)
+	hot.albedo_color = Color(1.0, 0.56, 0.16)
 	hot.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	hot.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	hot.albedo_color.a = 0.85
 	var tongues := [
-		[Vector3(0.0, 1.55, 0.0), 0.95, 3.4, warm, 0.34],
-		[Vector3(-0.55, 1.15, 0.12), 0.55, 2.3, hot, 0.45],
-		[Vector3(0.62, 1.05, -0.10), 0.48, 2.0, warm, 0.28],
+		[Vector3(0.0, 1.05, 0.0), 0.62, 2.0, warm, 0.30],
+		[Vector3(-0.42, 0.85, 0.10), 0.40, 1.4, hot, 0.38],
+		[Vector3(0.46, 0.80, -0.08), 0.34, 1.2, warm, 0.24],
 	]
 	for i in range(tongues.size()):
 		var d: Array = tongues[i]
 		var flame := MeshInstance3D.new()
 		var mesh := CylinderMesh.new()
-		mesh.top_radius = 0.03
-		mesh.bottom_radius = 0.45
+		mesh.top_radius = 0.02
+		mesh.bottom_radius = 0.34
 		mesh.height = 1.0
-		mesh.radial_segments = 8
+		mesh.radial_segments = 10
 		flame.mesh = mesh
 		flame.material_override = d[3]
+		flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		flame.position = d[0]
 		flame.scale = Vector3(float(d[1]), float(d[2]) * 0.35, float(d[1]))
 		fire_root.add_child(flame)
 		var tw := create_tween().set_loops()
 		var tall := Vector3(float(d[1]) * 1.08, float(d[2]), float(d[1]) * 1.08)
-		var low := Vector3(float(d[1]) * 0.92, float(d[2]) * 0.72, float(d[1]) * 0.92)
+		var low := Vector3(float(d[1]) * 0.92, float(d[2]) * 0.70, float(d[1]) * 0.92)
 		tw.tween_property(flame, "scale", tall, float(d[4]))
 		tw.tween_property(flame, "scale", low, float(d[4]) * 0.8)
 

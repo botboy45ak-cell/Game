@@ -3,6 +3,7 @@ extends "res://scripts/chapter5_duel.gd"
 ## Chapter 5 dialogue, on top of the duel rule in chapter5_duel.gd.
 ## Karna speaks while he shoots, so the fight has a voice and the player hears
 ## how different his road was. His string snap is called out as it happens.
+## A bow is built in his hands, so the arrows at the player come from somewhere.
 ## This file also stops the chapter taking its own review frames when it plays
 ## inside the chapter runner, which already takes one frame per chapter.
 
@@ -14,9 +15,14 @@ const BEATS := [
 	[60.4, "Karna:  My string..."],
 ]
 
+const BOW_R := 0.55
+const SEGMENTS := 7
+const ARC_DEG := 70.0
+
 
 func _ready() -> void:
 	super()
+	_build_bow()
 	if "--capture" in OS.get_cmdline_user_args():
 		return
 	_run_beats()
@@ -28,6 +34,46 @@ func _run_beats() -> void:
 		if state != "play":
 			return
 		_say(String(beat[1]), 3.0)
+
+
+## A curved bow of short boxes in Karna's hands, with a string between the tips.
+func _build_bow() -> void:
+	var group := Node3D.new()
+	group.position = KARNA_SPOT + Vector3(0.26, 1.26, 0.5)
+	group.rotation = Vector3(0.0, 0.0, deg_to_rad(16.0))
+	add_child(group)
+
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.30, 0.20, 0.13)
+
+	var step := ARC_DEG * 2.0 / float(SEGMENTS - 1)
+	for i in range(SEGMENTS):
+		var a := deg_to_rad(-ARC_DEG + step * float(i))
+		var seg := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(0.04, 0.17, 0.05)
+		seg.mesh = box
+		seg.material_override = wood
+		seg.position = Vector3(0.0, cos(a) * BOW_R, sin(a) * BOW_R * 0.62)
+		seg.rotation = Vector3(-a, 0.0, 0.0)
+		group.add_child(seg)
+
+	var tip_a := deg_to_rad(ARC_DEG)
+	var y := cos(tip_a) * BOW_R
+	var z := sin(tip_a) * BOW_R * 0.62
+	var string := MeshInstance3D.new()
+	var thread := CylinderMesh.new()
+	thread.top_radius = 0.006
+	thread.bottom_radius = 0.006
+	thread.height = z * 2.0
+	string.mesh = thread
+	var cord := StandardMaterial3D.new()
+	cord.albedo_color = Color(0.80, 0.75, 0.62)
+	cord.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	string.material_override = cord
+	string.position = Vector3(0.0, y, 0.0)
+	string.rotation = Vector3(PI / 2.0, 0.0, 0.0)
+	group.add_child(string)
 
 
 ## Frames for review only when this scene is the whole run, not a chapter in it.

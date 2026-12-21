@@ -2,17 +2,20 @@ extends "res://scripts/chapter3_spiral.gd"
 
 ## Chapter 3 with a body: Arjuna turns with your aim and leans into the draw,
 ## and he kicks back a little when the string is let go. Drona speaks a line as
-## the opening starts and again when you hold it. Everything else in the chapter
-## comes from chapter3_spiral.gd. The scene uses this script.
+## the opening starts and again when you hold it, and a thin bar shows the draw.
+## Everything else in the chapter comes from chapter3_spiral.gd.
 
 var _hero_ref: Node3D
 var _hero_home := Vector3.ZERO
 var _line: Label
+var _draw_bar: ColorRect
+var _draw_bar_bg: ColorRect
 
 
 func _ready() -> void:
 	super()
 	_build_line()
+	_build_draw_bar()
 	_say("Drona:  The opening walks around the coil. Hold it.", 5.0)
 
 
@@ -27,6 +30,45 @@ func _build_arjuna() -> void:
 func _process(delta: float) -> void:
 	super(delta)
 	_pose_hero()
+	_refresh_draw_bar()
+
+
+# A thin bar under the view: it fills as the string comes back, so a full draw is clear.
+func _build_draw_bar() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 6
+	add_child(layer)
+	_draw_bar_bg = ColorRect.new()
+	_draw_bar_bg.color = Color(0.08, 0.06, 0.05, 0.55)
+	_draw_bar_bg.anchor_left = 0.5
+	_draw_bar_bg.anchor_right = 0.5
+	_draw_bar_bg.anchor_top = 1.0
+	_draw_bar_bg.anchor_bottom = 1.0
+	_draw_bar_bg.offset_left = -150.0
+	_draw_bar_bg.offset_right = 150.0
+	_draw_bar_bg.offset_top = -58.0
+	_draw_bar_bg.offset_bottom = -46.0
+	_draw_bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_draw_bar_bg)
+	_draw_bar = ColorRect.new()
+	_draw_bar.color = Color(0.95, 0.78, 0.35)
+	_draw_bar.anchor_left = 0.5
+	_draw_bar.anchor_right = 0.5
+	_draw_bar.anchor_top = 1.0
+	_draw_bar.anchor_bottom = 1.0
+	_draw_bar.offset_left = -150.0
+	_draw_bar.offset_right = -150.0
+	_draw_bar.offset_top = -58.0
+	_draw_bar.offset_bottom = -46.0
+	_draw_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_draw_bar)
+
+
+func _refresh_draw_bar() -> void:
+	if _draw_bar == null:
+		return
+	_draw_bar.offset_right = -150.0 + 300.0 * draw
+	_draw_bar.color = Color(0.95, 0.78, 0.35).lerp(Color(1.0, 0.95, 0.85), draw)
 
 
 # Drona talks over the field, the way the older chapters do.

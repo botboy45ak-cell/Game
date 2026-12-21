@@ -17,9 +17,10 @@ ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
 WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio_server.cpp:246)
 
-CAPTURE saved /home/runner/work/Game/Game/captures/sarovar_00.png
-CAPTURE saved /home/runner/work/Game/Game/captures/sarovar_01.png
-CAPTURE saved /home/runner/work/Game/Game/captures/sarovar_02.png
-CAPTURE saved /home/runner/work/Game/Game/captures/sarovar_03.png
-CAPTURE saved /home/runner/work/Game/Game/captures/sarovar_04.png
-CAPTURE saved /home/runner/work/Game/Game/captures/sarovar_05.png
+coil soldiers: 124
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_02.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_03.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_04.png
+riders: spawned 3, through 1, stopped 1

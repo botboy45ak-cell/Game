@@ -17,7 +17,7 @@ const Sfx := preload("res://scripts/world/sfx.gd")
 
 const HERO := "res://assets/characters/arjuna_v8.glb"
 const SOLDIER := "res://assets/characters/base_human_knight.glb"
-const EYE := Vector3(0.62, 1.70, 2.1)
+const EYE := Vector3(0.70, 2.60, 8.0)
 const MIDDLE := Vector3(0.0, 0.0, -20.0)
 const RADIUS := 14.0
 const SPIN := 0.10                # radians a second, the ring keeps turning
@@ -87,12 +87,12 @@ func build_ring() -> void:
 		spokes[i] = node
 
 
-## The middle of the ring: Arjuna rides to the edge, Abhimanyu is on the ground.
+## The middle of the ring: Abhimanyu on the ground. Arjuna waits outside it.
 func build_middle() -> void:
 	middle = Node3D.new()
 	middle.position = MIDDLE
 	add_child(middle)
-	Characters.stand(self, HERO, 1.82, MIDDLE + Vector3(0.0, 0.0, 3.0), 180.0)
+	Characters.stand(self, HERO, 1.82, Vector3(0.2, 0.0, 9.0), 180.0)
 	boy = Characters.stand(self, SOLDIER, 1.80, MIDDLE, 90.0)
 	if boy != null:
 		boy.rotation_degrees = Vector3(-88.0, 40.0, 0.0)
@@ -289,6 +289,8 @@ func _process(delta: float) -> void:
 			spokes[i].position = _spoke_position(i)
 			if not spokes[i].has_meta("down"):
 				spokes[i].look_at(MIDDLE + Vector3(0.0, spokes[i].position.y, 0.0), Vector3.UP)
+				# The models face +Z, so turn them round to face the middle.
+				spokes[i].rotate_object_local(Vector3.UP, PI)
 	if ring.state != "play":
 		_end("sealed")
 		return
@@ -302,9 +304,6 @@ func _process(delta: float) -> void:
 	if not drawing and draw > 0.0:
 		draw = maxf(0.0, draw - delta * 1.6)
 	_refresh_draw_bar()
-	# Two fingers on the open gap steps through it.
-	if ring.can_pass() and Input.is_action_just_pressed("ui_focus_next"):
-		_step_through()
 
 
 func _refresh_draw_bar() -> void:

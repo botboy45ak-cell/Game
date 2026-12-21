@@ -2,7 +2,8 @@ extends "res://scripts/chapter4_sunset.gd"
 
 ## Chapter 4 with its dialogue. Everything the chapter does stays in
 ## chapter4_sunset.gd; this only adds the lines from the beat sheet as the sun
-## goes down, and keeps the closing card clean of the aim readout.
+## goes down, keeps Jayadratha out of reach while the cloud has the sun, and
+## keeps the closing card clean of the aim readout.
 
 var _beats: Array = []       # [{at, text, hold}]
 var _beat_index := 0
@@ -32,6 +33,17 @@ func _process(delta: float) -> void:
 	if _beat_clock >= float(beat["at"]):
 		_say(String(beat["text"]), float(beat["hold"]))
 		_beat_index += 1
+
+
+## While the cloud has the sun he cannot be hit: the arrow is spent on the
+## wall or on the ground, just as the beat sheet says.
+func _resolve_shot(point: Vector3) -> void:
+	var was_exposed: bool = wall.exposed
+	if light != null and light.is_dark():
+		wall.exposed = false
+	super(point)
+	if state == "play":
+		wall.exposed = was_exposed
 
 
 # The closing card belongs to the story close, so the aim readout goes with it.

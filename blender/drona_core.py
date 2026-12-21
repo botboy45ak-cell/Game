@@ -118,11 +118,11 @@ def broaden_body():
             w = clamp01((z - 1.20) / 0.12)
             x *= 1.0 - 0.10 * w                       # narrower shoulders
             if ax < 0.20 and z < 1.52:
-                y *= 1.0 - 0.05 * w                   # shallower chest and back
-            if z > 1.44 and ax < 0.080:               # slimmer neck
+                y *= 1.0 - 0.10 * w                   # softer, shallower chest and back
+            if z > 1.44 and ax < 0.080:               # neck as in the build 4 head fit
                 k = clamp01((z - 1.44) / 0.06)
-                x *= 1.0 - 0.05 * k
-                y *= 1.0 - 0.04 * k
+                x *= 1.0 + 0.045 * k
+                y *= 1.0 + 0.045 * k
         elif 0.86 <= z <= 1.20:                       # waist: softer and a little fuller
             k = clamp01(1.0 - abs(z - 1.02) / 0.18)
             y += 0.020 * k
@@ -145,7 +145,7 @@ def broaden_body():
             if abs(x - axx) < 0.12:
                 v.co = (axx + (x - axx) * 0.84, axy + (y - axy) * 0.84, z)
     body.data.update()
-    _laplacian(lambda c: 1.00 < c.z < 1.42 and abs(c.x) < 0.22, 8, 0.5)   # soften the chest
+    _laplacian(lambda c: 1.00 < c.z < 1.42 and abs(c.x) < 0.22, 20, 0.5)   # soften the chest
     log("drona body: narrow shoulders, slim arms, soft chest")
 
 
@@ -169,10 +169,6 @@ def pose_drona():
         pb.matrix = arm.matrix_world.inverted() @ newm
         bpy.context.view_layer.update()
 
-    # slight stoop: the upper spine leans forward, the head comes with it
-    turn(arm.pose.bones["spine_01"], (0.0, -0.20, 0.98))
-    turn(arm.pose.bones["spine_02"], (0.0, -0.22, 0.975))
-    bpy.context.view_layer.update()
     for side, sx in (("l", 1.0), ("r", -1.0)):
         if side == "l":
             # bow hand: straight arm hanging a little out from the body

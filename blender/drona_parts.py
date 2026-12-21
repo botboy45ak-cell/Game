@@ -183,9 +183,10 @@ def build_dhoti():
 # ---------------------------------------------------------------- torso
 def build_torso():
     """Bronze heart guard on the chest (character's left), fitted to the front surface."""
-    shell("HeartGuard", lambda c, n: 1.135 <= c.z <= 1.345 and 0.000 <= c.x <= 0.175
+    # smaller, rounded boss on the chest: a soft-edged plate with no gold frame
+    shell("HeartGuard", lambda c, n: 1.165 <= c.z <= 1.300 and 0.025 <= c.x <= 0.135
           and n.y < -0.35 and not is_arm(c, 0.05),
-          gap=0.009, thick=0.008, mat=BRONZE, trim=True, trim_w=0.0040, trim_mat=G, boundary_smooth=8)
+          gap=0.009, thick=0.008, mat=BRONZE, trim=False, boundary_smooth=16)
 
 
 def build_shawl():
@@ -195,14 +196,14 @@ def build_shawl():
         if is_arm(c, 0.050):
             return False
         front = n.y < -0.35
-        if front and c.z < 1.44 and abs(c.x) < 0.16:      # keep the heart guard visible
+        if front and c.z < 1.46 and abs(c.x) < 0.16:      # keep the chest and guard clear
             return False
-        shoulders = 1.20 <= c.z <= 1.52
-        back_drape = n.y > 0.35 and 0.92 <= c.z <= 1.50 and abs(c.x) < 0.20
-        return shoulders or back_drape
+        top = 1.34 <= c.z <= 1.52 and 0.04 <= abs(c.x) <= 0.22
+        back_drape = n.y > 0.35 and 0.98 <= c.z <= 1.50 and abs(c.x) < 0.20
+        return top or back_drape
 
-    shell("Shawl", shawl, gap=0.012, thick=0.009, mat=CREAM, trim=True, trim_w=0.0030, trim_mat=G,
-          boundary_smooth=8)
+    # a thin flat cloth over the shoulders and down the back: no gold frame, soft edges
+    shell("Shawl", shawl, gap=0.008, thick=0.005, mat=CREAM, trim=False, boundary_smooth=10)
 
 
 # ---------------------------------------------------------------- staff and short bow

@@ -2,17 +2,17 @@ extends "res://scripts/chapter7_vow.gd"
 
 ## Chapter 7 look, on top of its own script.
 ##
-## The fire is a fire: three flame tongues over the pyre that breathe,
-## instead of a flat glowing disc. The embers are small and warm, so they read
-## as sparks and not as moons. The sky stays dark at the top, the horizon keeps
-## its seam, and the camera is set closer so the two men and the fire fill the frame.
+## The fire is a fire: three flame tongues over the pyre that breathe, instead of
+## a flat glowing disc. The embers are small and warm, so they read as sparks and
+## not as moons. The sky stays dark at the top and the horizon keeps its seam.
+## The camera sits closer than the base spot, so the men and the fire fill the frame.
 
 
 func _ready() -> void:
 	super()
 	_darken()
 	_fire_tongues()
-	cam.position = EYE + Vector3(0.35, 0.15, -1.8)
+	cam.position = EYE + CAM_NEARER
 
 
 func _darken() -> void:
@@ -84,8 +84,11 @@ func _spawn_ember() -> void:
 	tw.tween_callback(_ember_lost.bind(ember))
 
 
+## The base sets the camera flat from its own spot every frame, so the shorter
+## distance is taken off that spot once, never added again on top of it.
 func _process(delta: float) -> void:
 	super._process(delta)
-	# The camera sits closer than the base position, so the fire is seen from
-	# the men's side and not from the far edge of the field.
-	cam.position = cam.position + Vector3(0.35, 0.15, -1.8)
+	if "--capture" in OS.get_cmdline_user_args():
+		return
+	if cam.position.z > EYE.z + CAM_NEARER.z + 0.01:
+		cam.position.z = cam.position.z + CAM_NEARER.z

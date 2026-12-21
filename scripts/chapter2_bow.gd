@@ -1,0 +1,108 @@
+extends "res://scripts/chapter2_archery.gd"
+
+## Chapter 2, seen from Arjuna's own eyes: a wooden bow and an arrow sit at the
+## lower right of the screen, the string pulls back as you draw and snaps forward
+## when you let go. Everything else comes from chapter2_archery.gd.
+
+const BOW_UP := 0.46      # half the height of the bow, in metres
+const BOW_CURVE := 0.10   # how far the limbs bend away from the string
+const LIMB_SEGMENTS := 6
+const REST_NOCK := 0.0    # the string at rest, in bow space
+const PULL_NOCK := 0.22   # how far the string comes back at full draw
+
+var bow_root: Node3D
+var string_top: MeshInstance3D
+var string_bottom: MeshInstance3D
+var arrow_shaft: MeshInstance3D
+var nock_z := REST_NOCK
+
+
+func _ready() -> void:
+	super()
+	_build_first_person_bow()
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	_update_bow()
+
+
+func _build_first_person_bow() -> void:
+	bow_root = Node3D.new()
+	cam.add_child(bow_root)
+	bow_root.position = Vector3(0.30, -0.20, -0.52)
+
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.30, 0.20, 0.12)
+	wood.roughness = 0.7
+	var string_mat := StandardMaterial3D.new()
+	string_mat.albedo_color = Color(0.92, 0.89, 0.80)
+	string_mat.emission_enabled = true
+	string_mat.emission = Color(0.10, 0.09, 0.07)
+
+	# The limbs: short sticks along a gentle arc, thicker near the grip.
+	var points: Array[Vector3] = []
+	for i in range(LIMB_SEGMENTS + 1):
+		var t := float(i) / float(LIMB_SEGMENTS) * 2.0 - 1.0
+		points.append(Vector3(0.0, BOW_UP * t, -BOW_CURVE * (1.0 - t * t)))
+	for i in range(LIMB_SEGMENTS):
+		var a := points[i]
+		var b := points[i + 1]
+		var near_grip := absf((a.y + b.y) * 0.5) < BOW_UP * 0.34
+		var limb := _stick(wood, 0.016 if near_grip else 0.011)
+		bow_root.add_child(limb)
+		_place_stick(limb, a, b)
+
+	# The grip in the middle of the bow.
+	var grip := _stick(wood, 0.024)
+	bow_root.add_child(grip)
+	_place_stick(grip, Vector3(0.0, -0.09, -BOW_CURVE * 0.93), Vector3(0.0, 0.09, -BOW_CURVE * 0.93))
+
+	# The string, in two halves that meet at the nock.
+	string_top = _stick(string_mat, 0.004)
+	string_bottom = _stick(string_mat, 0.004)
+	bow_root.add_child(string_top)
+	bow_root.add_child(string_bottom)
+
+	# The arrow lying on the string, pointing down the field.
+	arrow_shaft = _stick(wood, 0.007)
+	bow_root.add_child(arrow_shaft)
+	_update_bow()
+
+
+func _update_bow() -> void:
+	if bow_root == null:
+		return
+	var tip_top := Vector3(0.0, BOW_UP, 0.0)
+	var tip_bottom := Vector3(0.0, -BOW_UP, 0.0)
+	nock_z = lerpf(nock_z, REST_NOCK + PULL_NOCK * draw, 0.35)
+	var nock := Vector3(0.0, 0.0, nock_z)
+	_place_stick(string_top, tip_top, nock)
+	_place_stick(string_bottom, tip_bottom, nock)
+	_place_stick(arrow_shaft, nock, nock + Vector3(0.0, 0.0, -0.85))
+	# The whole bow comes up a little as the draw builds.
+	bow_root.rotation_degrees = Vector3(-2.0 * draw, 0.0, -1.5 * draw)
+
+
+func _stick(mat: StandardMaterial3D, radius: float) -> MeshInstance3D:
+	var node := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = 1.0
+	mesh.radial_segments = 6
+	node.mesh = mesh
+	node.material_override = mat
+	return node
+
+
+# A one-metre stick placed between two points, so a limb or the string can move.
+func _place_stick(node: MeshInstance3D, a: Vector3, b: Vector3) -> void:
+	var span := b - a
+	var length := span.length()
+	if length < 0.0001:
+		node.visible = false
+		return
+	node.visible = true
+	var basis := Basis(Quaternion(Vector3.UP, span.normalized()))
+	node.transform = Transform3D(basis.scaled(Vector3(1.0, length, 1.0)), (a + b) * 0.5)

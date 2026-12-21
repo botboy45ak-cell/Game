@@ -359,39 +359,47 @@ def build_costume():
                   m=M["bronze"], bevel=0.009)
     skin_cloth(g)
 
-    # Cream shawl: over the left shoulder, across the chest, down to the right hip.
-    path = [(0.22, sp2_z + 0.10), (0.16, sp2_z - 0.02), (0.06, sp2_z - 0.20),
-            (-0.04, sp_z - 0.10), (-0.14, pelvis_z + 0.02)]
-    pts = []
-    for x, z in path:
-        pts.append((x, front_y(x, z) - 0.030, z))
-    shawl = make_curve("ShawlFront", pts, 0.034, M["cream"])
+    # Cream shawl over both shoulders: from the right shoulder, across the front just above
+    # the heart guard, over the left shoulder and down the back.
+    def front_pt(x, z):
+        return (x, front_y(x, z) - 0.030, z)
+
+    def back_pt(x, z):
+        inv = body.matrix_world.inverted()
+        ok, loc, _, _ = body.ray_cast(inv @ Vector((x, 3.0, z)), Vector((0, -1, 0)))
+        y = (body.matrix_world @ loc).y if ok else 0.10
+        return (x, y + 0.030, z)
+
+    sh_z = sp2_z + 0.08
+    shawl_pts = [
+        front_pt(-0.19, sh_z),
+        front_pt(-0.09, neck_z - 0.06),
+        front_pt(0.00, neck_z - 0.04),
+        front_pt(0.09, neck_z - 0.06),
+        front_pt(0.19, sh_z),
+        back_pt(0.19, sh_z - 0.04),
+        back_pt(0.12, sp2_z - 0.12),
+        back_pt(0.00, sp_z - 0.22),
+    ]
+    shawl = make_curve("Shawl", shawl_pts, 0.032, M["cream"])
     skin_cloth(shawl)
-    # Gold thread edge along the shawl, just in front of the cream.
-    edge = [(p[0], p[1] - 0.012, p[2]) for p in pts]
+    # Gold thread edge along the front of the shawl.
+    edge = [(p[0], p[1] - 0.010, p[2]) for p in shawl_pts[:5]]
     thread = make_curve("ShawlThread", edge, 0.007, M["thread"])
     skin_cloth(thread)
-    # Loose end hanging down the back of the left arm.
-    tail_pts = [(0.24, sp2_z + 0.06, sp2_z + 0.08), (0.28, sp2_z - 0.05, sp2_z - 0.30),
-                (0.26, sp2_z - 0.02, sp2_z - 0.60)]
-    tail = make_curve("ShawlLoose", tail_pts, 0.032, M["cream"])
-    skin_cloth(tail)
 
-    # Hip wrap: white dhoti at the waist, then down each leg to the ankle with a pale hem.
-    hip = make_mesh("cyl", "DhotiHip", (0, 0.0, pelvis_z - 0.03), scale=(0.165, 0.125, 0.19),
-                    m=M["cloth"])
-    skin_cloth(hip)
+    # Short white dhoti wrap: from the waist to the knee.
+    knee_z = pelvis_z - 0.45
     for b in arm.data.bones:
-        if "thigh" in b.name.lower():
-            side = b.name[-1:]
-            calf = b.children[0]
-            top = arm.matrix_world @ b.head_local + Vector((0, 0, 0.04))
-            ank = arm.matrix_world @ calf.tail_local
-            d = limb(tuple(top), tuple(ank + Vector((0, 0, 0.05))), 0.108, f"Dhoti_{side}", M["cloth"])
-            skin_cloth(d)
-            hem = make_mesh("torus", f"Hem_{side}", tuple(ank + Vector((0, 0, 0.05))),
-                            (0.106, 0.106, 0.012), rot=(math.radians(90), 0, 0), m=M["cream"])
-            skin_cloth(hem)
+        if "thigh" in b.name.lower() and b.name[-1:] == "r":
+            knee_z = (arm.matrix_world @ b.children[0].head_local).z
+    top_z = pelvis_z + 0.06
+    wrap = make_mesh("cyl", "DhotiWrap", (0, 0.0, (top_z + knee_z) / 2),
+                     scale=(0.165, 0.125, (top_z - knee_z) / 2), m=M["cloth"])
+    skin_cloth(wrap)
+    # Pale hem band along the lower edge of the wrap.
+    hem = make_mesh("cyl", "DhotiHem", (0, 0.0, knee_z + 0.01), scale=(0.170, 0.130, 0.012), m=M["cream"])
+    skin_cloth(hem)
 
     # Dark sandals: a sole under each foot, with two vertical straps over the instep.
     for sx in (-1.0, 1.0):
@@ -401,8 +409,7 @@ def build_costume():
                          (x1 - x0 + 0.02, (y1 - y0) * 1.02, 0.028), m=M["sandal"], bevel=0.006)
         skin_cloth(sole)
         for k, yy in enumerate((cy - 0.04, cy + 0.06)):
-            top = 0.085
-            strap = make_curve(f"Strap_{int(sx)}_{k}", [(cx - 0.035, yy, 0.03), (cx, yy - 0.004, top),
+            strap = make_curve(f"Strap_{int(sx)}_{k}", [(cx - 0.035, yy, 0.03), (cx, yy - 0.004, 0.085),
                                                         (cx + 0.035, yy, 0.03)], 0.0045, M["sandal"])
             skin_cloth(strap)
 
@@ -416,11 +423,10 @@ def build_costume():
 
 
 def build_staff_and_bow():
-    # Plain staff in the right hand, planted by the right foot, head a little below the crown.
+    # Plain staff held in the right hand, running straight down to the ground beside the foot.
     rh = hand_bone(-1.0)
-    x0, x1, y0, y1 = foot_box(-1.0)
-    fx, fy = (x0 + x1) / 2, y0 - 0.10
-    staff = limb((fx, fy, 0.0), (fx + 0.02, fy, 1.70), 0.018, "Staff", M["wood"])
+    hp = arm.matrix_world @ ((rh.head_local + rh.tail_local) / 2)
+    staff = limb((hp.x, hp.y - 0.02, 0.0), (hp.x, hp.y - 0.02, 1.70), 0.018, "Staff", M["wood"])
     attach(staff, rh.name)
     # Short unstrung bow held in the left hand, bulging away from the body.
     lh = hand_bone(1.0)

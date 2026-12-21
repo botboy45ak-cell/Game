@@ -53,8 +53,8 @@ const EXCHANGES := [
 ]
 
 const SHOT_TWO := [Vector3(7.6, 1.75, 9.6), Vector3(0.5, 1.45, 9.2)]
-const SHOT_KRISHNA := [Vector3(2.9, 1.72, 6.2), Vector3(0.0, 1.45, 8.35)]
-const SHOT_ARJUNA := [Vector3(3.6, 1.72, 12.9), Vector3(1.45, 1.5, 10.4)]
+const SHOT_KRISHNA := [Vector3(3.4, 1.88, 4.6), Vector3(0.3, 1.52, 8.35)]
+const SHOT_ARJUNA := [Vector3(3.5, 1.66, 9.3), Vector3(1.45, 1.56, 10.4)]
 
 var focus := {"duty": 0, "devotion": 0, "knowledge": 0}
 var focus_labels := {}
@@ -290,6 +290,7 @@ func _run_capture() -> void:
 	await get_tree().create_timer(0.4).timeout
 	await _save(dir, "chapter1_03")
 	# 5. Arjuna's close-up, the line that answers Krishna.
+	_clear_choices()
 	stage = "krishna"
 	_advance()
 	await get_tree().create_timer(0.3).timeout

@@ -5,6 +5,7 @@ extends Node3D
 ## and swaps the scene when that chapter ends. A short title card covers the swap,
 ## an end card closes the chapters with the path the player chose and
 ## leads back to the title, and the top left corner pauses.
+## Progress is saved to user://progress.json, so a closed game offers Continue.
 ## Run with `-- --capture` to save one frame per chapter into res://captures.
 
 const CHAPTERS := [
@@ -14,6 +15,8 @@ const CHAPTERS := [
 	{"scene": "res://scenes/chapter3.tscn", "title": "Chapter 3\nTHE TEACHER'S WALL", "next_wait": 0.0},
 ]
 
+const SAVE_PATH := "user://progress.json"
+
 var index := -1
 var current: Node3D
 var title_card: Label
@@ -22,6 +25,7 @@ var card_time := 0.0
 var card_holds := 2.4
 
 var pause_panel: Control
+var start_panel: Control
 var paused := false
 var at_end := false
 var path_totals := {"duty": 0, "devotion": 0, "knowledge": 0}
@@ -31,7 +35,14 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_overlay()
 	_build_pause()
-	_start(0)
+	var saved := _read_save()
+	var resume_at := int(saved.get("index", 0))
+	if "path" in saved and saved["path"] is Dictionary:
+		path_totals = saved["path"]
+	if resume_at > 0 and resume_at < CHAPTERS.size() and not "--capture" in OS.get_cmdline_user_args():
+		_build_start_choice(resume_at)
+	else:
+		_start(0)
 	if "--capture" in OS.get_cmdline_user_args():
 		_run_capture()
 
@@ -107,6 +118,105 @@ func _build_pause() -> void:
 	box.add_child(restart)
 
 
+# Two ways in: pick the story up where it stopped, or start it again.
+func _build_start_choice(resume_at: int) -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 12
+	add_child(layer)
+	start_panel = Control.new()
+	start_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(start_panel)
+
+	var dim := ColorRect.new()
+	dim.color = Color(0.04, 0.03, 0.03, 0.86)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	start_panel.add_child(dim)
+
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.offset_left = -220.0
+	box.offset_right = 220.0
+	box.offset_top = -150.0
+	box.offset_bottom = 150.0
+	box.add_theme_constant_override("separation", 16)
+	start_panel.add_child(box)
+
+	var head := Label.new()
+	head.text = "KURUKSHETRA"
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.add_theme_font_size_override("font_size", 40)
+	head.add_theme_color_override("font_color", Color(0.97, 0.93, 0.84))
+	box.add_child(head)
+
+	var where := Label.new()
+	where.text = "You stopped at chapter %d" % resume_at
+	where.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	where.add_theme_font_size_override("font_size", 26)
+	where.add_theme_color_override("font_color", Color(0.92, 0.86, 0.72))
+	box.add_child(where)
+
+	var carry := Button.new()
+	carry.text = "Continue"
+	carry.custom_minimum_size = Vector2(440.0, 68.0)
+	carry.add_theme_font_size_override("font_size", 28)
+	carry.pressed.connect(_choose_continue.bind(resume_at))
+	box.add_child(carry)
+
+	var fresh := Button.new()
+	fresh.text = "Start from the beginning"
+	fresh.custom_minimum_size = Vector2(440.0, 68.0)
+	fresh.add_theme_font_size_override("font_size", 26)
+	fresh.pressed.connect(_choose_restart)
+	box.add_child(fresh)
+
+
+func _choose_continue(resume_at: int) -> void:
+	_close_start_panel()
+	_start(resume_at)
+
+
+func _choose_restart() -> void:
+	_close_start_panel()
+	_clear_save()
+	path_totals = {"duty": 0, "devotion": 0, "knowledge": 0}
+	_start(0)
+
+
+func _close_start_panel() -> void:
+	if start_panel != null:
+		start_panel.visible = false
+		start_panel.queue_free()
+		start_panel = null
+
+
+# Where the story stands on this phone, so a closed game does not lose it.
+func _write_save() -> void:
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_string(JSON.stringify({"index": index, "path": path_totals}))
+	file.close()
+
+
+func _read_save() -> Dictionary:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return {}
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file == null:
+		return {}
+	var text := file.get_as_text()
+	file.close()
+	var parsed: Variant = JSON.parse_string(text)
+	if parsed is Dictionary:
+		return parsed
+	return {}
+
+
+func _clear_save() -> void:
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if "--capture" in OS.get_cmdline_user_args():
 		return
@@ -139,6 +249,8 @@ func _restart() -> void:
 	paused = false
 	pause_panel.visible = false
 	get_tree().paused = false
+	_clear_save()
+	path_totals = {"duty": 0, "devotion": 0, "knowledge": 0}
 	_start(0)
 
 
@@ -162,6 +274,8 @@ func _start(new_index: int) -> void:
 		return
 	current = packed.instantiate() as Node3D
 	add_child(current)
+	if not "--capture" in OS.get_cmdline_user_args():
+		_write_save()
 	card_time = 0.0
 	title_card.text = CHAPTERS[index]["title"]
 	title_card.visible = true
@@ -217,6 +331,7 @@ func _process(delta: float) -> void:
 func _finish_milestone() -> void:
 	# End of the first playable slice, with the path the player chose.
 	index = CHAPTERS.size()
+	_clear_save()
 	title_card.text = "End of the first four chapters\nMORE OF THE WAR IS COMING\n\n%s\n\ntap to return to the title" % _path_line()
 	at_end = true
 	title_card.visible = true

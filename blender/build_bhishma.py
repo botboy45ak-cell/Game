@@ -18,6 +18,7 @@ Coordinates: meters, Z up, feet at z=0, character faces -Y (camera side).
 """
 import os
 import sys
+import bmesh
 os.environ.setdefault("BHISHMA_VERSION", "v2")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -48,59 +49,89 @@ def v2_remove_faulty():
     log("v2: removed faulty head, beard, brow, shoulder and neck pieces:", n)
 
 
+def v2_skin_shell(name, keep, offset, mat, smooth_iters=2):
+    """A thin shell cut from the head's own skin faces (keep(world_point) picks them) and offset outward,
+    so it lies on the skin and cannot float. Rigid to the head bone."""
+    mw = body.matrix_world.copy()
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bm.normal_update()
+    bmesh.ops.transform(bm, matrix=mw, verts=bm.verts)
+    bm.normal_update()
+    kept = {v for v in bm.verts if keep(v.co)}
+    gone = [f for f in bm.faces if not all(v in kept for v in f.verts)]
+    bmesh.ops.delete(bm, geom=gone, context="FACES_ONLY")
+    loose = [v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm, geom=loose, context="VERTS")
+    bm.normal_update()
+    for v in bm.verts:
+        v.co = v.co + v.normal * offset
+    for _ in range(smooth_iters):
+        new_co = {}
+        for v in bm.verts:
+            if any(e.is_boundary for e in v.link_edges):
+                continue
+            nb = [e.other_vert(v).co for e in v.link_edges]
+            if nb:
+                avg = sum(nb, Vector((0.0, 0.0, 0.0))) / len(nb)
+                new_co[v] = v.co + (avg - v.co) * 0.5
+        for v, co in new_co.items():
+            v.co = co
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    coll.objects.link(obj)
+    obj.data.materials.append(mat)
+    smooth(obj)
+    attach(obj, HEAD_BONE)
+    log("v2:", name, "faces", len(me.polygons))
+    return obj
+
+
 def v2_hair_dome():
-    """One white hair dome from a hairline above the brows, down the back of the skull to the nape."""
+    """A thin white cap that hugs the skull: skin above a soft, uneven hairline (widow's peak in the
+    middle, a little dip at the temples), down the back of the head to the nape. No rim."""
     zt = max(p.z for p in _body_verts if p.z < 2.0)
-    zc = zt - 0.060
-    band = [p for p in _body_verts if zc - 0.02 < p.z < zc + 0.03]
-    xw = max(abs(p.x) for p in band)
-    yf, yb = min(p.y for p in band), max(p.y for p in band)
-    cy = 0.5 * (yf + yb)
-    rx = xw + 0.016
-    ry = 0.5 * (yb - yf) + 0.016
-    rz = zt - zc + 0.016
+    head = [p for p in _body_verts if zt - 0.12 < p.z < zt - 0.01]
+    cy = 0.5 * (min(p.y for p in head) + max(p.y for p in head))
 
-    def pt(u, v):
-        phi = 2 * math.pi * u
-        c = math.cos(phi)
-        w = clamp01((0.2 - c) / 1.2)            # 0 at the front (hairline), 1 at the back (nape)
-        th = (1.23 + 0.85 * w) * v
-        return Vector((rx * math.sin(th) * math.sin(phi),
-                       cy - ry * math.sin(th) * math.cos(phi),
-                       zc + rz * math.cos(th)))
+    def keep(p):
+        if p.z < 1.55 or p.z > 2.0:
+            return False
+        front_line = zt - 0.060 + 0.006 * math.sin(p.x * 150.0) + 0.012 * math.exp(-((p.x / 0.028) ** 2))
+        if p.y > cy:                                  # back of the head: down to the nape, skip the ears
+            if abs(p.x) > 0.072:
+                return p.z > zt - 0.070
+            return p.z > zt - 0.130
+        return p.z > front_line
 
-    grid("HairCap", pt, 56, 16, HAIR, gap=0.0, thick=0.008, bind=HEAD_BONE, trim=False,
-         axis_fn=lambda c: Vector((0.0, cy, zc)))
-    log("v2: hair dome, hairline z about", round(zc + rz * math.cos(1.23), 3))
+    v2_skin_shell("HairCap", keep, 0.0105, HAIR, smooth_iters=3)
 
 
 def v2_beard():
-    """Chin, cheeks and moustache as one joined white beard patch that follows the face."""
-    def patch(name, x0, x1, z0, z1, nu, nv):
-        def pt(u, v):
-            x = x0 + (x1 - x0) * u
-            z = z0 + (z1 - z0) * v
-            return Vector((x, front_y_or(x, z, -0.095) - 0.008, z))
-        grid(name, pt, nu, nv, HAIR, gap=0.0, thick=0.006, bind=HEAD_BONE, trim=False)
+    """Short neat beard: a thin shell on the chin, along the jaw and the cheek edges, and a thin moustache.
+    The lips stay visible between the moustache and the chin. Nothing sits on the cheeks."""
+    def keep(p):
+        if p.y > -0.02 or p.z < 1.545 or p.z > 1.645 or abs(p.x) > 0.085:
+            return False
+        chin = p.z < 1.603 and abs(p.x) < 0.072
+        jaw = abs(p.x) > 0.054 and 1.600 < p.z < 1.640
+        moustache = abs(p.x) < 0.036 and 1.623 < p.z < 1.640
+        return chin or jaw or moustache
 
-    patch("BeardChin", -0.068, 0.068, 1.548, 1.606, 14, 4)
-    patch("BeardCheekR", 0.046, 0.078, 1.600, 1.650, 4, 6)
-    patch("BeardCheekL", -0.078, -0.046, 1.600, 1.650, 4, 6)
-    patch("Moustache", -0.046, 0.046, 1.616, 1.640, 10, 3)
+    v2_skin_shell("Beard", keep, 0.0048, HAIR, smooth_iters=2)
 
 
 def v2_brows():
-    """Grey brows: a tapered arch over each eye, following the brow ridge."""
+    """Thin, short, flat brows lying on the brow ridge (ribbons on the skin, not tubes)."""
     for sx in (-1.0, 1.0):
-        pts, rad = [], []
-        for i in range(9):
-            t = i / 8
-            x = sx * (0.022 + 0.052 * t)
-            z = 1.712 + 0.012 * math.sin(math.pi * t) - 0.002 * t
-            y = front_y_or(x, z, -0.095) - 0.009
-            pts.append((x, y, z))
-            rad.append(1.0 - 0.55 * t)
-        curve_tube(f"Brow_{int(sx)}", pts, rad, 0.0085, BROW_GREY, bind=HEAD_BONE, res=2, ures=3)
+        def pt(u, v, sx=sx):
+            x = sx * (0.020 + 0.046 * u)
+            z = 1.714 + 0.010 * math.sin(math.pi * u) - 0.002 * u + (v - 0.5) * 0.0075 * (1.0 - 0.55 * u)
+            return Vector((x, front_y_or(x, z, -0.095) - 0.0035, z))
+
+        grid(f"Brow_{int(sx)}", pt, 12, 2, BROW_GREY, gap=0.0, thick=0.0016, bind=HEAD_BONE, trim=False)
 
 
 def v2_neck_ring():

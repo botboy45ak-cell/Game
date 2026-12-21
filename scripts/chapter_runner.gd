@@ -1,9 +1,9 @@
 extends Node3D
 
-## Chapter runner: plays chapter 0, then 1, then 2 without a reload.
+## Chapter runner: plays chapter 0, then 1, then 2, then 3 without a reload.
 ## Each chapter is its own scene. The runner watches the chapter's own state
 ## and swaps the scene when that chapter ends. A short title card covers the swap,
-## an end card closes the first three chapters with the path the player chose and
+## an end card closes the chapters with the path the player chose and
 ## leads back to the title, and the top left corner pauses.
 ## Run with `-- --capture` to save one frame per chapter into res://captures.
 
@@ -11,6 +11,7 @@ const CHAPTERS := [
 	{"scene": "res://scenes/chapter0.tscn", "title": "Chapter 0\nTHE FIELD BETWEEN ARMIES", "next_wait": 3.0},
 	{"scene": "res://scenes/chapter1.tscn", "title": "Chapter 1\nTHE SONG OF DUTY", "next_wait": 3.0},
 	{"scene": "res://scenes/chapter2.tscn", "title": "Chapter 2\nBHISHMA'S FALL", "next_wait": 0.0},
+	{"scene": "res://scenes/chapter3.tscn", "title": "Chapter 3\nTHE TEACHER'S WALL", "next_wait": 0.0},
 ]
 
 var index := -1
@@ -182,6 +183,9 @@ func _chapter_done() -> bool:
 	# Chapter 2: Bhishma is down.
 	if index == 2:
 		return bool(current.get("finished"))
+	# Chapter 3: the gap is held, or lost.
+	if index == 3:
+		return bool(current.get("ended"))
 	return false
 
 
@@ -209,7 +213,7 @@ func _process(delta: float) -> void:
 func _finish_milestone() -> void:
 	# End of the first playable slice, with the path the player chose.
 	index = CHAPTERS.size()
-	title_card.text = "End of the first three chapters\nMORE OF THE WAR IS COMING\n\n%s\n\ntap to return to the title" % _path_line()
+	title_card.text = "End of the first four chapters\nMORE OF THE WAR IS COMING\n\n%s\n\ntap to return to the title" % _path_line()
 	at_end = true
 	title_card.visible = true
 	fade.visible = true

@@ -41,6 +41,8 @@ bpy.ops.import_scene.gltf(filepath=os.path.abspath(GLB))
 scene = bpy.context.scene
 arm = next(o for o in scene.objects if o.type == "ARMATURE")
 meshes = [o for o in scene.objects if o.type == "MESH"]
+for a in list(bpy.data.actions):          # clips from an earlier run must not be carried into the export
+    bpy.data.actions.remove(a)
 
 
 def stats(objs):
@@ -71,8 +73,9 @@ BONES = [bn(n) for n in ("upperarm_l", "lowerarm_l", "hand_l", "upperarm_r", "lo
 log("clip bones", BONES)
 
 
-# ---- props that are not skinned (bow, shoulder plates, armour pieces, ...): skin every vertex 100%
-# to the nearest bone segment, so each piece follows the bone it sits on in the clips.
+# ---- armour and props: give each piece 100% to its nearest arm/hand/leg bone, so the shoulder plates
+# follow the arms and the bow follows the bow hand. The body, eyes, face, hair and head pieces keep
+# their original weights.
 def dist_point_segment(p, a, b):
     ab = b - a
     L2 = ab.length_squared
@@ -80,35 +83,51 @@ def dist_point_segment(p, a, b):
     return (p - (a + ab * t)).length
 
 
-def skin_rigid_meshes():
+HEAD_LIKE = ("head", "neck", "hair", "beard", "brow")
+BOW_LIKE = ("gandiva", "bowstring", "string", "arrow", "fletch", "bow")
+SKIP_NAMES = ("superhero", "eye", "face", "icosphere")
+
+
+def reweight_armour():
     segs = [(b.name, arm.matrix_world @ b.head_local, arm.matrix_world @ b.tail_local) for b in arm.data.bones]
-    n = 0
+    done = []
     for o in list(scene.objects):
-        if o.type != "MESH" or any(m.type == "ARMATURE" for m in o.modifiers):
+        if o.type != "MESH" or o.name.lower().startswith(SKIP_NAMES):
             continue
-        mw = o.matrix_world.copy()
+        if not any(m.type == "ARMATURE" for m in o.modifiers):
+            continue
+        # if most of the piece already sits on head/neck bones, leave it alone
+        head_hits = 0
         for v in o.data.vertices:
-            v.co = mw @ v.co
-        o.parent = None
-        o.matrix_world = Matrix.Identity(4)
-        o.parent = arm
-        o.parent_type = "OBJECT"
-        o.matrix_parent_inverse = arm.matrix_world.inverted()
+            if v.groups:
+                top = max(v.groups, key=lambda g: g.weight)
+                if any(k in o.vertex_groups[top.group].name.lower() for k in HEAD_LIKE):
+                    head_hits += 1
+        if o.data.vertices and head_hits > 0.5 * len(o.data.vertices):
+            continue
+        for vg in list(o.vertex_groups):
+            o.vertex_groups.remove(vg)
+        mw = o.matrix_world
+        if o.name.lower().startswith(BOW_LIKE) or any(k in o.name.lower() for k in BOW_LIKE):
+            vg = o.vertex_groups.new(name=bn("hand_l"))
+            vg.add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
+            done.append((o.name, "bow hand"))
+            continue
         groups = {}
         for v in o.data.vertices:
-            best = min(((dist_point_segment(v.co, a, b), name) for name, a, b in segs), key=lambda t: t[0])
+            p = mw @ v.co
+            best = min(((dist_point_segment(p, a, b), name) for name, a, b in segs), key=lambda t: t[0])
             groups.setdefault(best[1], []).append(v.index)
         for name, idx in groups.items():
-            vg = o.vertex_groups.get(name) or o.vertex_groups.new(name=name)
+            vg = o.vertex_groups.new(name=name)
             vg.add(idx, 1.0, "REPLACE")
-        mod = o.modifiers.new("Armature", "ARMATURE")
-        mod.object = arm
-        n += 1
-        log("skinned", o.name, "to", sorted(groups.keys())[:4], "...", len(groups), "bones")
-    log("rigid meshes skinned to bones:", n)
+        done.append((o.name, sorted(groups.keys())))
+    for name, info in done:
+        log("reweighted", name, "->", info if isinstance(info, str) else info[:3])
+    log("armour pieces re-weighted:", len(done))
 
 
-skin_rigid_meshes()
+reweight_armour()
 
 
 def turn(pb, direction):

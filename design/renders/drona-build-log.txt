@@ -1,57 +1,58 @@
 [drona] base dir /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE
-11:20:12 | INFO: Data are loaded, start creating Blender stuff
-11:20:12 | INFO: Blender create Mesh node Face
-11:20:12 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
-11:20:12 | INFO: Blender create Mesh node Face.001
-11:20:12 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
-11:20:12 | INFO: Blender create Mesh node Sphere.005_Retopology.004
-11:20:12 | INFO: glTF import finished in 0.06s
+11:50:47 | INFO: Data are loaded, start creating Blender stuff
+11:50:47 | INFO: Blender create Mesh node Face
+11:50:47 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+11:50:47 | INFO: Blender create Mesh node Face.001
+11:50:47 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+11:50:47 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+11:50:47 | INFO: glTF import finished in 0.08s
 [drona] armature bones 65 body verts 7281 eyes Eyes
+[drona] drona body: narrow shoulders, slim arms, soft chest
 [drona] pose baked
 [drona] face aged
 [drona] skin texture (2048, 2048) median luminance 0.494
 [drona] tan skin applied, texture nodes swapped: 1 -> /tmp/drona_tex/drona_skin_tan.png
-[drona] landmarks: pelvis 0.949 neck 1.52 arm_r [-0.212, 0.065, 1.456] [-0.267, 0.035, 0.968] arm_l [0.212, 0.065, 1.455] [0.259, 0.052, 0.964]
-[drona] shell HeartGuard verts 45 z 1.16 1.312 y -0.122 -0.041
-[drona] shell Shawl verts 1091 z 0.895 1.534 y -0.087 0.159
+[drona] landmarks: pelvis 0.949 neck 1.521 arm_r [-0.212, -0.001, 1.462] [-0.267, -0.032, 0.974] arm_l [0.212, -0.001, 1.462] [0.259, -0.015, 0.971]
+[drona] shell HeartGuard verts 100 z 1.123 1.365 y -0.149 0.029
+[drona] shell Shawl verts 1166 z 0.895 1.535 y -0.142 0.164
 [drona] shell Sandal_1 verts 327 z -0.007 0.037 y -0.121 0.138
 [drona] shell Sandal_-1 verts 327 z -0.007 0.037 y -0.121 0.138
-11:20:14 | INFO: Data are loaded, start creating Blender stuff
-11:20:14 | INFO: Blender create Mesh node Plane.002
-11:20:14 | INFO: glTF import finished in 0.01s
+11:50:50 | INFO: Data are loaded, start creating Blender stuff
+11:50:50 | INFO: Blender create Mesh node Plane.002
+11:50:50 | INFO: glTF import finished in 0.02s
 [drona] hair cap top 1.84
-11:20:14 | INFO: Data are loaded, start creating Blender stuff
-11:20:14 | INFO: Blender create Mesh node Plane.006
-11:20:14 | INFO: glTF import finished in 0.01s
-11:20:14 | INFO: Data are loaded, start creating Blender stuff
-11:20:14 | INFO: Blender create Mesh node Cube.001
-11:20:14 | INFO: glTF import finished in 0.01s
+11:50:50 | INFO: Data are loaded, start creating Blender stuff
+11:50:50 | INFO: Blender create Mesh node Plane.006
+11:50:50 | INFO: glTF import finished in 0.02s
+11:50:50 | INFO: Data are loaded, start creating Blender stuff
+11:50:50 | INFO: Blender create Mesh node Cube.001
+11:50:50 | INFO: glTF import finished in 0.02s
 [drona] bone-parented props skinned: 13
-[drona] body top before crown 1.81
+[drona] body top before crown 1.802
 [drona] height before scale 1.84 feet -0.0228
 [drona] scaled by 0.9987 lifted 0.0228 -> height 1.86 feet 0.0
 /home/runner/work/Game/Game/blender/build_drona.py:42: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   world.use_nodes = True
-00:20.735  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_front.png'
+00:30.883  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_front.png'
 [drona] RENDERED drona_v1_front.png
-00:39.776  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_threequarter.png'
+00:58.953  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_threequarter.png'
 [drona] RENDERED drona_v1_threequarter.png
-00:59.132  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_back.png'
+01:27.132  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_back.png'
 [drona] RENDERED drona_v1_back.png
-01:15.454  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_side.png'
+01:51.927  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_side.png'
 [drona] RENDERED drona_v1_side.png
-01:30.627  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_face.png'
+02:14.759  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_face.png'
 [drona] RENDERED drona_v1_face.png
 [drona] merged 29 meshes into 12 objects
 [drona] decimate Dhoti 1950 -> 976
-[drona] decimate Dhoti_trim 1248 -> 631
-[drona] decimate HeartGuard_trim 3138 -> 1755
-[drona] decimate Shawl 2182 -> 1090
-[drona] decimate Sandal_1 1756 -> 904
+[drona] decimate Dhoti_trim 1248 -> 630
+[drona] decimate HeartGuard_trim 3486 -> 1884
+[drona] decimate Shawl 2332 -> 1171
+[drona] decimate Sandal_1 1756 -> 903
 [drona] decimate HairCap 2377 -> 1287
 [drona] decimate Brows 646 -> 382
-[drona] decimate SideMass_-1 1112 -> 601
-[drona] verts 22608 -> 15825
+[drona] decimate SideMass_-1 1112 -> 600
+[drona] verts 23216 -> 16142
 [drona] texture Drona_Skin_Tan (2048, 2048) -> (1024, 1024) jpeg 53346
 [drona] texture T_Hair_1_BaseColor (2048, 2048) -> (2048, 2048) jpeg 106086
 [drona] texture T_Hair_1_BaseColor.001 (2048, 2048) -> (2048, 2048) jpeg 106086
@@ -60,49 +61,49 @@
 [drona] texture T_Superhero_Male_Dark (2048, 2048) -> (2048, 2048) jpeg 70758
 [drona] texture T_Superhero_Male_Normal (2048, 2048) -> (2048, 2048) jpeg 129348
 [drona] texture T_Superhero_Male_Roughness (2048, 2048) -> (2048, 2048) jpeg 163002
-[drona] mesh Eyes z 1.704 1.734 x -0.049 0.049 parent Armature
-[drona] mesh SuperHero_Male z 0.013 1.83 x -0.312 0.305 parent Armature
+[drona] mesh Eyes z 1.68 1.71 x -0.049 0.049 parent Armature
+[drona] mesh SuperHero_Male z 0.013 1.822 x -0.308 0.321 parent Armature
 [drona] mesh Dhoti z 0.384 1.236 x -0.227 0.234 parent Armature
 [drona] mesh Dhoti_trim z 0.383 1.24 x -0.229 0.236 parent Armature
-[drona] mesh HeartGuard z 1.181 1.327 x 0.01 0.146 parent Armature
-[drona] mesh HeartGuard_trim z 0.925 1.563 x -0.313 0.311 parent Armature
-[drona] mesh Shawl z 0.926 1.558 x -0.331 0.324 parent Armature
-[drona] mesh Sandal_1 z 0.0 1.832 x -0.198 0.198 parent Armature
-[drona] mesh Staff z 0.023 1.72 x -0.1 0.287 parent Armature
-[drona] mesh HairCap z 1.536 1.86 x -0.098 0.098 parent Armature
+[drona] mesh HeartGuard z 1.147 1.373 x 0.001 0.175 parent Armature
+[drona] mesh HeartGuard_trim z 0.924 1.564 x -0.311 0.303 parent Armature
+[drona] mesh Shawl z 0.925 1.56 x -0.327 0.32 parent Armature
+[drona] mesh Sandal_1 z 0.0 1.8 x -0.198 0.198 parent Armature
+[drona] mesh Staff z 0.023 1.72 x -0.155 0.287 parent Armature
+[drona] mesh HairCap z 1.535 1.86 x -0.098 0.098 parent Armature
 [drona] mesh Brows z 1.715 1.742 x -0.064 0.064 parent Armature
-[drona] mesh SideMass_-1 z 1.482 1.816 x -0.107 0.105 parent Armature
+[drona] mesh SideMass_-1 z 1.482 1.817 x -0.108 0.105 parent Armature
 INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-11:21:44 | INFO: Starting glTF 2.0 export
-11:21:44 | INFO: Extracting primitive: Cube.001
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | INFO: Extracting primitive: Dhoti
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
-11:21:44 | INFO: Extracting primitive: Dhoti_trim
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | INFO: Extracting primitive: Face.002
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | INFO: Extracting primitive: Plane.002
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | INFO: Extracting primitive: HeartGuard
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | INFO: Extracting primitive: HeartGuard_trim
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | INFO: Extracting primitive: Sandal_1
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | INFO: Extracting primitive: Shawl
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | INFO: Extracting primitive: SideMass_-1
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | INFO: Extracting primitive: Staff
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | INFO: Extracting primitive: Sphere.005_Retopology.001
-11:21:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-11:21:44 | INFO: Primitives created: 1
-11:21:44 | INFO: Finished glTF 2.0 export in 0.275432825088501 s
+11:53:03 | INFO: Starting glTF 2.0 export
+11:53:03 | INFO: Extracting primitive: Cube.001
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | INFO: Extracting primitive: Dhoti
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+11:53:03 | INFO: Extracting primitive: Dhoti_trim
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | INFO: Extracting primitive: Face.002
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | INFO: Extracting primitive: Plane.002
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | INFO: Extracting primitive: HeartGuard
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | INFO: Extracting primitive: HeartGuard_trim
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | INFO: Extracting primitive: Sandal_1
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | INFO: Extracting primitive: Shawl
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | INFO: Extracting primitive: SideMass_-1
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | INFO: Extracting primitive: Staff
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | INFO: Extracting primitive: Sphere.005_Retopology.001
+11:53:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+11:53:03 | INFO: Primitives created: 1
+11:53:03 | INFO: Finished glTF 2.0 export in 0.33736467361450195 s
 
 [drona] EXPORTED assets/characters/drona_v1.glb
-[drona] GLB size MB 1.7 | meshes 12 | verts 15869 | materials 12 | images [('T_Eye_Normal', 'image/png', 0.02), ('T_Eye_Brown', 'image/png', 0.04), ('T_Superhero_Male_Normal', 'image/jpeg', 0.21), ('Drona_Skin_Tan', 'image/jpeg', 0.05), ('T_Superhero_Male_Roughness', 'image/jpeg', 0.32)]
-[drona] GLB bounds gltf-xyz min [-0.331, 0.0, -0.228] max [0.324, 1.86, 0.19] | height 1.86 | feet y 0.0
+[drona] GLB size MB 1.72 | meshes 12 | verts 16178 | materials 12 | images [('T_Eye_Normal', 'image/png', 0.02), ('T_Eye_Brown', 'image/png', 0.04), ('T_Superhero_Male_Normal', 'image/jpeg', 0.21), ('Drona_Skin_Tan', 'image/jpeg', 0.05), ('T_Superhero_Male_Roughness', 'image/jpeg', 0.32)]
+[drona] GLB bounds gltf-xyz min [-0.327, 0.0, -0.252] max [0.321, 1.86, 0.214] | height 1.86 | feet y 0.0
 [drona] HEIGHT CHECK 1.86 in [1.80, 1.92]: True

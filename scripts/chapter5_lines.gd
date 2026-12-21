@@ -5,6 +5,7 @@ extends "res://scripts/chapter5_duel.gd"
 ## how different his road was. A bow is built in his hands, so the arrows at the
 ## player come from somewhere. He is tinted copper and the armies are pushed
 ## wide, so the one man shooting at you is never lost among the watchers.
+## He breathes on his own idle clip, and he falls on the winning shot.
 ## This file also stops the chapter taking its own frames inside the runner.
 
 const BEATS := [
@@ -27,6 +28,7 @@ func _ready() -> void:
 	_build_bow()
 	_mark_karna()
 	_widen_watchers()
+	_play_karna("Idle", true)
 	if "--capture" in OS.get_cmdline_user_args():
 		return
 	_run_beats()
@@ -69,6 +71,30 @@ func _widen_watchers() -> void:
 			continue
 		node.position.x *= 1.7
 		node.position.z -= 3.0
+
+
+## Karna's own clips: he breathes while he shoots, and he falls when he is hit.
+func _play_karna(what: String, loop: bool) -> void:
+	if karna == null:
+		return
+	for child in karna.find_children("*", "AnimationPlayer", true, false):
+		var ap := child as AnimationPlayer
+		if ap == null:
+			continue
+		for clip in ap.get_animation_list():
+			if String(clip).contains(what):
+				var anim := ap.get_animation(clip)
+				if anim != null:
+					anim.loop_mode = Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
+				ap.play(clip)
+				return
+
+
+func _end(result: String) -> void:
+	if result == "won" and state == "play":
+		_play_karna("Death", false)
+		_play_karna("Death", false)
+	super._end(result)
 
 
 ## A curved bow of short boxes in Karna's hands, with a string between the tips.

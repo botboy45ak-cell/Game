@@ -40,6 +40,58 @@ static func _build_models(parent: Node3D, packed: PackedScene, origin: Vector3, 
 			_animate(soldier, rng)
 
 
+## Lays soldiers along a spiral around `center`, with one gap where the line is broken.
+## Used by chapter 3, where Drona draws the armies into a coil and the player must
+## shoot through the gap before it closes. Returns how many soldiers were placed.
+## `gap_angle_deg` is where the gap sits, in degrees: 0 on +X, growing toward +Z.
+## `gap_width_deg` is the full width of the opening, so 18 leaves an 18 degree hole.
+static func spiral(parent: Node3D, packed: PackedScene, center: Vector3, body_color: Color, metal: Color, turns: float = 3.0, radius_start: float = 6.0, radius_end: float = 30.0, per_turn: int = 22, gap_angle_deg: float = 0.0, gap_width_deg: float = 18.0) -> int:
+	if packed == null:
+		push_error("Soldier model missing: " + SOLDIER_PATH)
+		return 0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(absf(center.x) * 31.0) + int(absf(center.z) * 7.0) + 13
+	var count := int(round(turns * float(per_turn)))
+	var placed := 0
+	for i in range(count):
+		var t := float(i) / float(maxi(count - 1, 1))
+		var angle := t * turns * TAU
+		var deg := fposmod(rad_to_deg(angle), 360.0)
+		# Shortest distance on the circle, so a gap at 350 degrees still holds at 10.
+		var off := absf(fposmod(deg - gap_angle_deg + 180.0, 360.0) - 180.0)
+		if off < gap_width_deg * 0.5:
+			continue
+		var radius := lerpf(radius_start, radius_end, t)
+		var pos := center + Vector3(cos(angle), 0.0, sin(angle)) * radius
+		pos += Vector3(rng.randf_range(-0.12, 0.12), 0.0, rng.randf_range(-0.12, 0.12))
+		var soldier := packed.instantiate() as Node3D
+		if soldier == null:
+			continue
+		parent.add_child(soldier)
+		soldier.position = pos
+		# Every soldier faces the centre of the coil.
+		var to_centre := center - pos
+		to_centre.y = 0.0
+		if to_centre.length() > 0.01:
+			soldier.rotation_degrees = Vector3(0, rad_to_deg(atan2(to_centre.x, to_centre.z)), 0)
+		soldier.scale = Vector3.ONE * SOLDIER_SCALE * rng.randf_range(0.96, 1.04)
+		_tint(soldier, body_color)
+		_gear(soldier, metal, body_color)
+		_animate(soldier, rng)
+		placed += 1
+	return placed
+
+
+static func build_spiral(parent: Node3D, center: Vector3, body_color: Color, metal: Color, turns: float = 3.0, radius_start: float = 6.0, radius_end: float = 30.0, per_turn: int = 22, gap_angle_deg: float = 0.0, gap_width_deg: float = 18.0) -> int:
+	return spiral(parent, load(SOLDIER_PATH) as PackedScene, center, body_color, metal, turns, radius_start, radius_end, per_turn, gap_angle_deg, gap_width_deg)
+
+
+## The point where a rider would come out of the gap, on the line of the opening.
+static func spiral_gap_point(center: Vector3, radius: float, gap_angle_deg: float) -> Vector3:
+	var a := deg_to_rad(gap_angle_deg)
+	return center + Vector3(cos(a), 0.0, sin(a)) * radius
+
+
 static func _tint(node: Node3D, color: Color) -> void:
 	for mi in _mesh_instances(node):
 		if mi.mesh == null:

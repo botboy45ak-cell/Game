@@ -421,7 +421,7 @@ def build_helmet():
               nu=56, nv=6, squash_z=0.8)
 
     # sun crest on the front of the dome: gold disc with a red core and twelve rays
-    th = 0.42
+    th = 0.98
     n = Vector((0.0, -math.sin(th), math.cos(th))).normalized()
     c = Vector((0.0, cy - ry * math.sin(th), zb + rz * math.cos(th))) + n * 0.011
     t1 = Vector((1.0, 0.0, 0.0))
@@ -448,9 +448,9 @@ def build_sword():
     b = Vector((0.236, 0.020, 1.100))
     tip = Vector((0.270, -0.035, 0.560))
     attach(seg_between("Scabbard", b, tip, 0.0135, M["leather_dark"], seg=14), PEL)
-    attach(prim("cube", "SwordGuard", G, pos=b + Vector((0.0, 0.0, 0.010)),
-                scale=(0.040, 0.010, 0.0060)), PEL)
-    attach(seg_between("SwordGrip", b + Vector((0.0, 0.0, 0.016)), b + Vector((0.004, 0.0, 0.078)), 0.0105,
+    attach(prim("cube", "SwordGuard", G, pos=b + Vector((0.0, 0.0, 0.012)),
+                scale=(0.052, 0.013, 0.0080)), PEL)
+    attach(seg_between("SwordGrip", b + Vector((0.0, 0.0, 0.018)), b + Vector((0.004, 0.0, 0.080)), 0.0120,
                        M["leather_dark"], seg=12), PEL)
     attach(prim("sphere", "SwordPommel", G, pos=b + Vector((0.004, 0.0, 0.086)),
                 scale=(0.014, 0.014, 0.014), seg=12), PEL)

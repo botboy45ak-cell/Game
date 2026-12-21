@@ -56,7 +56,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p design/renders
-          python -u blender/build_bhishma.py 2>&1 | tee design/renders/bhishma-build-log.txt
+          BHISHMA_VERSION=v2 python -u blender/build_bhishma.py 2>&1 | tee design/renders/bhishma-build-log.txt
 
       - name: Commit model and renders back to the branch
         if: always()

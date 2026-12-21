@@ -54,7 +54,7 @@ const EXCHANGES := [
 
 const SHOT_TWO := [Vector3(7.6, 1.75, 9.6), Vector3(0.5, 1.45, 9.2)]
 const SHOT_KRISHNA := [Vector3(3.4, 1.88, 4.6), Vector3(0.3, 1.52, 8.35)]
-const SHOT_ARJUNA := [Vector3(4.8, 1.72, 7.4), Vector3(1.45, 1.5, 10.4)]
+const SHOT_ARJUNA := [Vector3(0.5, 1.7, 13.9), Vector3(1.45, 1.5, 10.4)]
 
 var focus := {"duty": 0, "devotion": 0, "knowledge": 0}
 var focus_labels := {}

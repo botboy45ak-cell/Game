@@ -143,3 +143,26 @@ func _release() -> void:
 	var tw := create_tween()
 	tw.tween_property(_hero_ref, "position", _hero_home + Vector3(0.0, 0.0, 0.07), 0.06)
 	tw.tween_property(_hero_ref, "position", _hero_home, 0.22)
+
+
+# Same capture frames as the base chapter, but the chapter only closes the game
+# when it runs on its own. Inside the story runner it leaves the tree alone, so
+# the capture walk can go on to chapter 4.
+func _run_capture() -> void:
+	var dir := ProjectSettings.globalize_path("res://captures")
+	DirAccess.make_dir_recursive_absolute(dir)
+	var gap := Armies.spiral_gap_point(CENTER, OUTER_RADIUS, GAP_ANGLE)
+	var over := PLAYER_SPOT + Vector3(0.9, 2.7, 5.2)
+	var over_look := Vector3(0.0, 1.3, -28.0)
+	_advance(1.1)
+	_loose(watch.gap_angle_at())
+	await _shot(dir, "chapter3_00", over, over_look, 0.08)
+	await _shot(dir, "chapter3_01", gap + Vector3(9.0, 3.5, 9.0), gap + Vector3(0, 1.0, 2.0), 0.45)
+	_advance(1.4)
+	await _shot(dir, "chapter3_02", Vector3(16.0, 2.2, -18.0), gap, 0.1)
+	_advance(3.0)
+	await _shot(dir, "chapter3_03", over, over_look, 0.1)
+	await _shot(dir, "chapter3_04", Vector3(0.0, 52.0, -12.0), CENTER, 0.1)
+	print("riders: spawned %d, through %d, stopped %d" % [watch.riders.size(), watch.through, watch.stopped])
+	if get_parent() == get_tree().root:
+		get_tree().quit()

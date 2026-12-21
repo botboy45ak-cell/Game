@@ -3,8 +3,9 @@ extends "res://scripts/chapter3_spiral.gd"
 ## Chapter 3 with a body: Arjuna turns with your aim and leans into the draw,
 ## and he kicks back a little when the string is let go. Drona speaks a line as
 ## the opening starts and again when you hold it, and a thin bar shows the draw.
-## The rigged draw and release clips play on his body as well.
-## Everything else in the chapter comes from chapter3_spiral.gd.
+## The rigged draw and release clips play on his body as well, and he walks up
+## to his mark when the chapter opens. Everything else in the chapter comes
+## from chapter3_spiral.gd.
 
 var _hero_ref: Node3D
 var _hero_home := Vector3.ZERO
@@ -13,6 +14,7 @@ var _draw_bar: ColorRect
 var _draw_bar_bg: ColorRect
 var _anim: AnimationPlayer
 var _drawn_clip: bool = false
+var _intro: bool = true
 
 
 const DRONA := "res://assets/characters/drona_v1.glb"
@@ -43,6 +45,26 @@ func _build_arjuna() -> void:
 		return
 	_anim = _hero_ref.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	_hero_home = _hero_ref.position
+	_walk_in()
+
+
+# He walks up to his mark behind the view while Drona speaks the opening line.
+func _walk_in() -> void:
+	if _anim == null or not _anim.has_animation("walk"):
+		_intro = false
+		return
+	_anim.get_animation("walk").loop_mode = Animation.LOOP_NONE
+	_hero_ref.position = _hero_home + Vector3(0.0, 0.0, 2.4)
+	_anim.play("walk", 0.1)
+	var tw := create_tween()
+	tw.tween_property(_hero_ref, "position", _hero_home, 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(_end_walk_in)
+
+
+func _end_walk_in() -> void:
+	_intro = false
+	if _anim != null:
+		_anim.stop()
 
 
 func _process(delta: float) -> void:
@@ -142,7 +164,7 @@ func _pose_hero() -> void:
 
 # The rigged draw plays once the string comes back, and the release clip runs as the arrow goes.
 func _play_clips() -> void:
-	if _anim == null or _drawn_clip:
+	if _anim == null or _drawn_clip or _intro:
 		return
 	if draw > 0.08:
 		_drawn_clip = true

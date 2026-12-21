@@ -90,11 +90,20 @@ func _play_karna(what: String, loop: bool) -> void:
 				return
 
 
+## He falls on the winning shot, the last line clears, and the card stays short
+## so it never sits on top of him.
 func _end(result: String) -> void:
-	if result == "won" and state == "play":
+	if state != "play":
+		return
+	if result == "won":
 		_play_karna("Death", false)
-		_play_karna("Death", false)
+	line.text = ""
+	line.modulate.a = 0.0
 	super._end(result)
+	if result == "won":
+		end_card.text = "Karna falls at dusk.\n\nArjuna:  Not today.\n\ntap to go on"
+	else:
+		end_card.text = "Three arrows find him.\n\nKrishna:  Not this time.\n\ntap to go on"
 
 
 ## A curved bow of short boxes in Karna's hands, with a string between the tips.

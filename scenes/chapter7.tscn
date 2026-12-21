@@ -1,0 +1,8 @@
+extends Node3D
+
+## Chapter 7, "The Night of the Vow". Kept as its own file so a later overlay can
+## sit on top of it the way chapter6_step.gd sits on chapter6_ring.gd.
+
+
+func _ready() -> void:
+	pass

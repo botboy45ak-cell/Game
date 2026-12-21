@@ -34,11 +34,16 @@ func _process(delta: float) -> void:
 	spin += SPIN * (hurry - 1.0) * delta
 
 
+## No tip-over here: the death clip lays him down from the bones.
 func _drop_spoke(id: int) -> void:
-	super._drop_spoke(id)
 	if id < 0 or id >= spokes.size() or spokes[id] == null:
 		return
 	var node := spokes[id]
+	node.set_meta("down", true)
+	_play_fall(node)
+
+
+func _play_fall(node: Node3D) -> void:
 	for child in node.find_children("*", "AnimationPlayer", true, false):
 		var ap := child as AnimationPlayer
 		if ap == null:
@@ -56,12 +61,14 @@ func _stand_spoke(id: int) -> void:
 	if id < 0 or id >= spokes.size() or spokes[id] == null:
 		return
 	var node := spokes[id]
+	if not node.has_meta("down"):
+		return
+	node.remove_meta("down")
 	for child in node.find_children("*", "AnimationPlayer", true, false):
 		var ap := child as AnimationPlayer
 		if ap != null:
 			ap.stop()
 	node.rotation_degrees = Vector3(0.0, 0.0, 0.0)
-	super._stand_spoke(id)
 
 
 func _unhandled_input(event: InputEvent) -> void:

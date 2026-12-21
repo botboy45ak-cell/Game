@@ -1,4 +1,137 @@
-Traceback (most recent call last):
-  File "/home/runner/work/Game/Game/blender/build_bhishma.py", line 21, in <module>
-    import bmesh
-ModuleNotFoundError: No module named 'bmesh'
+[bhishma] base dir /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE
+16:40:13 | INFO: Data are loaded, start creating Blender stuff
+16:40:13 | INFO: Blender create Mesh node Face
+16:40:13 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+16:40:13 | INFO: Blender create Mesh node Face.001
+16:40:13 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+16:40:13 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+16:40:13 | INFO: glTF import finished in 0.08s
+[bhishma] armature bones 65 body verts 7281 eyes Eyes
+[bhishma] pose baked
+[bhishma] face aged
+[bhishma] skin texture (2048, 2048) median luminance 0.494
+[bhishma] tan skin applied, texture nodes swapped: 1 -> /tmp/bhishma_tex/bhishma_skin_tan.png
+[bhishma] landmarks: pelvis 0.949 neck 1.52 arm_r [-0.212, 0.065, 1.456] [-0.267, 0.035, 0.968] arm_l [0.212, 0.065, 1.455] [0.259, 0.052, 0.964]
+[bhishma] shell Boot_-1 verts 432 z -0.007 0.101 y -0.135 0.145
+[bhishma] shell Greave_-1 verts 103 z 0.139 0.415 y 0.002 0.116
+[bhishma] shell Boot_1 verts 432 z -0.007 0.101 y -0.135 0.145
+[bhishma] shell Greave_1 verts 103 z 0.139 0.415 y 0.002 0.116
+[bhishma] shell Belt verts 264 z 1.064 1.164 y -0.109 0.13
+[bhishma] shell Cuirass verts 712 z 1.188 1.495 y -0.131 0.172
+[bhishma] shell CuirassLap verts 338 z 1.133 1.257 y -0.117 0.134
+[bhishma] shell Gorget verts 127 z 1.414 1.538 y -0.108 0.169
+[bhishma] shell Bracer_l verts 128 z 0.988 1.183 y 0.024 0.13
+[bhishma] shell Bracer_r verts 129 z 0.989 1.195 y 0.009 0.127
+16:40:16 | INFO: Data are loaded, start creating Blender stuff
+16:40:16 | INFO: Blender create Mesh node Plane.002
+16:40:16 | INFO: glTF import finished in 0.03s
+[bhishma] hair cap top 1.84
+16:40:16 | INFO: Data are loaded, start creating Blender stuff
+16:40:16 | INFO: Blender create Mesh node Plane.006
+16:40:16 | INFO: glTF import finished in 0.03s
+16:40:16 | INFO: Data are loaded, start creating Blender stuff
+16:40:16 | INFO: Blender create Mesh node Cube.001
+16:40:16 | INFO: glTF import finished in 0.03s
+[bhishma] circlet frame rx 0.091 ry 0.112 cy 0.006
+[bhishma] v2: removed faulty head, beard, brow, shoulder and neck pieces: 22
+[bhishma] v2: HairCap faces 344
+[bhishma] v2: Beard faces 304
+[bhishma] v2: neck ring rx 0.11 ry 0.125
+[bhishma] v2: shoulder R centre [0.214, 0.043, 1.502] radii 0.104 0.152 0.115
+[bhishma] v2: shoulder L centre [-0.216, 0.044, 1.502] radii 0.103 0.152 0.116
+[bhishma] bone-parented props skinned: 37
+[bhishma] body top before crown 1.81
+[bhishma] height before scale 1.821 feet -0.0268
+[bhishma] scaled by 1.0718 lifted 0.0287 -> height 1.98 feet 0.0
+/home/runner/work/Game/Game/blender/build_bhishma.py:198: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:34.146  render           | Saved: '/home/runner/work/Game/Game/design/renders/bhishma_v2_front.png'
+[bhishma] RENDERED bhishma_v2_front.png
+01:04.427  render           | Saved: '/home/runner/work/Game/Game/design/renders/bhishma_v2_threequarter.png'
+[bhishma] RENDERED bhishma_v2_threequarter.png
+01:35.950  render           | Saved: '/home/runner/work/Game/Game/design/renders/bhishma_v2_back.png'
+[bhishma] RENDERED bhishma_v2_back.png
+02:02.244  render           | Saved: '/home/runner/work/Game/Game/design/renders/bhishma_v2_side.png'
+[bhishma] RENDERED bhishma_v2_side.png
+02:29.863  render           | Saved: '/home/runner/work/Game/Game/design/renders/bhishma_v2_face.png'
+[bhishma] RENDERED bhishma_v2_face.png
+03:04.667  render           | Saved: '/home/runner/work/Game/Game/design/renders/bhishma_v2_face_close.png'
+[bhishma] RENDERED bhishma_v2_face_close.png
+[bhishma] merged 72 meshes into 16 objects
+[bhishma] decimate Boot_-1 2704 -> 1362
+[bhishma] decimate BootCuff_-1 768 -> 395
+[bhishma] decimate Greave_-1 5028 -> 2527
+[bhishma] decimate Greave_-1_trim 7000 -> 3724
+[bhishma] decimate Dhoti 1950 -> 976
+[bhishma] decimate Dhoti_trim 1378 -> 697
+[bhishma] decimate Belt 564 -> 290
+[bhishma] decimate CuirassLap 676 -> 345
+[bhishma] decimate Longbow 656 -> 337
+[bhishma] decimate HairCap 452 -> 274
+[bhishma] verts 29633 -> 19384
+[bhishma] texture Bhishma_Skin_Tan (2048, 2048) -> (1024, 1024) jpeg 53346
+[bhishma] texture T_Hair_1_BaseColor (2048, 2048) -> (2048, 2048) jpeg 106086
+[bhishma] texture T_Hair_1_BaseColor.001 (2048, 2048) -> (2048, 2048) jpeg 106086
+[bhishma] texture T_Hair_1_Normal (2048, 2048) -> (2048, 2048) jpeg 172915
+[bhishma] texture T_Hair_1_Normal.png (2048, 2048) -> (1024, 1024) jpeg 172915
+[bhishma] texture T_Superhero_Male_Dark (2048, 2048) -> (2048, 2048) jpeg 70758
+[bhishma] texture T_Superhero_Male_Normal (2048, 2048) -> (2048, 2048) jpeg 129348
+[bhishma] texture T_Superhero_Male_Roughness (2048, 2048) -> (2048, 2048) jpeg 163002
+[bhishma] mesh Eyes z 1.833 1.865 x -0.052 0.052 parent Armature
+[bhishma] mesh SuperHero_Male z 0.019 1.969 x -0.338 0.33 parent Armature
+[bhishma] mesh Boot_-1 z 0.0 0.557 x -0.223 0.223 parent Armature
+[bhishma] mesh BootSole_-1 z 0.029 1.061 x -0.259 0.219 parent Armature
+[bhishma] mesh BootCuff_-1 z 0.251 1.651 x -0.252 0.329 parent Armature
+[bhishma] mesh Greave_-1 z 0.158 1.917 x -0.356 0.492 parent Armature
+[bhishma] mesh Greave_-1_trim z 0.199 1.918 x -0.357 0.364 parent Armature
+[bhishma] mesh Dhoti z 0.417 1.331 x -0.253 0.258 parent Armature
+[bhishma] mesh Dhoti_trim z 0.415 1.572 x -0.251 0.26 parent Armature
+[bhishma] mesh Belt z 0.688 1.296 x -0.356 0.364 parent Armature
+[bhishma] mesh CuirassLap z 1.231 1.374 x -0.361 0.352 parent Armature
+[bhishma] mesh Arrow_0 z 0.949 1.318 x -0.233 -0.19 parent Armature
+[bhishma] mesh Fletch_0_0 z 1.249 1.401 x -0.244 -0.2 parent Armature
+[bhishma] mesh Longbow z 0.18 1.886 x 0.254 0.484 parent Armature
+[bhishma] mesh HairCap z 1.691 1.98 x -0.099 0.099 parent Armature
+[bhishma] mesh Brow_-1 z 1.862 1.879 x -0.071 0.072 parent Armature
+INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+16:43:19 | INFO: Starting glTF 2.0 export
+16:43:19 | INFO: Extracting primitive: Arrow_0
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: Belt
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+16:43:19 | INFO: Extracting primitive: Boot_-1
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: BootCuff_-1
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: BootSole_-1
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: Brow_-1
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: CuirassLap
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: Dhoti
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: Dhoti_trim
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: Face.002
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: Fletch_0_0
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: Greave_-1
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: Greave_-1_trim
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: HairCap
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: Longbow
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Extracting primitive: Sphere.005_Retopology.001
+16:43:19 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:43:19 | INFO: Primitives created: 1
+16:43:19 | INFO: Finished glTF 2.0 export in 0.44147443771362305 s
+
+[bhishma] EXPORTED assets/characters/bhishma_v2.glb
+[bhishma] GLB size MB 1.91 | meshes 16 | verts 19436 | materials 16 | images [('T_Eye_Normal', 'image/png', 0.02), ('T_Eye_Brown', 'image/png', 0.04), ('T_Superhero_Male_Normal', 'image/jpeg', 0.21), ('Bhishma_Skin_Tan', 'image/jpeg', 0.05), ('T_Superhero_Male_Roughness', 'image/jpeg', 0.32)]
+[bhishma] GLB bounds gltf-xyz min [-0.361, 0.0, -0.268] max [0.492, 1.98, 0.23] | height 1.98 | feet y 0.0
+[bhishma] HEIGHT CHECK 1.98 in [1.92, 2.04]: True

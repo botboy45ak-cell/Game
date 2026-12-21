@@ -342,17 +342,20 @@ func _draw_arrows() -> void:
 		node.visible = true
 		node.global_position = _arrow_position(a)
 		node.look_at(PLAYER_CHEST, Vector3.UP)
+		# The shaft is a cylinder, its axis along Y: turn it so it points at him.
+		node.rotate_object_local(Vector3.RIGHT, PI / 2.0)
 
 
 func _make_arrow() -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.02
-	mesh.bottom_radius = 0.02
+	mesh.top_radius = 0.03
+	mesh.bottom_radius = 0.03
 	mesh.height = 1.0
 	node.mesh = mesh
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.55, 0.46, 0.34)
+	mat.albedo_color = Color(0.66, 0.56, 0.42)
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	node.material_override = mat
 	arrow_root.add_child(node)
 	return node
@@ -404,9 +407,9 @@ func _end(result: String) -> void:
 	end_card.visible = true
 	if result == "won":
 		Sfx.play("win", self)
-		end_card.text = "Karna's string snaps.\n\nArjuna:  Not today.\n\nbroken %d     wounds %d\n\ntap to return to the title" % [broken, wounds]
+		end_card.text = "Karna's string snaps.\n\nArjuna:  Not today.\n\nbroken %d     wounds %d\n\ntap to go on" % [broken, wounds]
 	else:
-		end_card.text = "Three arrows find him.\n\nKrishna:  Not this time.\n\nbroken %d     wounds %d\n\ntap to return to the title" % [broken, wounds]
+		end_card.text = "Three arrows find him.\n\nKrishna:  Not this time.\n\nbroken %d     wounds %d\n\ntap to go on" % [broken, wounds]
 
 
 func _run_capture() -> void:

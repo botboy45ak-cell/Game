@@ -3,7 +3,7 @@ extends "res://scripts/kurukshetra.gd"
 ## Title screen for Kurukshetra.
 ## The same plain, framed on the chariot at dawn: Arjuna at the wheel, Krishna at
 ## the reins. The camera drifts in slowly, the title sits high over the field, and
-## a tap starts chapter 0.
+## a tap starts chapter 0 or picks up at the saved chapter.
 ## Run with `-- --capture` to save a review frame into res://captures.
 
 const STORY_SCENE := "res://scenes/story.tscn"
@@ -78,6 +78,9 @@ func _build_title() -> void:
 
 	hint = Label.new()
 	hint.text = "tap to begin"
+	var saved_chapter := _saved_chapter()
+	if saved_chapter > 0:
+		hint.text = "tap to continue from chapter %d" % saved_chapter
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_font_size_override("font_size", 26)
 	hint.add_theme_color_override("font_color", Color(0.97, 0.92, 0.82))
@@ -90,6 +93,22 @@ func _build_title() -> void:
 	hint.offset_top = -76.0
 	hint.offset_bottom = -26.0
 	layer.add_child(hint)
+
+
+# Where the player stopped last time, so the title can offer the way back in.
+func _saved_chapter() -> int:
+	var path := "user://progress.json"
+	if not FileAccess.file_exists(path):
+		return 0
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return 0
+	var text := file.get_as_text()
+	file.close()
+	var parsed: Variant = JSON.parse_string(text)
+	if parsed is Dictionary:
+		return int(parsed.get("index", 0))
+	return 0
 
 
 func _process(delta: float) -> void:

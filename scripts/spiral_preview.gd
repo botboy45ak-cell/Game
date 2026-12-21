@@ -19,7 +19,7 @@ var cam: Camera3D
 func _ready() -> void:
 	_build_sky_and_light()
 	Terrain.build(self)
-	var placed := Armies.build_spiral(self, CENTER, Color(0.18, 0.28, 0.52), Color(0.80, 0.64, 0.30), 3.0, 6.0, OUTER_RADIUS, 22, GAP_ANGLE, 18.0)
+	var placed := Armies.build_spiral(self, CENTER, Color(0.18, 0.28, 0.52), Color(0.80, 0.64, 0.30), 3.0, 6.0, OUTER_RADIUS, 2.6, GAP_ANGLE, 18.0)
 	print("spiral soldiers: ", placed)
 	_build_gap_marker()
 	_build_camera()

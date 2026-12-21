@@ -43,19 +43,23 @@ static func _build_models(parent: Node3D, packed: PackedScene, origin: Vector3, 
 ## Lays soldiers along a spiral around `center`, with one gap where the line is broken.
 ## Used by chapter 3, where Drona draws the armies into a coil and the player must
 ## shoot through the gap before it closes. Returns how many soldiers were placed.
+## Soldiers are spaced by `spacing` metres along the coil, measured as real arc
+## length, so the outer turns stay as dense as the inner ones.
 ## `gap_angle_deg` is where the gap sits, in degrees: 0 on +X, growing toward +Z.
 ## `gap_width_deg` is the full width of the opening, so 18 leaves an 18 degree hole.
-static func spiral(parent: Node3D, packed: PackedScene, center: Vector3, body_color: Color, metal: Color, turns: float = 3.0, radius_start: float = 6.0, radius_end: float = 30.0, per_turn: int = 22, gap_angle_deg: float = 0.0, gap_width_deg: float = 18.0) -> int:
+static func spiral(parent: Node3D, packed: PackedScene, center: Vector3, body_color: Color, metal: Color, turns: float = 3.0, radius_start: float = 6.0, radius_end: float = 30.0, spacing: float = 2.6, gap_angle_deg: float = 90.0, gap_width_deg: float = 18.0) -> int:
 	if packed == null:
 		push_error("Soldier model missing: " + SOLDIER_PATH)
 		return 0
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(absf(center.x) * 31.0) + int(absf(center.z) * 7.0) + 13
-	var count := int(round(turns * float(per_turn)))
+	var total := spiral_length(turns, radius_start, radius_end)
+	var count := maxi(int(floor(total / maxf(spacing, 0.5))), 3)
 	var placed := 0
 	for i in range(count):
-		var t := float(i) / float(maxi(count - 1, 1))
-		var angle := t * turns * TAU
+		var s := float(i) * spacing
+		var angle := angle_at_length(s, turns, radius_start, radius_end)
+		var t := clampf(angle / maxf(turns * TAU, 0.001), 0.0, 1.0)
 		var deg := fposmod(rad_to_deg(angle), 360.0)
 		# Shortest distance on the circle, so a gap at 350 degrees still holds at 10.
 		var off := absf(fposmod(deg - gap_angle_deg + 180.0, 360.0) - 180.0)
@@ -82,8 +86,45 @@ static func spiral(parent: Node3D, packed: PackedScene, center: Vector3, body_co
 	return placed
 
 
-static func build_spiral(parent: Node3D, center: Vector3, body_color: Color, metal: Color, turns: float = 3.0, radius_start: float = 6.0, radius_end: float = 30.0, per_turn: int = 22, gap_angle_deg: float = 0.0, gap_width_deg: float = 18.0) -> int:
-	return spiral(parent, load(SOLDIER_PATH) as PackedScene, center, body_color, metal, turns, radius_start, radius_end, per_turn, gap_angle_deg, gap_width_deg)
+static func build_spiral(parent: Node3D, center: Vector3, body_color: Color, metal: Color, turns: float = 3.0, radius_start: float = 6.0, radius_end: float = 30.0, spacing: float = 2.6, gap_angle_deg: float = 90.0, gap_width_deg: float = 18.0) -> int:
+	return spiral(parent, load(SOLDIER_PATH) as PackedScene, center, body_color, metal, turns, radius_start, radius_end, spacing, gap_angle_deg, gap_width_deg)
+
+
+## Length of the coil in metres, walked in small steps so the growing radius counts.
+static func spiral_length(turns: float, radius_start: float, radius_end: float, steps: int = 720) -> float:
+	var total := 0.0
+	var prev := _spiral_point(0.0, turns, radius_start, radius_end)
+	for i in range(1, steps + 1):
+		var t := float(i) / float(steps)
+		var here := _spiral_point(t, turns, radius_start, radius_end)
+		total += prev.distance_to(here)
+		prev = here
+	return total
+
+
+## The angle (radians) reached after walking `length` metres along the coil.
+static func angle_at_length(length: float, turns: float, radius_start: float, radius_end: float, steps: int = 720) -> float:
+	var total := spiral_length(turns, radius_start, radius_end, steps)
+	var want := clampf(length, 0.0, total)
+	var walked := 0.0
+	var prev := _spiral_point(0.0, turns, radius_start, radius_end)
+	for i in range(1, steps + 1):
+		var t := float(i) / float(steps)
+		var here := _spiral_point(t, turns, radius_start, radius_end)
+		var step := prev.distance_to(here)
+		if walked + step >= want:
+			var frac := 0.0 if step <= 0.0001 else (want - walked) / step
+			return lerpf(t - 1.0 / float(steps), t, frac) * turns * TAU
+		walked += step
+		prev = here
+	return turns * TAU
+
+
+# Position on the coil for a fraction `t` of the turns, in metres from the centre.
+static func _spiral_point(t: float, turns: float, radius_start: float, radius_end: float) -> Vector3:
+	var angle := t * turns * TAU
+	var radius := lerpf(radius_start, radius_end, t)
+	return Vector3(cos(angle), 0.0, sin(angle)) * radius
 
 
 ## The point where a rider would come out of the gap, on the line of the opening.

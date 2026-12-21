@@ -1,14 +1,16 @@
 extends "res://scripts/kurukshetra.gd"
 
-## Chapter 2 archery blockout: aim, draw, wind, release.
-## A dummy stands on the field. The player drags to aim, holds to draw and
+## Chapter 2 archery: aim, draw, wind, release.
+## Bhishma stands on the field. The player drags to aim, holds to draw and
 ## releases. Wind pushes the arrow sideways, so the shot is read before it leaves
 ## the bow. Four clean hits and Bhishma goes down.
 ## Run with `-- --capture` to save review frames into res://captures.
 ## Arjuna's first-person bow and hands come with his arm rig; until then the aim
 ## readout and the reticle carry the shot.
 
+const BASE_POS := Vector3(0.0, 0.0, -16.0)
 const TARGET_POS := Vector3(0.0, 1.0, -16.0)
+const BHISHMA := "res://assets/characters/bhishma_v1.glb"
 const TARGET_RADIUS := 1.1
 const HIT_RADIUS := 0.55
 const WIND := 2.6
@@ -27,6 +29,7 @@ var readout: Label
 var wind_arrow: Label
 var end_card: Label
 var dummy: Node3D
+var dummy_home := Vector3.ZERO
 var finished := false
 var aim_yaw := 0.0
 var aim_pitch := 0.0
@@ -75,7 +78,12 @@ func _apply_aim() -> void:
 
 
 func _build_dummy() -> void:
-	# Straw dummy on a post, with a painted ring so a hit is easy to read.
+	# Bhishma himself, standing on the field and facing the player.
+	dummy = Characters.stand(self, BHISHMA, 1.98, BASE_POS, 0.0)
+	if dummy != null:
+		dummy_home = dummy.position
+		return
+	# Fallback: a straw dummy on a post, if the model is missing.
 	var post := MeshInstance3D.new()
 	var post_mesh := CylinderMesh.new()
 	post_mesh.top_radius = 0.10
@@ -101,20 +109,7 @@ func _build_dummy() -> void:
 	body.position = TARGET_POS
 	add_child(body)
 	dummy = body
-
-	var ring := MeshInstance3D.new()
-	var ring_mesh := CylinderMesh.new()
-	ring_mesh.top_radius = 0.32
-	ring_mesh.bottom_radius = 0.32
-	ring_mesh.height = 0.04
-	ring.mesh = ring_mesh
-	var paint := StandardMaterial3D.new()
-	paint.albedo_color = Color(0.72, 0.16, 0.12)
-	paint.roughness = 0.6
-	ring.material_override = paint
-	ring.position = TARGET_POS + Vector3(0, 0, -TARGET_RADIUS + 0.02)
-	ring.rotation_degrees = Vector3(90, 0, 0)
-	add_child(ring)
+	dummy_home = body.position
 
 
 func _build_hud() -> void:
@@ -292,11 +287,11 @@ func _bhishma_falls() -> void:
 	end_card.visible = true
 	if dummy == null:
 		return
-	# The dummy goes over backwards and settles on the ground.
+	# He goes over sideways and settles on the ground.
 	var fall := create_tween()
 	fall.set_parallel(true)
-	fall.tween_property(dummy, "rotation_degrees", Vector3(0.0, 0.0, 78.0), 1.2).set_trans(Tween.TRANS_QUAD)
-	fall.tween_property(dummy, "position", TARGET_POS + Vector3(0.0, -0.55, -0.5), 1.2).set_trans(Tween.TRANS_QUAD)
+	fall.tween_property(dummy, "rotation_degrees", Vector3(0.0, 0.0, -82.0), 1.5).set_trans(Tween.TRANS_QUAD)
+	fall.tween_property(dummy, "position", dummy_home + Vector3(0.45, 0.0, 0.0), 1.5).set_trans(Tween.TRANS_QUAD)
 
 
 func _spawn_arrow(shot_draw: float) -> void:
@@ -325,15 +320,15 @@ func _spawn_arrow(shot_draw: float) -> void:
 func _run_capture() -> void:
 	var dir := ProjectSettings.globalize_path("res://captures")
 	DirAccess.make_dir_recursive_absolute(dir)
-	# 1. Aim at the dummy, bow at rest.
-	await get_tree().create_timer(0.4).timeout
+	# 1. Bhishma stands, bow at rest.
+	await get_tree().create_timer(0.5).timeout
 	await _save(dir, "chapter2_00")
 	# 2. Half draw: the bar fills.
 	draw = 0.45
 	_refresh_draw_bar()
 	await get_tree().create_timer(0.2).timeout
 	await _save(dir, "chapter2_01")
-	# 3. Full draw, aimed a little left so the wind reads.
+	# 3. Full draw, from a little to the side.
 	draw = 1.0
 	_refresh_draw_bar()
 	cam.position = Vector3(-2.4, 1.7, 2.0)
@@ -351,23 +346,21 @@ func _run_capture() -> void:
 	await _save(dir, "chapter2_04")
 	# 5. Short pull: wind pushes it wide, a miss.
 	draw = 0.5
-	cam.position = Vector3(6.0, 1.7, 2.0)
-	cam.look_at(TARGET_POS)
 	cam.position = Vector3(0.0, 1.7, 2.0)
 	cam.look_at(TARGET_POS)
 	_release()
 	await get_tree().create_timer(0.45).timeout
 	await _save(dir, "chapter2_05")
-	# 6. Four hits: Bhishma goes down.
+	# 6. Fourth hit: Bhishma goes down.
 	hits = HITS_TO_FALL - 1
 	draw = 1.0
 	cam.position = Vector3(0.0, 1.7, 2.0)
 	cam.look_at(TARGET_POS)
 	_release()
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(1.7).timeout
 	await _save(dir, "chapter2_06")
 	# 7. Drag to aim: the same full pull now lands beside him.
-	# Put him back up first, so this frame shows a live target.
+	# Stand him back up first, so this frame shows a live target.
 	hits = 0
 	finished = false
 	reticle.visible = true
@@ -377,7 +370,7 @@ func _run_capture() -> void:
 	readout.visible = true
 	end_card.visible = false
 	dummy.rotation_degrees = Vector3.ZERO
-	dummy.position = TARGET_POS
+	dummy.position = dummy_home
 	_update_readout()
 	aim_yaw = 7.0
 	aim_pitch = 2.0

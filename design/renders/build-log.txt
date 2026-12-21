@@ -1,11 +1,11 @@
 [arjuna] base dir /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE
-00:57:01 | INFO: Data are loaded, start creating Blender stuff
-00:57:01 | INFO: Blender create Mesh node Face
-00:57:01 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
-00:57:01 | INFO: Blender create Mesh node Face.001
-00:57:01 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
-00:57:01 | INFO: Blender create Mesh node Sphere.005_Retopology.004
-00:57:01 | INFO: glTF import finished in 0.08s
+10:50:07 | INFO: Data are loaded, start creating Blender stuff
+10:50:07 | INFO: Blender create Mesh node Face
+10:50:07 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+10:50:07 | INFO: Blender create Mesh node Face.001
+10:50:07 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+10:50:07 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+10:50:07 | INFO: glTF import finished in 0.10s
 [arjuna] armature bones 65 body verts 7281
 [arjuna] relaxed pose baked
 [arjuna] smile verts 134
@@ -24,31 +24,31 @@
 [arjuna] shell Sandals_1 verts 228 z -0.007 0.083 y -0.035 0.128
 [arjuna] shell Bracer verts 168 z 0.977 1.185 y -0.004 0.109
 [arjuna] hair sources {'Hair_SimpleParted': 'Rigged to Head Bone', 'Hair_Beard': 'Rigged to Head Bone', 'Eyebrows_Regular': 'Rigged to Head Bone'}
-00:57:04 | INFO: Data are loaded, start creating Blender stuff
-00:57:04 | INFO: Blender create Mesh node Plane.002
-00:57:04 | INFO: glTF import finished in 0.05s
-00:57:04 | INFO: Data are loaded, start creating Blender stuff
-00:57:04 | INFO: Blender create Mesh node Plane.006
-00:57:04 | INFO: glTF import finished in 0.06s
-00:57:04 | INFO: Data are loaded, start creating Blender stuff
-00:57:04 | INFO: Blender create Mesh node Cube.001
-00:57:04 | INFO: glTF import finished in 0.04s
+10:50:10 | INFO: Data are loaded, start creating Blender stuff
+10:50:10 | INFO: Blender create Mesh node Plane.002
+10:50:10 | INFO: glTF import finished in 0.05s
+10:50:10 | INFO: Data are loaded, start creating Blender stuff
+10:50:10 | INFO: Blender create Mesh node Plane.006
+10:50:10 | INFO: glTF import finished in 0.06s
+10:50:10 | INFO: Data are loaded, start creating Blender stuff
+10:50:10 | INFO: Blender create Mesh node Cube.001
+10:50:10 | INFO: glTF import finished in 0.05s
 [arjuna] legs lengthened: body top 1.86
 /home/runner/work/Game/Game/blender/build_arjuna.py:37: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   world.use_nodes = True
-00:34.115  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_front.png'
+00:42.820  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_front.png'
 [arjuna] RENDERED arjuna_v9_front.png
-01:03.964  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_threequarter.png'
+01:21.689  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_threequarter.png'
 [arjuna] RENDERED arjuna_v9_threequarter.png
-01:34.522  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_back.png'
+02:01.195  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_back.png'
 [arjuna] RENDERED arjuna_v9_back.png
-02:00.146  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_side.png'
+02:34.342  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_side.png'
 [arjuna] RENDERED arjuna_v9_side.png
-02:32.008  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_face.png'
+03:15.655  render           | Saved: '/home/runner/work/Game/Game/design/renders/arjuna_v9_face.png'
 [arjuna] RENDERED arjuna_v9_face.png
 [arjuna] merged 210 meshes into 19 objects
 [arjuna] decimate Gorget 4832 -> 2460
-[arjuna] decimate Gorget_trim 11960 -> 6415
+[arjuna] decimate Gorget_trim 11960 -> 6416
 [arjuna] decimate GorgetBase 3290 -> 1824
 [arjuna] decimate Belt 848 -> 435
 [arjuna] decimate Sash 3270 -> 1662
@@ -56,7 +56,7 @@
 [arjuna] decimate Gandiva 400 -> 207
 [arjuna] decimate HairCap 2383 -> 1291
 [arjuna] decimate Brows 646 -> 383
-[arjuna] verts 37984 -> 24081
+[arjuna] verts 37984 -> 24082
 [arjuna] texture T_Hair_1_BaseColor (2048, 2048) -> (2048, 2048) jpeg 106086
 [arjuna] texture T_Hair_1_BaseColor.001 (2048, 2048) -> (2048, 2048) jpeg 106086
 [arjuna] texture T_Hair_1_Normal (2048, 2048) -> (2048, 2048) jpeg 172915
@@ -65,42 +65,42 @@
 [arjuna] texture T_Superhero_Male_Normal (2048, 2048) -> (2048, 2048) jpeg 129348
 [arjuna] texture T_Superhero_Male_Roughness (2048, 2048) -> (2048, 2048) jpeg 163002
 INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-00:59:34 | INFO: Starting glTF 2.0 export
-00:59:34 | INFO: Extracting primitive: Arrow_0
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Belt
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
-00:59:34 | INFO: Extracting primitive: BowString
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Cube.001
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Face.002
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Fletch_0_0
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Fletch_0_1
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Gandiva
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Gorget
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Gorget_trim
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: GorgetBase
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Plane.002
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: KneeBand_-1
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Sash
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Sole_-1
-00:59:34 | INFO: Primitives created: 1
-00:59:34 | INFO: Extracting primitive: Sphere.005_Retopology.001
-00:59:35 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-00:59:35 | INFO: Primitives created: 1
-00:59:35 | INFO: Finished glTF 2.0 export in 0.5130641460418701 s
+10:53:24 | INFO: Starting glTF 2.0 export
+10:53:24 | INFO: Extracting primitive: Arrow_0
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Belt
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+10:53:24 | INFO: Extracting primitive: BowString
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Cube.001
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Face.002
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Fletch_0_0
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Fletch_0_1
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Gandiva
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Gorget
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Gorget_trim
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: GorgetBase
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Plane.002
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: KneeBand_-1
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Sash
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Sole_-1
+10:53:24 | INFO: Primitives created: 1
+10:53:24 | INFO: Extracting primitive: Sphere.005_Retopology.001
+10:53:25 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:53:25 | INFO: Primitives created: 1
+10:53:25 | INFO: Finished glTF 2.0 export in 0.5718173980712891 s
 
 [arjuna] EXPORTED assets/characters/arjuna_v9.glb
-[arjuna] GLB size MB 2.22 | meshes 16 | verts 24041 | materials 16 | images [('T_Eye_Normal', 'image/png', 0.02), ('T_Eye_Brown', 'image/png', 0.04), ('T_Superhero_Male_Normal', 'image/jpeg', 0.21), ('T_Superhero_Male_Dark', 'image/jpeg', 0.12), ('T_Superhero_Male_Roughness', 'image/jpeg', 0.32)]
+[arjuna] GLB size MB 2.22 | meshes 16 | verts 24042 | materials 16 | images [('T_Eye_Normal', 'image/png', 0.02), ('T_Eye_Brown', 'image/png', 0.04), ('T_Superhero_Male_Normal', 'image/jpeg', 0.21), ('T_Superhero_Male_Dark', 'image/jpeg', 0.12), ('T_Superhero_Male_Roughness', 'image/jpeg', 0.32)]

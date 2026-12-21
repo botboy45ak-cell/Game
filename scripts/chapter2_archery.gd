@@ -3,7 +3,7 @@ extends "res://scripts/kurukshetra.gd"
 ## Chapter 2 archery: aim, draw, wind, release.
 ## Bhishma stands on the field. The player drags to aim, holds to draw and
 ## releases. Wind pushes the arrow sideways, so the shot is read before it leaves
-## the bow. Four clean hits and Bhishma goes down.
+## the bow. Four clean hits and Bhishma goes down, with a line from him.
 ## Run with `-- --capture` to save review frames into res://captures.
 ## Arjuna's first-person bow and hands come with his arm rig; until then the aim
 ## readout and the reticle carry the shot.
@@ -186,17 +186,17 @@ func _build_hud() -> void:
 	layer.add_child(readout)
 
 	end_card = Label.new()
-	end_card.text = "Bhishma falls."
+	end_card.text = "Bhishma falls.\n\n\"Well struck, child. Take the field.\""
 	end_card.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	end_card.add_theme_font_size_override("font_size", 40)
+	end_card.add_theme_font_size_override("font_size", 34)
 	end_card.add_theme_color_override("font_color", Color(0.97, 0.93, 0.84))
 	end_card.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.03))
 	end_card.add_theme_constant_override("outline_size", 10)
 	end_card.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	end_card.offset_left = -400.0
-	end_card.offset_right = 400.0
-	end_card.offset_top = 150.0
-	end_card.offset_bottom = 230.0
+	end_card.offset_left = -460.0
+	end_card.offset_right = 460.0
+	end_card.offset_top = 140.0
+	end_card.offset_bottom = 300.0
 	end_card.visible = false
 	layer.add_child(end_card)
 	_update_readout()
@@ -272,13 +272,23 @@ func _resolve_shot(shot_draw: float) -> void:
 	var on_target := Vector2(point.x - TARGET_POS.x, point.y - TARGET_POS.y).length() <= HIT_RADIUS
 	if on_target:
 		hits += 1
+		_stagger()
 		if hits >= HITS_TO_FALL and not finished:
 			_bhishma_falls()
 
 
+func _stagger() -> void:
+	# Every hit rocks him, so each arrow reads as a hit.
+	if dummy == null or finished:
+		return
+	var rock := create_tween()
+	rock.tween_property(dummy, "rotation_degrees", Vector3(0.0, 0.0, -6.0), 0.12)
+	rock.tween_property(dummy, "rotation_degrees", Vector3.ZERO, 0.28)
+
+
 func _bhishma_falls() -> void:
 	finished = true
-	# The aim HUD goes with him; only the end card stays.
+	# The aim HUD goes with him; only his line stays.
 	reticle.visible = false
 	draw_bar.visible = false
 	draw_bar_bg.visible = false
@@ -351,7 +361,7 @@ func _run_capture() -> void:
 	_release()
 	await get_tree().create_timer(0.45).timeout
 	await _save(dir, "chapter2_05")
-	# 6. Fourth hit: Bhishma goes down.
+	# 6. Fourth hit: Bhishma goes down, with his line.
 	hits = HITS_TO_FALL - 1
 	draw = 1.0
 	cam.position = Vector3(0.0, 1.7, 2.0)

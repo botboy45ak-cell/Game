@@ -46,12 +46,14 @@ Lines, short enough for a phone:
 - Chapter length: about 75 s of play, from the first volley to the opening.
 - Arjuna has three wounds. An arrow that reaches him takes one. A shot down arrow
   costs nothing but time.
-- Volleys: one arrow every 2.2 s at first, two at once from 20 s, a three arrow
-  burst at 45 s, then the empty-bow beat at 60 s.
+- Volleys: one arrow every 3.2 s at first, two at once from 20 s, a burst of three
+  from 45 s, then the empty-bow beat at 60 s. The first gaps are wide so a player
+  meeting the mechanic has time to read the arrows.
 - Incoming arrows fly for about 1.1 s and are hittable in the last 0.6 s, while
   they are close enough to read. A hit splits the arrow into two halves that fall.
 - The opening: Karna's string snaps at 60 s and he is still for 4 s. One clean shot
-  in that window wins; missing it means one more volley and then a loss.
+  in that window wins; missing it means the chance is lost and the chapter ends in
+  a loss card.
 - The path totals keep counting: this chapter adds one Duty or Devotion answer at
   the opening, the same shape as chapter 1.
 
@@ -59,10 +61,9 @@ Lines, short enough for a phone:
 
 1. `scenes/chapter5.tscn` and `scripts/chapter5_duel.gd`, reusing the camera, aim
    cone and draw path the other chapters have.
-2. `scripts/world/volley.gd`: spawns incoming arrows from Karna's bow, moves them
-   on a straight line to the player's chest, and answers `hit(arrow)` and
-   `reached(arrow)`. Kept out of the scene so it can be checked without a viewport,
-   the same way `gap_watch.gd` is.
+2. `scripts/world/volley.gd`: the rules half of the duel, with no drawing in it:
+   the volley schedule, the break window, the wounds, and the opening. Checked by
+   `tools/volley_check.gd`, the same way `gap_watch.gd` is checked.
 3. `scripts/world/split_arrow.gd`: the two halves and a small dust burst when an
    arrow is broken, using `scripts/world/bursts.gd`.
 4. A Karna model. Same pipeline as Bhishma and Jayadratha:
@@ -74,6 +75,7 @@ Lines, short enough for a phone:
 
 ## Checks before it counts as done
 
+- `godot --headless --path . --script tools/volley_check.gd` prints PASS.
 - An incoming arrow is hittable in the last 0.6 s and not before, and a break reads
   as two halves falling.
 - Three arrows that reach the player end the chapter in a loss card.

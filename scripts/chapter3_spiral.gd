@@ -23,6 +23,12 @@ const BREACH_LIMIT := 3          # riders through before the gap is lost
 const HITS_TO_HOLD := 6          # stops that hold the gap
 const AIM_DISTANCE := 20.0       # metres from Arjuna to the mouth of the gap
 const HDRI := "res://assets/hdri/kiara_2_sunrise_1k.hdr"
+const BOW_HAND := Vector3(0.3, 1.45, -0.4)  # where the arrow leaves Arjuna, relative to his feet
+const ARROW_FLIGHT := 0.2        # seconds from the bow to the aim point
+const RUN_SPEED := 7.0           # m/s a rider who got through keeps running at
+const PASS_RADIUS := 66.0        # past this radius the runner is beyond the camera and is removed
+const SLOW_SCALE := 0.25         # time scale for the chapter's winning stop
+const SLOW_TIME := 0.6           # real seconds the winning stop plays in slow motion
 
 var watch := GapWatch.new()
 var cam: Camera3D
@@ -36,6 +42,11 @@ var drawing := false
 var hits := 0
 var ended := false
 var end_card: Label
+var _clock := 0.0                  # seconds since the chapter started (scaled by slow motion)
+var _through_since := {}           # rider id -> _clock when he got through
+var _down := {}                    # rider id -> ground position where he fell
+var _closing := false              # the winning stop has landed; the end card is coming
+var _flash_rect: ColorRect
 
 
 func _ready() -> void:
@@ -48,6 +59,7 @@ func _ready() -> void:
 	_build_hud()
 	_build_aim_marker()
 	_build_camera()
+	_build_flash()
 	watch.reset()
 	if "--capture" in OS.get_cmdline_user_args():
 		_run_capture()
@@ -60,20 +72,25 @@ func _process(delta: float) -> void:
 		return
 	if ended:
 		return
+	_clock += delta
+	_advance(delta)
+	# Hold to draw, let go to shoot, the same hand as chapter 2.
+	if not _closing:
+		if Input.is_action_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			drawing = true
+			draw = minf(1.0, draw + delta * 0.9)
+		elif drawing:
+			_release()
+	if watch.through >= BREACH_LIMIT and not _closing:
+		_end("The gap is lost.")
+
+
+# One step of the world: riders move, the coil is redrawn, the HUD and aim follow.
+func _advance(delta: float) -> void:
 	watch.tick(delta)
 	_draw_riders()
 	_draw_hud()
 	_place_aim_marker()
-	# Hold to draw, let go to shoot, the same hand as chapter 2.
-	if Input.is_action_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		drawing = true
-		draw = minf(1.0, draw + delta * 0.9)
-	elif drawing:
-		_release()
-	if watch.through >= BREACH_LIMIT:
-		_end("The gap is lost.")
-	elif hits >= HITS_TO_HOLD:
-		_end("The gap holds.")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -81,7 +98,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event is InputEventScreenTouch and event.pressed:
 			get_tree().change_scene_to_file("res://scenes/title.tscn")
 		return
-	if "--capture" in OS.get_cmdline_user_args():
+	if "--capture" in OS.get_cmdline_user_args() or _closing:
 		return
 	var rel := Vector2.ZERO
 	var dragged := false
@@ -109,11 +126,103 @@ func _release() -> void:
 		draw = 0.0
 		return
 	draw = 0.0
-	var result := watch.shoot(_aim_angle(), watch.gap_width_deg * 0.5)
+	_loose(_aim_angle())
+
+
+# A real arrow: it leaves the bow and reaches the aim point in ARROW_FLIGHT seconds.
+# The shot only counts when it lands, so a rider can still walk out of the gap in between.
+func _loose(angle: float) -> void:
+	var arrow := Node3D.new()
+	add_child(arrow)
+	var shaft := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.02
+	mesh.bottom_radius = 0.02
+	mesh.height = 0.9
+	shaft.mesh = mesh
+	shaft.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.82, 0.74, 0.55)
+	shaft.material_override = wood
+	arrow.add_child(shaft)
+	var start := PLAYER_SPOT + BOW_HAND
+	var target := _aim_world(angle)
+	arrow.position = start
+	arrow.look_at(target, Vector3.UP)
+	var tween := create_tween()
+	tween.tween_property(arrow, "position", target, ARROW_FLIGHT).set_trans(Tween.TRANS_LINEAR)
+	tween.tween_callback(_on_arrow_landed.bind(angle, arrow))
+
+
+func _on_arrow_landed(angle: float, arrow: Node3D) -> void:
+	arrow.queue_free()
+	_resolve(angle)
+
+
+func _resolve(angle: float) -> void:
+	var result := watch.shoot(angle, watch.gap_width_deg * 0.5)
 	if result == "hit":
 		hits += 1
+		_kick_camera()
+		_flash()
+		if hits >= HITS_TO_HOLD:
+			_win_slowmo()
 	_draw_riders()
 	_draw_hud()
+
+
+# Camera kick and screen flash, so a stopped rider reads as a hit.
+func _kick_camera() -> void:
+	if cam == null:
+		return
+	cam.v_offset = 0.09
+	cam.h_offset = -0.03
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(cam, "v_offset", 0.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(cam, "h_offset", 0.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func _build_flash() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	add_child(layer)
+	_flash_rect = ColorRect.new()
+	_flash_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_flash_rect.color = Color(1.0, 0.96, 0.85)
+	_flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_flash_rect.modulate.a = 0.0
+	layer.add_child(_flash_rect)
+
+
+func _flash() -> void:
+	if _flash_rect == null:
+		return
+	_flash_rect.modulate.a = 0.45
+	var tween := create_tween()
+	tween.tween_property(_flash_rect, "modulate:a", 0.0, 0.25)
+
+
+# The stop that wins the chapter: 0.6 s of slow motion, then the card.
+func _win_slowmo() -> void:
+	_closing = true
+	Engine.time_scale = SLOW_SCALE
+	var timer := get_tree().create_timer(SLOW_TIME, true, false, true)
+	timer.timeout.connect(_finish_win)
+
+
+func _finish_win() -> void:
+	Engine.time_scale = 1.0
+	_end("The gap holds.")
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
+func _aim_world(angle: float) -> Vector3:
+	var a := deg_to_rad(angle)
+	return CENTER + Vector3(cos(a), 0.0, sin(a)) * (OUTER_RADIUS + 2.0) + Vector3(0.0, 1.2, 0.0)
 
 
 func _build_aim_marker() -> void:
@@ -136,8 +245,7 @@ func _build_aim_marker() -> void:
 func _place_aim_marker() -> void:
 	if aim_marker == null:
 		return
-	var a := deg_to_rad(_aim_angle())
-	aim_marker.position = CENTER + Vector3(cos(a), 0.0, sin(a)) * (OUTER_RADIUS + 2.0) + Vector3(0.0, 1.2, 0.0)
+	aim_marker.position = _aim_world(_aim_angle())
 	aim_marker.rotation_degrees = Vector3(180.0, 0.0, 0.0)
 
 
@@ -212,12 +320,16 @@ func _draw_riders() -> void:
 	for rider in watch.riders:
 		var id := int(rider["id"])
 		var state := String(rider["state"])
-		if state == GapWatch.THROUGH:
-			if _rider_nodes.has(id):
-				(_rider_nodes[id] as Node3D).visible = false
-			continue
-		var pos := _rider_position(rider)
 		var node: Node3D = _rider_nodes.get(id)
+		if state == GapWatch.THROUGH:
+			if not _through_since.has(id):
+				_through_since[id] = _clock
+			if node != null:
+				_run_past(rider, node)
+			continue
+		if state == GapWatch.STOPPED and _down.has(id):
+			continue  # already lying where he fell
+		var pos := _rider_position(rider)
 		if node == null:
 			var to_player := PLAYER_SPOT - pos
 			var yaw := rad_to_deg(atan2(to_player.x, to_player.z))
@@ -225,13 +337,40 @@ func _draw_riders() -> void:
 			if node == null:
 				continue
 			_rider_nodes[id] = node
+		if state == GapWatch.STOPPED:
+			# He is down: lay him flat on the ground where he stopped, and leave him there.
+			_down[id] = pos
+			_lay_down(node, pos)
 		else:
 			node.position = pos
-		if state == GapWatch.STOPPED and not _down.has(id):
-			# He is down: lay him out once, so the line reads as broken.
-			_down[id] = true
-			node.rotation_degrees = Vector3(0.0, node.rotation_degrees.y, 78.0)
-			node.position = pos + Vector3(0.0, 0.25, 0.0)
+
+
+# Flat on his back on the ground, feet turned to the rear.
+func _lay_down(node: Node3D, pos: Vector3) -> void:
+	var yaw := node.rotation_degrees.y
+	node.rotation_degrees = Vector3(-90.0, yaw, 0.0)
+	node.position = pos
+	var box := Characters._aabb(node)
+	node.position.y += 0.03 - box.position.y
+
+
+# A rider who got through keeps running on along the line of the gap, past the camera, then is gone.
+func _run_past(rider: Dictionary, node: Node3D) -> void:
+	var id := int(rider["id"])
+	var since := _clock - float(_through_since[id])
+	var a := deg_to_rad(float(rider["angle"]))
+	var outward := Vector3(cos(a), 0.0, sin(a))
+	var side := Vector3(sin(a), 0.0, -cos(a))
+	var run := maxf(0.0, since * RUN_SPEED)
+	var r := OUTER_RADIUS + OUT_RUN + run
+	if r > PASS_RADIUS:
+		node.queue_free()
+		_rider_nodes.erase(id)
+		return
+	var travel := (outward + side * 0.2).normalized()
+	node.visible = true
+	node.position = CENTER + outward * r + side * (run * 0.2)
+	node.rotation_degrees = Vector3(0.0, rad_to_deg(atan2(travel.x, travel.z)), 0.0)
 
 
 # Two tall banners at the mouth of the gap, so the opening reads at 20 m.
@@ -308,27 +447,28 @@ func _run_capture() -> void:
 	var dir := ProjectSettings.globalize_path("res://captures")
 	DirAccess.make_dir_recursive_absolute(dir)
 	var gap := Armies.spiral_gap_point(CENTER, OUTER_RADIUS, GAP_ANGLE)
-	var shots := [
-		[PLAYER_SPOT + Vector3(0.9, 2.7, 5.2), Vector3(0.0, 1.3, -28.0)],   # over Arjuna's shoulder at the gap
-		[Vector3(0.0, 52.0, -12.0), CENTER],                                # the whole coil
-		[gap + Vector3(9.0, 3.5, 9.0), gap + Vector3(0, 1.0, 2.0)],         # riders coming out of the gap
-		[Vector3(16.0, 2.2, -18.0), gap],                                   # from the side of the mouth
-	]
-	for i in range(shots.size()):
-		# Let a rider appear so the frames show the mechanic, not an empty field.
-		watch.tick(1.1)
-		if i == 2:
-			# One clean shot so the frame shows a rider down.
-			watch.shoot(watch.gap_angle_at())
-		_draw_riders()
-		_draw_hud()
-		cam.position = shots[i][0]
-		cam.look_at(shots[i][1])
-		await get_tree().create_timer(0.4).timeout
-		await RenderingServer.frame_post_draw
-		var img := get_viewport().get_texture().get_image()
-		var file := "%s/chapter3_%02d.png" % [dir, i]
-		img.save_png(file)
-		print("CAPTURE saved ", file)
+	var over := PLAYER_SPOT + Vector3(0.9, 2.7, 5.2)
+	var over_look := Vector3(0.0, 1.3, -28.0)
+	# A rider is in the gap at 1.1 s: loose a real arrow at the opening.
+	_advance(1.1)
+	_loose(watch.gap_angle_at())
+	await _shot(dir, "chapter3_00", over, over_look, 0.08)                 # arrow in flight
+	await _shot(dir, "chapter3_01", gap + Vector3(9.0, 3.5, 9.0), gap + Vector3(0, 1.0, 2.0), 0.45)  # rider down
+	_advance(1.4)
+	await _shot(dir, "chapter3_02", Vector3(16.0, 2.2, -18.0), gap, 0.1)  # the next rider coming out
+	_advance(3.0)
+	await _shot(dir, "chapter3_03", over, over_look, 0.1)                 # the one who got through, running past
+	await _shot(dir, "chapter3_04", Vector3(0.0, 52.0, -12.0), CENTER, 0.1)  # the whole coil
 	print("riders: spawned %d, through %d, stopped %d" % [watch.riders.size(), watch.through, watch.stopped])
 	get_tree().quit()
+
+
+func _shot(dir: String, name: String, pos: Vector3, look: Vector3, wait: float) -> void:
+	await get_tree().create_timer(wait).timeout
+	cam.position = pos
+	cam.look_at(look)
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	var file := "%s/%s.png" % [dir, name]
+	img.save_png(file)
+	print("CAPTURE saved ", file)

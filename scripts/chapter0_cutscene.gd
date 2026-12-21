@@ -13,9 +13,9 @@ const SHOTS := [
 	{"pos": Vector3(7.4, 1.9, 4.0), "look": Vector3(0.4, 1.4, 8.6), "line": "Krishna, take me between the lines."},
 	{"pos": Vector3(0.0, 2.6, -8.0), "look": Vector3(0.0, 1.8, -52.0), "line": "No one has driven here before."},
 	{"pos": Vector3(-64.0, 2.0, -55.0), "look": Vector3(-14.0, 1.8, -55.0), "line": "Bhishma. My grandsire. He held me as a child."},
-	{"pos": Vector3(2.3, 1.7, 11.6), "look": Vector3(1.45, 1.5, 10.4), "line": "Drona. My teacher. He gave me the bow."},
+	{"pos": Vector3(3.9, 1.8, 12.6), "look": Vector3(11.0, 1.7, -34.0), "line": "Drona. My teacher. He gave me the bow."},
 	{"pos": Vector3(0.6, 2.3, 12.4), "look": Vector3(12.0, 2.2, -55.0), "line": "And there, my cousins. All of them mine."},
-	{"pos": Vector3(2.4, 0.9, 11.4), "look": Vector3(1.5, 1.0, 10.4), "line": "I cannot do this."},
+	{"pos": Vector3(2.9, 1.6, 11.9), "look": Vector3(1.45, 1.5, 10.4), "line": "I cannot do this."},
 	{"pos": Vector3(-3.4, 1.9, 12.6), "look": Vector3(0.6, 1.5, 9.2), "line": "Then sit. And listen."},
 ]
 
@@ -115,7 +115,7 @@ func _process(delta: float) -> void:
 	# A slow push in on every beat, so the frame is never frozen.
 	var t: float = clampf(shot_timer / SHOT_TIME, 0.0, 1.0)
 	var toward := (shot_look - shot_base).normalized()
-	cam.position = shot_base + toward * (1.6 * t)
+	cam.position = shot_base + toward * (0.9 * t)
 	cam.look_at(shot_look)
 	if shot_timer >= SHOT_TIME and shot_index < SHOTS.size() - 1:
 		_next_shot()

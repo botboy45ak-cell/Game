@@ -3,8 +3,8 @@ extends Node3D
 ## Chapter runner: plays chapter 0, then 1, then 2 without a reload.
 ## Each chapter is its own scene. The runner watches the chapter's own state
 ## and swaps the scene when that chapter ends. A short title card covers the swap,
-## an end card closes the first three chapters and leads back to the title, and the
-## top left corner pauses.
+## an end card closes the first three chapters with the path the player chose and
+## leads back to the title, and the top left corner pauses.
 ## Run with `-- --capture` to save one frame per chapter into res://captures.
 
 const CHAPTERS := [
@@ -23,6 +23,7 @@ var card_holds := 2.4
 var pause_panel: Control
 var paused := false
 var at_end := false
+var path_totals := {"duty": 0, "devotion": 0, "knowledge": 0}
 
 
 func _ready() -> void:
@@ -141,6 +142,11 @@ func _restart() -> void:
 
 
 func _start(new_index: int) -> void:
+	# Take the player's focus path from chapter 1 before it is dropped.
+	if current != null and index == 1:
+		var kept: Variant = current.get("focus")
+		if kept is Dictionary:
+			path_totals = kept
 	index = new_index
 	if current != null:
 		current.queue_free()
@@ -201,14 +207,23 @@ func _process(delta: float) -> void:
 
 
 func _finish_milestone() -> void:
-	# End of the first playable slice.
+	# End of the first playable slice, with the path the player chose.
 	index = CHAPTERS.size()
-	title_card.text = "End of the first three chapters\nMORE OF THE WAR IS COMING\n\ntap to return to the title"
+	title_card.text = "End of the first three chapters\nMORE OF THE WAR IS COMING\n\n%s\n\ntap to return to the title" % _path_line()
 	at_end = true
 	title_card.visible = true
 	fade.visible = true
 	fade.color.a = 0.8
 	card_time = 0.0
+
+
+func _path_line() -> String:
+	# The three answers the player kept giving, shown back at the close.
+	if int(path_totals["duty"]) + int(path_totals["devotion"]) + int(path_totals["knowledge"]) == 0:
+		return ""
+	return "Duty %d    Devotion %d    Knowledge %d" % [
+		int(path_totals["duty"]), int(path_totals["devotion"]), int(path_totals["knowledge"]),
+	]
 
 
 func _run_capture() -> void:
@@ -230,7 +245,9 @@ func _run_capture() -> void:
 	await _save(dir, "story_pause")
 	paused = false
 	pause_panel.visible = false
-	# End card, so the close of the slice is checked too.
+	# End card, so the close of the slice is checked too. A three-answer path is
+	# set here, because the capture never plays chapter 1 through.
+	path_totals = {"duty": 2, "devotion": 1, "knowledge": 0}
 	_finish_milestone()
 	await get_tree().create_timer(0.3).timeout
 	await _save(dir, "story_end")

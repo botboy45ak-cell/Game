@@ -1,8 +1,9 @@
 name: Rules check (headless)
 
-# Runs the rule checks that do not need a viewport: chapter 3's gap timing and
-# chapter 5's volley timing. Each one prints PASS or FAIL and sets the exit code,
-# so a broken rule shows up here before it ever reaches the phone.
+# Runs the rule checks that do not need a viewport: chapter 3's gap timing,
+# chapter 5's volley timing and chapter 6's ring timing. Each one prints PASS or
+# FAIL and sets the exit code, so a broken rule shows up here before it ever
+# reaches the phone.
 
 on:
   workflow_dispatch:
@@ -10,8 +11,10 @@ on:
     paths:
       - "scripts/world/gap_watch.gd"
       - "scripts/world/volley.gd"
+      - "scripts/world/ring.gd"
       - "tools/gap_watch_check.gd"
       - "tools/volley_check.gd"
+      - "tools/ring_check.gd"
       - ".github/workflows/rules-check.yml"
 
 permissions:
@@ -44,3 +47,6 @@ jobs:
 
       - name: Chapter 5 volley rules
         run: godot --headless --path . --script tools/volley_check.gd
+
+      - name: Chapter 6 ring rules
+        run: godot --headless --path . --script tools/ring_check.gd

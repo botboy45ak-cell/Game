@@ -15,7 +15,7 @@ const SHOTS := [
 	{"pos": Vector3(-64.0, 2.0, -55.0), "look": Vector3(-14.0, 1.8, -55.0), "line": "Bhishma. My grandsire. He held me as a child."},
 	{"pos": Vector3(3.9, 1.8, 12.6), "look": Vector3(11.0, 1.7, -34.0), "line": "Drona. My teacher. He gave me the bow."},
 	{"pos": Vector3(0.6, 2.3, 12.4), "look": Vector3(12.0, 2.2, -55.0), "line": "And there, my cousins. All of them mine."},
-	{"pos": Vector3(3.0, 1.62, 8.6), "look": Vector3(1.45, 1.52, 10.4), "line": "I cannot do this."},
+	{"pos": Vector3(1.95, 1.58, 8.35), "look": Vector3(1.45, 1.52, 10.35), "line": "I cannot do this."},
 	{"pos": Vector3(-3.4, 1.9, 12.6), "look": Vector3(0.6, 1.5, 9.2), "line": "Then sit. And listen."},
 ]
 

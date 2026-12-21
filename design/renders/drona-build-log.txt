@@ -1,0 +1,91 @@
+[drona] importing /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf
+10:50:04 | INFO: Data are loaded, start creating Blender stuff
+10:50:04 | INFO: Blender create Mesh node Face
+10:50:04 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+10:50:04 | INFO: Blender create Mesh node Face.001
+10:50:04 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+10:50:04 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+10:50:04 | INFO: glTF import finished in 0.07s
+[drona] armature bones 65 meshes ['Eyes', 'SuperHero_Male']
+[drona] base height 1.81
+[drona] narrowed body
+/home/runner/work/Game/Game/blender/build_drona.py:108: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+[drona] pose baked
+[drona] eye z 1.698 top 1.81 neck 1.52 pelvis 0.949
+/home/runner/work/Game/Game/blender/build_drona.py:417: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+[drona] HEIGHT CHECK 1.82 spec 1.80-1.92: True
+00:07.074  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_front.png'
+[drona] RENDERED drona_v1_front.png
+00:13.551  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_threequarter.png'
+[drona] RENDERED drona_v1_threequarter.png
+00:19.274  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_side.png'
+[drona] RENDERED drona_v1_side.png
+00:26.191  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_back.png'
+[drona] RENDERED drona_v1_back.png
+00:34.057  render           | Saved: '/home/runner/work/Game/Game/design/renders/drona_v1_face.png'
+[drona] RENDERED drona_v1_face.png
+INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+10:50:38 | INFO: Starting glTF 2.0 export
+10:50:38 | INFO: Extracting primitive: Face.001
+10:50:38 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Sphere.005_Retopology.004
+10:50:38 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cylinder.006
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cylinder.007
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cylinder.008
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cylinder.005
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cylinder.001
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cube
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cylinder
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cylinder.002
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Sphere.002
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cube.003
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cube.004
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Sphere
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Sphere.001
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Sphere.003
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Bow
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cylinder.009
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cylinder.003
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Torus
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cube.001
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Torus.002
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Torus.003
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cylinder.004
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Torus.001
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Cube.002
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Torus.004
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Extracting primitive: Torus.005
+10:50:38 | INFO: Primitives created: 1
+10:50:38 | INFO: Finished glTF 2.0 export in 0.12032270431518555 s
+
+[drona] EXPORTED assets/characters/drona_v1.glb

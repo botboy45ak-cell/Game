@@ -2,18 +2,23 @@ extends "res://scripts/chapter7_vow.gd"
 
 ## Chapter 7 look, on top of its own script.
 ##
-## The fire is a fire: flame tongues over the pyre that breathe, in red and
-## orange and only as tall as a man's chest, with the pyre light kept low so the
-## ground is not a bright disc. The embers are small and warm, so they read as
-## sparks. The camera stands a step in from the base spot.
+## The fire is built from sparks: a stream of small glowing points rising off the
+## pyre, with three dim tongues behind them, and the ground around it kept dark
+## so the pyre reads as fire and not as a lit disc.
+## The embers the player shoots are the same small warm points.
 
 const CAM_NEARER := Vector3(0.10, 0.22, -0.6)
+const SPARK_EVERY := 0.05
+const SPARKS_MAX := 90
+
+var spark_clock := 0.0
+var sparks: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
 	super()
 	_darken()
-	_lower_pyre_light()
+	_dim_pyre()
 	_fire_tongues()
 	cam.position = EYE + CAM_NEARER
 	cam.look_at(FIRE + Vector3(0.0, 1.1, 0.0), Vector3.UP)
@@ -22,7 +27,7 @@ func _ready() -> void:
 func _darken() -> void:
 	var env: Environment = light.env
 	if env != null:
-		env.ambient_light_energy = 0.34
+		env.ambient_light_energy = 0.30
 		env.fog_density = 0.004
 		env.fog_light_color = Color(0.22, 0.09, 0.06)
 	if light.sky_mat != null:
@@ -30,54 +35,80 @@ func _darken() -> void:
 		light.sky_mat.sky_horizon_color = Color(0.30, 0.11, 0.06)
 		light.sky_mat.ground_horizon_color = Color(0.09, 0.04, 0.03)
 	if light.sun != null:
-		light.sun.light_energy = 0.35
+		light.sun.light_energy = 0.32
 
 
-## A low fire lights the men, not the whole field.
-func _lower_pyre_light() -> void:
+## The pyre itself is almost black wood; the light comes from the fire on it.
+func _dim_pyre() -> void:
 	for child in fire_root.get_children():
 		var lamp := child as OmniLight3D
 		if lamp != null:
-			lamp.light_energy = 3.2
-			lamp.omni_range = 13.0
+			lamp.light_energy = 2.4
+			lamp.omni_range = 11.0
+			lamp.position.y = 2.2
+		var body := child as MeshInstance3D
+		if body != null:
+			var mat := StandardMaterial3D.new()
+			mat.albedo_color = Color(0.07, 0.04, 0.03)
+			body.material_override = mat
 
 
-## Three tongues of flame over the mound, each breathing on its own beat.
+## Three dim tongues behind the sparks, so the fire has a shape.
 func _fire_tongues() -> void:
 	var warm := StandardMaterial3D.new()
-	warm.albedo_color = Color(0.92, 0.30, 0.06)
+	warm.albedo_color = Color(0.72, 0.20, 0.04)
 	warm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	warm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	warm.albedo_color.a = 0.88
-	var hot := StandardMaterial3D.new()
-	hot.albedo_color = Color(1.0, 0.56, 0.16)
-	hot.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	hot.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	hot.albedo_color.a = 0.85
 	var tongues := [
-		[Vector3(0.0, 1.05, 0.0), 0.62, 2.0, warm, 0.30],
-		[Vector3(-0.42, 0.85, 0.10), 0.40, 1.4, hot, 0.38],
-		[Vector3(0.46, 0.80, -0.08), 0.34, 1.2, warm, 0.24],
+		[Vector3(0.0, 0.95, 0.0), 0.55, 1.7],
+		[Vector3(-0.40, 0.75, 0.10), 0.34, 1.2],
+		[Vector3(0.44, 0.70, -0.08), 0.30, 1.0],
 	]
-	for i in range(tongues.size()):
-		var d: Array = tongues[i]
+	for d in tongues:
 		var flame := MeshInstance3D.new()
 		var mesh := CylinderMesh.new()
 		mesh.top_radius = 0.02
-		mesh.bottom_radius = 0.34
+		mesh.bottom_radius = 0.30
 		mesh.height = 1.0
 		mesh.radial_segments = 10
 		flame.mesh = mesh
-		flame.material_override = d[3]
+		flame.material_override = warm
 		flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		flame.position = d[0]
 		flame.scale = Vector3(float(d[1]), float(d[2]) * 0.35, float(d[1]))
 		fire_root.add_child(flame)
 		var tw := create_tween().set_loops()
-		var tall := Vector3(float(d[1]) * 1.08, float(d[2]), float(d[1]) * 1.08)
-		var low := Vector3(float(d[1]) * 0.92, float(d[2]) * 0.70, float(d[1]) * 0.92)
-		tw.tween_property(flame, "scale", tall, float(d[4]))
-		tw.tween_property(flame, "scale", low, float(d[4]) * 0.8)
+		tw.tween_property(flame, "scale", Vector3(float(d[1]), float(d[2]), float(d[1])), 0.30)
+		tw.tween_property(flame, "scale", Vector3(float(d[1]) * 0.9, float(d[2]) * 0.7, float(d[1]) * 0.9), 0.24)
+
+
+## One small glowing point of the fire stream.
+func _spark_once() -> void:
+	if sparks.size() >= SPARKS_MAX:
+		return
+	var spark := MeshInstance3D.new()
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.055
+	mesh.height = 0.11
+	spark.mesh = mesh
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(1.0, 0.62 + 0.30 * randf(), 0.20)
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	spark.material_override = mat
+	spark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var at := FIRE + Vector3(randf_range(-0.7, 0.7), randf_range(0.7, 1.2), randf_range(-0.4, 0.4))
+	spark.position = at
+	ember_root.add_child(spark)
+	sparks.append(spark)
+	var rise := at + Vector3(randf_range(-0.7, 0.7), randf_range(1.6, 3.2), randf_range(-0.5, 0.5))
+	var tw := create_tween()
+	tw.tween_property(spark, "position", rise, randf_range(0.7, 1.3)).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(_spark_clear.bind(spark))
+
+
+func _spark_clear(spark: MeshInstance3D) -> void:
+	sparks.erase(spark)
+	if is_instance_valid(spark):
+		spark.queue_free()
 
 
 ## Small warm sparks, not pale moons.
@@ -102,10 +133,13 @@ func _spawn_ember() -> void:
 	tw.tween_callback(_ember_lost.bind(ember))
 
 
-## The base sets the camera flat from its own spot every frame, so the shorter
-## distance is taken off that spot once, never added again on top of it.
 func _process(delta: float) -> void:
 	super._process(delta)
+	# The fire itself keeps burning in every frame, capture or play.
+	spark_clock += delta
+	while spark_clock >= SPARK_EVERY:
+		spark_clock -= SPARK_EVERY
+		_spark_once()
 	if "--capture" in OS.get_cmdline_user_args():
 		return
 	if cam.position.z > EYE.z + CAM_NEARER.z + 0.01:

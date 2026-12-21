@@ -15,6 +15,7 @@ const TARGET_RADIUS := 1.1
 const HIT_RADIUS := 0.55
 const WIND := 2.6
 const HITS_TO_FALL := 4
+const Sfx := preload("res://scripts/world/sfx.gd")
 
 var arrow_root: Node3D
 var draw := 0.0
@@ -254,6 +255,7 @@ func _release() -> void:
 	var shot_draw := draw
 	shots += 1
 	_spawn_arrow(shot_draw)
+	Sfx.play("bow", self)
 	draw = 0.0
 	_refresh_draw_bar()
 	_update_readout()
@@ -274,6 +276,7 @@ func _resolve_shot(shot_draw: float) -> void:
 	var on_target := Vector2(point.x - TARGET_POS.x, point.y - TARGET_POS.y).length() <= HIT_RADIUS
 	if on_target:
 		hits += 1
+		Sfx.play("hit", self)
 		_stagger()
 		_kick_camera()
 		_flash()
@@ -331,6 +334,7 @@ func _bhishma_falls() -> void:
 	wind_arrow.visible = false
 	readout.visible = false
 	end_card.visible = true
+	Sfx.play("win", self)
 	if dummy == null:
 		return
 	# He goes over sideways and settles on the ground.

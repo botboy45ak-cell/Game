@@ -4,11 +4,11 @@ extends "res://scripts/chapter2_archery.gd"
 ## lower right of the screen, the string pulls back as you draw and snaps forward
 ## when you let go. Everything else comes from chapter2_archery.gd.
 
-const BOW_UP := 0.46      # half the height of the bow, in metres
-const BOW_CURVE := 0.10   # how far the limbs bend away from the string
+const BOW_UP := 0.22      # half the height of the bow, in metres
+const BOW_CURVE := 0.05   # how far the limbs bend away from the string
 const LIMB_SEGMENTS := 6
 const REST_NOCK := 0.0    # the string at rest, in bow space
-const PULL_NOCK := 0.22   # how far the string comes back at full draw
+const PULL_NOCK := 0.10   # how far the string comes back at full draw
 
 var bow_root: Node3D
 var string_top: MeshInstance3D
@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 func _build_first_person_bow() -> void:
 	bow_root = Node3D.new()
 	cam.add_child(bow_root)
-	bow_root.position = Vector3(0.30, -0.20, -0.52)
+	bow_root.position = Vector3(0.26, -0.20, -0.55)
 
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color(0.30, 0.20, 0.12)
@@ -49,23 +49,23 @@ func _build_first_person_bow() -> void:
 		var a := points[i]
 		var b := points[i + 1]
 		var near_grip := absf((a.y + b.y) * 0.5) < BOW_UP * 0.34
-		var limb := _stick(wood, 0.016 if near_grip else 0.011)
+		var limb := _stick(wood, 0.008 if near_grip else 0.006)
 		bow_root.add_child(limb)
 		_place_stick(limb, a, b)
 
 	# The grip in the middle of the bow.
-	var grip := _stick(wood, 0.024)
+	var grip := _stick(wood, 0.012)
 	bow_root.add_child(grip)
-	_place_stick(grip, Vector3(0.0, -0.09, -BOW_CURVE * 0.93), Vector3(0.0, 0.09, -BOW_CURVE * 0.93))
+	_place_stick(grip, Vector3(0.0, -0.045, -BOW_CURVE * 0.93), Vector3(0.0, 0.045, -BOW_CURVE * 0.93))
 
 	# The string, in two halves that meet at the nock.
-	string_top = _stick(string_mat, 0.004)
-	string_bottom = _stick(string_mat, 0.004)
+	string_top = _stick(string_mat, 0.0025)
+	string_bottom = _stick(string_mat, 0.0025)
 	bow_root.add_child(string_top)
 	bow_root.add_child(string_bottom)
 
 	# The arrow lying on the string, pointing down the field.
-	arrow_shaft = _stick(wood, 0.007)
+	arrow_shaft = _stick(wood, 0.004)
 	bow_root.add_child(arrow_shaft)
 	_update_bow()
 
@@ -79,7 +79,7 @@ func _update_bow() -> void:
 	var nock := Vector3(0.0, 0.0, nock_z)
 	_place_stick(string_top, tip_top, nock)
 	_place_stick(string_bottom, tip_bottom, nock)
-	_place_stick(arrow_shaft, nock, nock + Vector3(0.0, 0.0, -0.85))
+	_place_stick(arrow_shaft, nock, nock + Vector3(0.0, 0.0, -0.5))
 	# The whole bow comes up a little as the draw builds.
 	bow_root.rotation_degrees = Vector3(-2.0 * draw, 0.0, -1.5 * draw)
 

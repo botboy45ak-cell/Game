@@ -35,6 +35,7 @@ var aim_yaw := 0.0
 var aim_pitch := 0.0
 var aiming := false
 var state := "aim"
+var flash_rect: ColorRect
 
 
 func _ready() -> void:
@@ -47,6 +48,7 @@ func _ready() -> void:
 	add_child(arrow_root)
 	_build_camera()
 	_build_hud()
+	_build_flash()
 	if "--capture" in OS.get_cmdline_user_args():
 		_run_capture()
 	else:
@@ -273,6 +275,8 @@ func _resolve_shot(shot_draw: float) -> void:
 	if on_target:
 		hits += 1
 		_stagger()
+		_kick_camera()
+		_flash()
 		if hits >= HITS_TO_FALL and not finished:
 			_bhishma_falls()
 
@@ -284,6 +288,38 @@ func _stagger() -> void:
 	var rock := create_tween()
 	rock.tween_property(dummy, "rotation_degrees", Vector3(0.0, 0.0, -6.0), 0.12)
 	rock.tween_property(dummy, "rotation_degrees", Vector3.ZERO, 0.28)
+
+
+# A short kick and a warm flash, so the hit is felt in the hand.
+func _kick_camera() -> void:
+	if cam == null:
+		return
+	cam.v_offset = 0.07
+	cam.h_offset = -0.025
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(cam, "v_offset", 0.0, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(cam, "h_offset", 0.0, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func _build_flash() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	add_child(layer)
+	flash_rect = ColorRect.new()
+	flash_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flash_rect.color = Color(1.0, 0.95, 0.80)
+	flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flash_rect.modulate.a = 0.0
+	layer.add_child(flash_rect)
+
+
+func _flash() -> void:
+	if flash_rect == null:
+		return
+	flash_rect.modulate.a = 0.38
+	var tween := create_tween()
+	tween.tween_property(flash_rect, "modulate:a", 0.0, 0.26)
 
 
 func _bhishma_falls() -> void:
@@ -325,6 +361,10 @@ func _spawn_arrow(shot_draw: float) -> void:
 	tween.tween_property(arrow, "position", point, flight_time).set_trans(Tween.TRANS_LINEAR)
 	tween.tween_callback(_resolve_shot.bind(shot_draw))
 	tween.tween_callback(_update_readout)
+	# The arrow stays where it landed for a moment, then the field clears.
+	var clear := create_tween()
+	clear.tween_interval(1.2)
+	clear.tween_callback(arrow.queue_free)
 
 
 func _run_capture() -> void:

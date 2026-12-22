@@ -10,7 +10,7 @@ extends "res://scripts/chapter6_ring.gd"
 ## The ring turns faster as the clock runs down, so the forty seconds can be felt.
 ## A shot that cuts a man flashes the reticle, so the player knows the arrow bit.
 
-const FALL_TILT := -84.0
+const FALL_TILT := 84.0
 
 
 func _ready() -> void:
@@ -69,8 +69,8 @@ func _drop_spoke(id: int) -> void:
 	_play_fall(node)
 
 
-## The death clip puts him on the ground, then the body is laid flat so the
-## armour faces up and the shape reads as a man, not a block.
+## The death clip puts him on the ground, then the body is laid on its side so
+## the shape reads as a fallen man from the ring, not a block or a post.
 func _play_fall(node: Node3D) -> void:
 	var played := false
 	for child in node.find_children("*", "AnimationPlayer", true, false):
@@ -86,7 +86,7 @@ func _play_fall(node: Node3D) -> void:
 				break
 		if played:
 			break
-	node.rotation_degrees = Vector3(FALL_TILT, node.rotation_degrees.y, 0.0)
+	node.rotation_degrees = Vector3(0.0, node.rotation_degrees.y, FALL_TILT)
 
 
 func _stand_spoke(id: int) -> void:

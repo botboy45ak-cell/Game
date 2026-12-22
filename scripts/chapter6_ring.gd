@@ -385,7 +385,7 @@ func _drop_spoke(id: int) -> void:
 		return
 	var node := spokes[id]
 	var tw := node.create_tween()
-	tw.tween_property(node, "rotation_degrees:x", -84.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(node, "rotation_degrees:z", 84.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	node.set_meta("down", true)
 
 
@@ -397,7 +397,7 @@ func _stand_spoke(id: int) -> void:
 		return
 	node.remove_meta("down")
 	var tw := node.create_tween()
-	tw.tween_property(node, "rotation_degrees:x", 0.0, 0.35)
+	tw.tween_property(node, "rotation_degrees:z", 0.0, 0.35)
 
 
 func _step_through() -> void:
@@ -483,7 +483,6 @@ func _run_capture() -> void:
 	# A fallen man close up, so the downed pose can be judged from the ring.
 	var down := spokes[1]
 	if down != null:
-		print("CLOSE spoke rot ", down.rotation_degrees, " at ", down.global_position)
 		cam.position = down.global_position + Vector3(0.0, 1.5, 3.2)
 		cam.look_at(down.global_position + Vector3(0.0, 0.4, 0.0), Vector3.UP)
 		await get_tree().create_timer(0.3).timeout

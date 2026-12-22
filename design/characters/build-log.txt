@@ -1,11 +1,11 @@
 [arjuna] base dir /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE
-02:53:51 | INFO: Data are loaded, start creating Blender stuff
-02:53:51 | INFO: Blender create Mesh node Face
-02:53:51 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
-02:53:51 | INFO: Blender create Mesh node Face.001
-02:53:51 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
-02:53:51 | INFO: Blender create Mesh node Sphere.005_Retopology.004
-02:53:51 | INFO: glTF import finished in 0.09s
+02:57:46 | INFO: Data are loaded, start creating Blender stuff
+02:57:46 | INFO: Blender create Mesh node Face
+02:57:46 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+02:57:46 | INFO: Blender create Mesh node Face.001
+02:57:46 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+02:57:46 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+02:57:46 | INFO: glTF import finished in 0.06s
 [arjuna] armature bones 65 body verts 7281
 [arjuna] relaxed pose baked
 [arjuna] smile verts 134

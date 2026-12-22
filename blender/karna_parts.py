@@ -88,9 +88,9 @@ def build_torso():
 
     # Gold breastplate and backplate, split so red cloth shows at the sides.
     plate("Breastplate", lambda c, n: torso(c, n) and c.y < 0.025, GOLD, gap=0.017, thick=0.011,
-          trim=False)
+          trim=False, boundary_smooth=2)
     plate("Backplate", lambda c, n: torso(c, n) and c.y > 0.045, GOLD, gap=0.017, thick=0.011,
-          trim=False)
+          trim=False, boundary_smooth=2)
     # Red side panels under the gold plates.
     plate("SideGuard_L", lambda c, n: torso(c, n) and 0.02 <= c.y <= 0.06 and c.x > 0, RED,
           gap=0.012, thick=0.007, trim=False)
@@ -99,7 +99,7 @@ def build_torso():
 
     # Gold collar around the base of the neck.
     plate("Gorget", lambda c, n: NECK - 0.100 <= c.z <= NECK + 0.005 and abs(c.x) < 0.13
-          and -0.11 < c.y < 0.12, GOLD, gap=0.018, thick=0.009, trim=False)
+          and -0.11 < c.y < 0.12, GOLD, gap=0.018, thick=0.009, trim=False, boundary_smooth=2)
 
     # Two gold ribs sweeping from the collar down to the sides of the chest.
     for sx in (-1.0, 1.0):
@@ -146,7 +146,7 @@ def pauldron(name, sx, theta0, theta1, radius, mat, trim=GOLD_B):
     use = bool(trim) and trim is not False
     return grid(name, pt, 22, 4, mat, gap=0.0, thick=0.009, bind="deform", trim=use,
                 trim_mat=trim if use else GOLD_B, trim_w=0.0040, trim_iters=1,
-                axis_fn=lambda c, S=S: S)
+                boundary_smooth=1, axis_fn=lambda c, S=S: S)
 
 
 def build_arms():

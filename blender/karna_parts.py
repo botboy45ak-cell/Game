@@ -143,8 +143,10 @@ def pauldron(name, sx, theta0, theta1, radius, mat, trim=GOLD_B):
         rr = radius * (1.0 + 0.11 * (th / 1.6) ** 2)
         return S + (e3 * math.cos(th) + (e1 * math.cos(phi) + e2 * math.sin(phi)) * math.sin(th)) * rr
 
-    return grid(name, pt, 22, 4, mat, gap=0.0, thick=0.009, bind="deform", trim=True,
-                trim_mat=trim, trim_w=0.0040, trim_iters=1, axis_fn=lambda c, S=S: S)
+    use = bool(trim) and trim is not False
+    return grid(name, pt, 22, 4, mat, gap=0.0, thick=0.009, bind="deform", trim=use,
+                trim_mat=trim if use else GOLD_B, trim_w=0.0040, trim_iters=1,
+                axis_fn=lambda c, S=S: S)
 
 
 def build_arms():

@@ -21,6 +21,8 @@ const SEGMENTS := 7
 const ARC_DEG := 70.0
 const CAM := Vector3(0.92, 1.64, 2.15)
 
+var bow_group: Node3D = null
+
 
 func _ready() -> void:
 	super()
@@ -112,6 +114,7 @@ func _build_bow() -> void:
 	group.position = KARNA_SPOT + Vector3(0.26, 1.26, 0.5)
 	group.rotation = Vector3(0.0, 0.0, deg_to_rad(16.0))
 	add_child(group)
+	bow_group = group
 
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color(0.30, 0.20, 0.13)

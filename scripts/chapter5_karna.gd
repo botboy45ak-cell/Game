@@ -76,6 +76,18 @@ func _shoot_at(point: Vector3) -> void:
 		_play_brief(HIT_CLIP, HIT_HOLD)
 
 
+## The bow is a separate shape at his hands, so it goes down with him instead
+## of hanging in the air over a fallen body.
+func _drop_bow(over: float) -> void:
+	if bow_group == null:
+		return
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(bow_group, "position", KARNA_SPOT + Vector3(0.62, 0.10, 0.55), over)
+	tw.tween_property(bow_group, "rotation_degrees", Vector3(92.0, 0.0, 28.0), over)
+
+
 func _process(delta: float) -> void:
 	super(delta)
 	if state == "won":
@@ -91,6 +103,7 @@ func _process(delta: float) -> void:
 			var tw := create_tween()
 			tw.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			tw.tween_property(karna, "rotation_degrees:z", FALL_DEG, FALL_SECONDS)
+			_drop_bow(FALL_SECONDS)
 		return
 	if state != "play":
 		return

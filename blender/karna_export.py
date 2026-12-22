@@ -101,7 +101,7 @@ def lighten():
             continue
         before = tri_count(o)
         if before > 240:
-            decimate(o, 0.34)
+            decimate(o, 0.30)
             saved += before - tri_count(o)
     log("trim lightening saved", saved, "tris")
 
@@ -114,7 +114,7 @@ def pack_for_phone():
     protected = {}
     for o in objs:
         if o.name.startswith("SuperHero_Male"):
-            protected[o.name] = 0.78
+            protected[o.name] = 0.80
         elif o.name.startswith("Eyes"):
             protected[o.name] = 1.0
     for name, r in protected.items():

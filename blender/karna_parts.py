@@ -77,12 +77,6 @@ def sun(name, center, out, bone, r_disc=0.050, rays=12, ray_len=0.030, mat=GOLD,
 
 # ---------------------------------------------------------------- torso: kavacha
 def build_torso():
-    # Red cloth at the throat and the waist, where the gold plates leave a gap.
-    plate("ThroatCloth", lambda c, n: NECK - 0.10 <= c.z <= NECK + 0.005 and abs(c.x) < 0.10
-          and c.y < 0.03, RED_C, gap=0.008, thick=0.004, trim=None, trim_w=0.0)
-    plate("WaistCloth", lambda c, n: CUIRASS_LO - 0.05 <= c.z <= CUIRASS_LO + 0.02
-          and not is_arm(c, 0.075), RED_C, gap=0.008, thick=0.004, trim=None, trim_w=0.0)
-
     def torso(c, n):
         if is_arm(c, 0.078):
             return False
@@ -105,7 +99,7 @@ def build_torso():
           gap=0.012, thick=0.007, trim=False)
 
     # Gold collar around the base of the neck.
-    plate("Gorget", lambda c, n: NECK - 0.075 <= c.z <= NECK + 0.005 and abs(c.x) < 0.13
+    plate("Gorget", lambda c, n: NECK - 0.100 <= c.z <= NECK + 0.005 and abs(c.x) < 0.13
           and -0.11 < c.y < 0.12, GOLD, gap=0.018, thick=0.009, trim=False)
     plate("GorgetRim", lambda c, n: NECK - 0.090 <= c.z <= NECK - 0.070 and abs(c.x) < 0.14,
           RED, gap=0.028, thick=0.006, trim=False)

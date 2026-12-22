@@ -21,6 +21,5 @@ CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_00.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_01.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_02.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_03.png
-CLOSE spoke rot (-84.0, 0.0, 0.0) at (12.12436, 0.000588, -12.9681)
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_05.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_04.png

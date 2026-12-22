@@ -5,10 +5,12 @@ extends "res://scripts/chapter6_ring.gd"
 ## A tap on the open gap steps through it: on a phone there is no key for it, and
 ## a shot with no pull on the string is a tap that does nothing, so that same tap
 ## is given to the gap.
-## A cut man goes down on his own death clip and stays down, so a fallen spoke
-## lies like a body instead of tipping over like a post.
+## A cut man goes down on his own death clip and is then tipped back a little, so
+## a fallen spoke reads as a body on the ground and not as a lying post.
 ## The ring turns faster as the clock runs down, so the forty seconds can be felt.
 ## A shot that cuts a man flashes the reticle, so the player knows the arrow bit.
+
+const FALL_TILT := -62.0
 
 
 func _ready() -> void:
@@ -57,7 +59,6 @@ func _clear_reticle() -> void:
 		reticle.add_theme_color_override("font_color", Color(0.98, 0.95, 0.88, 0.95))
 
 
-## No tip-over here: the death clip lays him down from the bones.
 func _drop_spoke(id: int) -> void:
 	if id < 0 or id >= spokes.size() or spokes[id] == null:
 		return
@@ -66,7 +67,10 @@ func _drop_spoke(id: int) -> void:
 	_play_fall(node)
 
 
+## The death clip puts him on the ground, then the body is tipped back so the
+## armour faces the ring and the shape reads as a man, not a block.
 func _play_fall(node: Node3D) -> void:
+	var played := false
 	for child in node.find_children("*", "AnimationPlayer", true, false):
 		var ap := child as AnimationPlayer
 		if ap == null:
@@ -76,8 +80,11 @@ func _play_fall(node: Node3D) -> void:
 				ap.play(clip)
 				ap.seek(1.4, true)
 				ap.pause()
-				node.rotation_degrees = Vector3(0.0, 0.0, 0.0)
-				return
+				played = true
+				break
+		if played:
+			break
+	node.rotation_degrees = Vector3(FALL_TILT, node.rotation_degrees.y, 0.0)
 
 
 func _stand_spoke(id: int) -> void:
@@ -91,7 +98,7 @@ func _stand_spoke(id: int) -> void:
 		var ap := child as AnimationPlayer
 		if ap != null:
 			ap.stop()
-	node.rotation_degrees = Vector3(0.0, 0.0, 0.0)
+	node.rotation_degrees = Vector3(0.0, node.rotation_degrees.y, 0.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:

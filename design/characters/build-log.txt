@@ -1,4 +1,20 @@
+[arjuna] base dir /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE
+02:51:44 | INFO: Data are loaded, start creating Blender stuff
+02:51:44 | INFO: Blender create Mesh node Face
+02:51:44 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+02:51:44 | INFO: Blender create Mesh node Face.001
+02:51:44 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+02:51:44 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+02:51:44 | INFO: glTF import finished in 0.09s
+[arjuna] armature bones 65 body verts 7281
+[arjuna] relaxed pose baked
+[arjuna] smile verts 134
+[arjuna] landmarks: pelvis 0.949 neck 1.52 arm_l [0.212, 0.065, 1.455] [0.261, 0.024, 0.969]
+[karna] body reshaped: top of head 1.873 m
+[karna] skin darkened on MI_Superhero_Male
+[karna] prop bones added
 Traceback (most recent call last):
-  File "/home/runner/work/Game/Game/blender/build_karna.py", line 23, in <module>
-    import karna_core as C
-ModuleNotFoundError: No module named 'karna_core'
+  File "/home/runner/work/Game/Game/blender/build_karna.py", line 26, in <module>
+    import karna_parts  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'karna_parts'

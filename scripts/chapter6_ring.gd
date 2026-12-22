@@ -480,11 +480,14 @@ func _run_capture() -> void:
 	cam.look_at(MIDDLE + Vector3(0.0, 0.3, 0.0), Vector3.UP)
 	await get_tree().create_timer(0.3).timeout
 	await _save(dir, "chapter6_03")
-	# A fallen man close up, so the downed pose can be judged from the ring.
+	# A fallen man close up, seen from his side, so the downed pose can be judged.
 	var down := spokes[1]
 	if down != null:
-		cam.position = down.global_position + Vector3(0.0, 1.5, 3.2)
-		cam.look_at(down.global_position + Vector3(0.0, 0.4, 0.0), Vector3.UP)
+		var radial := down.global_position - MIDDLE
+		radial.y = 0.0
+		var side := Vector3(-radial.z, 0.0, radial.x).normalized()
+		cam.position = down.global_position + side * 4.6 + Vector3(0.0, 2.2, 0.0)
+		cam.look_at(down.global_position + Vector3(0.0, 0.35, 0.0), Vector3.UP)
 		await get_tree().create_timer(0.3).timeout
 		await _save(dir, "chapter6_05")
 	# The card.

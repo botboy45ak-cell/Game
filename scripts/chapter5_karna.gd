@@ -42,6 +42,9 @@ func _swap_karna() -> void:
 		if ap != null:
 			_karna_ap = ap
 			break
+	print("KARNA anim player: ", _karna_ap)
+	if _karna_ap != null:
+		print("KARNA clips: ", _karna_ap.get_animation_list())
 	_idle()
 
 
@@ -78,9 +81,11 @@ func _process(delta: float) -> void:
 	super(delta)
 	# The beats can put him back on his feet after the winning shot, so the fall
 	# is put on again here and never taken off.
-	if state == "won" and not _fell and _karna_ap != null and _karna_ap.has_animation("Death"):
+	if state == "won" and not _fell:
 		_fell = true
-		_karna_ap.play("Death")
+		print("KARNA fell, playing Death on ", _karna_ap)
+		if _karna_ap != null and _karna_ap.has_animation("Death"):
+			_karna_ap.play("Death")
 	if state != "play":
 		return
 	if wounds != _last_wounds:

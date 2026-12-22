@@ -1,1 +1,4 @@
-python: can't open file '/home/runner/work/Game/Game/blender/build_karna.py': [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/work/Game/Game/blender/build_karna.py", line 23, in <module>
+    import karna_core as C
+ModuleNotFoundError: No module named 'karna_core'

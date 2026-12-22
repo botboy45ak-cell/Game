@@ -1,11 +1,11 @@
 [arjuna] base dir /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE
-04:32:33 | INFO: Data are loaded, start creating Blender stuff
-04:32:33 | INFO: Blender create Mesh node Face
-04:32:33 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
-04:32:33 | INFO: Blender create Mesh node Face.001
-04:32:33 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
-04:32:33 | INFO: Blender create Mesh node Sphere.005_Retopology.004
-04:32:33 | INFO: glTF import finished in 0.09s
+04:49:30 | INFO: Data are loaded, start creating Blender stuff
+04:49:30 | INFO: Blender create Mesh node Face
+04:49:30 | ERROR: Missing image file (index 0): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
+04:49:30 | INFO: Blender create Mesh node Face.001
+04:49:30 | ERROR: Missing image file (index 2): /tmp/qbase/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal_png.png
+04:49:30 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+04:49:30 | INFO: glTF import finished in 0.08s
 [arjuna] armature bones 65 body verts 7281
 [arjuna] relaxed pose baked
 [arjuna] smile verts 134
@@ -37,22 +37,22 @@
 [arjuna] shell BracerRed_-1 verts 199 z 0.982 1.171 y -0.025 0.107
 [arjuna] shell Bracer_-1 verts 199 z 0.982 1.171 y -0.025 0.107
 [arjuna] shell HairCap verts 320 z 1.734 1.873 y -0.093 0.11
-[karna] tris total 72510
+[karna] tris total 59954
 [karna]   heavy SuperHero_Male 12566
-[karna]   heavy Backplate_trim 2148
 [karna]   heavy Dhoti 1796
 [karna]   heavy Backplate 1664
 [karna]   heavy Breastplate 1564
-[karna]   heavy Breastplate_trim 1556
 [karna]   heavy HairCap 1268
 [karna]   heavy Belt_trim 1164
 [karna]   heavy DhotiWaist_trim 1064
 [karna]   heavy DhotiHem_trim 1064
-[karna]   heavy BellyLame_2_trim 1064
-[karna]   heavy Gorget_trim 988
 [karna]   heavy Sash_trim 952
-[karna]   heavy Bracer_-1_trim 940
-[karna] trim objects 28 their tris 23724
+[karna]   heavy Greave_1 924
+[karna]   heavy Greave_-1 924
+[karna]   heavy GreaveCloth_1 924
+[karna]   heavy GreaveCloth_-1 924
+[karna]   heavy Sandal_1 892
+[karna] trim objects 16 their tris 11168
 [karna] lowest verts [(-0.018, 'Sandal_-1'), (-0.018, 'Sandal_1'), (-0.01, 'SuperHero_Male'), (0.037, 'FootStrap_-1_0')] highest [(1.907, 'CrownPoint_-62'), (1.907, 'CrownPoint_62'), (1.909, 'CrownPoint_-32'), (1.909, 'CrownPoint_32')]
 [karna] height normalized: bottom 0.0 top 1.9 scale 0.986
 [karna] action Idle frames [1, 13, 25, 37, 49]
@@ -62,90 +62,90 @@
 [karna] action Death frames [1, 6, 13, 24, 34, 45]
 /home/runner/work/Game/Game/blender/build_karna.py:38: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   world.use_nodes = True
-00:33.756  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_front.png'
+00:31.715  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_front.png'
 [karna] RENDERED karna_v1_front.png
-01:02.534  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_threequarter.png'
+01:00.336  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_threequarter.png'
 [karna] RENDERED karna_v1_threequarter.png
-01:31.378  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_back.png'
+01:28.748  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_back.png'
 [karna] RENDERED karna_v1_back.png
-01:55.922  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_side.png'
+01:53.284  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_side.png'
 [karna] RENDERED karna_v1_side.png
-02:22.759  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_face.png'
+02:18.861  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_face.png'
 [karna] RENDERED karna_v1_face.png
-02:49.217  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_aim.png'
+02:45.242  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_aim.png'
 [karna] RENDERED karna_v1_aim.png
-03:13.748  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_aim_front.png'
+03:09.647  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_aim_front.png'
 [karna] RENDERED karna_v1_aim_front.png
-03:40.083  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_shoot.png'
+03:35.776  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_shoot.png'
 [karna] RENDERED karna_v1_shoot.png
-04:09.036  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_idle.png'
+04:04.204  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_idle.png'
 [karna] RENDERED karna_v1_idle.png
-04:44.152  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_death.png'
+04:38.349  render           | Saved: '/home/runner/work/Game/Game/design/characters/karna_v1_death.png'
 [karna] RENDERED karna_v1_death.png
 [karna] nla tracks ['Idle', 'Aim', 'Shoot', 'Hit', 'Death']
-[karna] trim lightening saved 16628 tris
-[karna] merged 164 meshes into 17
-[karna] triangles before packing 55882 budget 19500
+[karna] trim lightening saved 7830 tris
+[karna] merged 152 meshes into 17
+[karna] triangles before packing 52124 budget 19500
 [karna] decimate SuperHero_Male to 10052
-[karna] protected tris 10820 rest 42548 ratio 0.204
-[karna] decimate Breastplate 13384 -> 2693
-[karna] decimate Breastplate_trim 4874 -> 1682
-[karna] decimate SideGuard_L 3580 -> 722
-[karna] decimate ChestRib_-1 4899 -> 986
-[karna] decimate Sash 4967 -> 1012
-[karna] decimate Sash_trim 2928 -> 595
-[karna] decimate Dhoti 2188 -> 446
-[karna] decimate Sandal_-1 2184 -> 444
-[karna] decimate HairCap 1976 -> 402
-[karna] decimate Vijaya 828 -> 168
-[karna] triangles after packing 19884
+[karna] protected tris 10820 rest 38790 ratio 0.224
+[karna] decimate Breastplate 13384 -> 2962
+[karna] decimate SideGuard_L 3580 -> 794
+[karna] decimate ChestRib_-1 4899 -> 1082
+[karna] decimate Sash 4967 -> 1110
+[karna] decimate Sash_trim 2928 -> 653
+[karna] decimate Dhoti 2188 -> 488
+[karna] decimate Sandal_-1 2184 -> 488
+[karna] decimate Pauldron_1_0_trim 1116 -> 428
+[karna] decimate HairCap 1976 -> 442
+[karna] decimate Vijaya 828 -> 184
+[karna] triangles after packing 19650
 [arjuna] texture T_Hair_1_BaseColor (2048, 2048) -> (2048, 2048) jpeg 106086
 [arjuna] texture T_Hair_1_Normal.png (2048, 2048) -> (1024, 1024) jpeg 172915
 [arjuna] texture T_Superhero_Male_Dark (2048, 2048) -> (2048, 2048) jpeg 70758
 [arjuna] texture T_Superhero_Male_Normal (2048, 2048) -> (2048, 2048) jpeg 129348
 [arjuna] texture T_Superhero_Male_Roughness (2048, 2048) -> (2048, 2048) jpeg 163002
-[karna] scene objects [('AnkleWrap_-1_-1', 'MESH'), ('Armature', 'ARMATURE'), ('ArrowFletch_0', 'MESH'), ('ArrowShaft', 'MESH'), ('BowString', 'MESH'), ('Breastplate', 'MESH'), ('Breastplate_trim', 'MESH'), ('ChestRib_-1', 'MESH'), ('ChestSun_inner', 'MESH'), ('Dhoti', 'MESH'), ('Eyes', 'MESH'), ('HairCap', 'MESH'), ('Sandal_-1', 'MESH'), ('Sash', 'MESH'), ('Sash_trim', 'MESH'), ('SideGuard_L', 'MESH'), ('SuperHero_Male', 'MESH'), ('Vijaya', 'MESH')]
+[karna] scene objects [('AnkleWrap_-1_-1', 'MESH'), ('Armature', 'ARMATURE'), ('ArrowFletch_0', 'MESH'), ('ArrowShaft', 'MESH'), ('BowString', 'MESH'), ('Breastplate', 'MESH'), ('ChestRib_-1', 'MESH'), ('ChestSun_inner', 'MESH'), ('Dhoti', 'MESH'), ('Eyes', 'MESH'), ('HairCap', 'MESH'), ('Pauldron_1_0_trim', 'MESH'), ('Sandal_-1', 'MESH'), ('Sash', 'MESH'), ('Sash_trim', 'MESH'), ('SideGuard_L', 'MESH'), ('SuperHero_Male', 'MESH'), ('Vijaya', 'MESH')]
 INFO Draco mesh compression is available, use library at /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/bpy/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-04:37:19 | INFO: Starting glTF 2.0 export
-04:37:19 | INFO: Extracting primitive: AnkleWrap_-1_-1
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: ArrowFletch_0
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: ArrowShaft
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: BowString
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: Breastplate
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
-04:37:19 | INFO: Extracting primitive: Breastplate_trim
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: ChestRib_-1
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: ChestSun_inner
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: Dhoti
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: Face.002
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: HairCap
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: Sandal_-1
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: Sash
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: Sash_trim
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: SideGuard_L
-04:37:19 | INFO: Primitives created: 1
-04:37:19 | INFO: Extracting primitive: Sphere.005_Retopology.001
-04:37:20 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-04:37:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
-04:37:20 | INFO: Primitives created: 1
-04:37:20 | INFO: Extracting primitive: Vijaya
-04:37:20 | INFO: Primitives created: 1
-04:37:21 | INFO: Finished glTF 2.0 export in 1.1899030208587646 s
+04:54:10 | INFO: Starting glTF 2.0 export
+04:54:10 | INFO: Extracting primitive: AnkleWrap_-1_-1
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: ArrowFletch_0
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: ArrowShaft
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: BowString
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: Breastplate
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+04:54:10 | INFO: Extracting primitive: ChestRib_-1
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: ChestSun_inner
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: Dhoti
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: Face.002
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: HairCap
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: Pauldron_1_0_trim
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: Sandal_-1
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: Sash
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: Sash_trim
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: SideGuard_L
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: Sphere.005_Retopology.001
+04:54:10 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:54:10 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+04:54:10 | INFO: Primitives created: 1
+04:54:10 | INFO: Extracting primitive: Vijaya
+04:54:10 | INFO: Primitives created: 1
+04:54:11 | INFO: Finished glTF 2.0 export in 1.0398199558258057 s
 
 [karna] EXPORTED assets/characters/karna_v1.glb
-[karna] GLB assets/characters/karna_v1.glb | MB 1.75 | tris 19884 | meshes 17 | materials 17
+[karna] GLB assets/characters/karna_v1.glb | MB 1.73 | tris 19650 | meshes 17 | materials 17
 [karna] GLB animations [('Idle', 2.0), ('Aim', 1.0), ('Shoot', 0.58), ('Hit', 0.58), ('Death', 1.83)]

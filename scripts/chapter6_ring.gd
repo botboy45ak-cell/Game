@@ -459,6 +459,8 @@ func _run_capture() -> void:
 	ring.shoot(0)
 	ring.shoot(0)
 	cut = 1
+	t = 6.0
+	_update_readout()
 	_drop_spoke(0)
 	_say("Arjuna:  He is sixteen.", 3.0)
 	await get_tree().create_timer(0.5).timeout
@@ -469,7 +471,9 @@ func _run_capture() -> void:
 		ring.shoot(i)
 		_drop_spoke(i)
 	cut = 4
+	t = 22.0
 	ring.time = 22.0
+	_update_readout()
 	hint.visible = true
 	_say("Krishna:  Wide enough to see him through.", 3.0)
 	await get_tree().create_timer(0.5).timeout

@@ -5,8 +5,9 @@ extends "res://scripts/chapter5_lines.gd"
 ## The duel was played against the stand-in knight. This puts the built Karna
 ## model on the same spot, keeping every rule, line and arrow of the chapter.
 ## Karna also draws and looses with the model's own Shoot clip whenever one of
-## his arrows lands on Arjuna, and takes his Hit clip when an arrow of Arjuna's
-## reaches him outside the opening, so the duel is animated on both sides.
+## his arrows lands on Arjuna, takes his Hit clip when an arrow of Arjuna's
+## reaches him outside the opening, and stays down when Arjuna wins, so the
+## duel is animated on both sides.
 
 const KARNA_MODEL := "res://assets/characters/karna_v1.glb"
 const SHOOT_CLIP := "Shoot"
@@ -17,6 +18,7 @@ const HIT_HOLD := 0.7
 var _karna_ap: AnimationPlayer = null
 var _clip_left := 0.0
 var _last_wounds := 0
+var _fell := false
 
 
 func _ready() -> void:
@@ -74,6 +76,11 @@ func _shoot_at(point: Vector3) -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
+	# The beats can put him back on his feet after the winning shot, so the fall
+	# is put on again here and never taken off.
+	if state == "won" and not _fell and _karna_ap != null and _karna_ap.has_animation("Death"):
+		_fell = true
+		_karna_ap.play("Death")
 	if state != "play":
 		return
 	if wounds != _last_wounds:

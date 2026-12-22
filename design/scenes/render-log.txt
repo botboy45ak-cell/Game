@@ -17,8 +17,11 @@ ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
 WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio_server.cpp:246)
 
+KARNA anim player: AnimationPlayer:<AnimationPlayer#44107302645>
+KARNA clips: ["Aim", "Death", "Hit", "Idle", "Shoot"]
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter5_00.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter5_01.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter5_02.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter5_03.png
+KARNA fell, playing Death on AnimationPlayer:<AnimationPlayer#44107302645>
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter5_04.png

@@ -124,7 +124,7 @@ if not NO_RENDER:
 
     # clip stills, so the poses can be checked from the render alone
     for clip, frame, name in (("Aim", 13, "aim"), ("Shoot", 3, "shoot"),
-                              ("Idle", 25, "idle"), ("Death", 34, "death")):
+                              ("Idle", 25, "idle"), ("Death", 50, "death")):
         karna_clips.show_clip(actions, clip, frame)
         if clip in ("Aim", "Shoot"):
             look((3.3, -1.6, cz + 0.30), (0, -0.20, cz + 0.05), 48)

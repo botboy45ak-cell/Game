@@ -74,6 +74,41 @@ def shift_bone(name, delta):
     bpy.context.view_layer.update()
 
 
+def rotate_about(name, axis, angle, pivot):
+    """Rotate a bone about a world pivot, not about its own head."""
+    bpy.context.view_layer.update()
+    head = (arm.matrix_world @ arm.pose.bones[name].matrix).translation.copy()
+    R = Matrix.Rotation(angle, 3, Vector(axis).normalized())
+    rotate_bone(name, axis, angle)
+    p = Vector(pivot)
+    shift_bone(name, (p - head) - R @ (p - head))
+
+
+def lowest_z():
+    """Lowest world vertex of the posed figure."""
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    lo = 1e9
+    for o in scene.objects:
+        if o.type != "MESH" or o.name == "GroundPlane":
+            continue
+        eo = o.evaluated_get(dg)
+        me = eo.to_mesh()
+        mw = eo.matrix_world
+        for v in me.vertices:
+            z = (mw @ v.co).z
+            if z < lo:
+                lo = z
+        eo.to_mesh_clear()
+    return lo
+
+
+def ground_root(clear=0.006):
+    """Set the root height so the lowest point of the body just touches the floor."""
+    lo = lowest_z()
+    shift_bone("root", (0.0, 0.0, clear - lo))
+
+
 def ik_chain(b_upper, b_lower, target, pole):
     """Two-bone solve: put the hand at target, elbow toward pole."""
     S = whead(b_upper)
@@ -211,38 +246,65 @@ def pose_hit(amount=1.0):
 
 
 def pose_death(step):
-    """0..1 down the fall: stagger, knees buckle, topple forward, lie still."""
+    """0..1 down the fall: stagger, knees fold and hips drop, then over onto his right
+    side, torso horizontal on the floor with the bow arm out."""
     arrow(0.0)
-    if step < 0.5:
-        k = step / 0.5
-        point_bone("spine_01", Vector((0.0, -0.30 * k, 1.0)))
-        point_bone("spine_02", Vector((0.0, -0.25 * k, 1.0)))
-        point_bone("spine_03", Vector((0.0, -0.15 * k, 1.0)))
-        point_bone("Head", Vector((0.0, -0.35 * k, 1.0)))
-        shift_bone("root", (0.0, 0.02 * k, -0.22 * k))
-        ik_chain("thigh_l", "calf_l", whead("foot_l") + Vector((0.0, 0.02 * k, 0.0)),
-                 (0.4, -1.0, 0.0))
-        ik_chain("thigh_r", "calf_r", whead("foot_r") + Vector((0.0, 0.02 * k, 0.0)),
-                 (-0.4, -1.0, 0.0))
+    feet = (whead("foot_l"), whead("foot_r"))
+
+    if step <= 0.30:
+        # 1. stagger back, arms thrown out
+        k = step / 0.30
+        shift_bone("root", (0.0, 0.04 * k, -0.02 * k))
+        point_bone("spine_01", Vector((0.0, 0.34 * k, 1.0)))
+        point_bone("spine_02", Vector((0.03 * k, 0.30 * k, 1.0)))
+        point_bone("spine_03", Vector((0.05 * k, 0.18 * k, 1.0)))
+        point_bone("neck_01", Vector((0.0, 0.18 * k, 1.0)))
+        point_bone("Head", Vector((0.0, 0.36 * k, 1.0)))
         for sx, side in ((1.0, "l"), (-1.0, "r")):
-            point_bone("upperarm_" + side, Vector((sx * 0.55, -0.35, -0.80)))
-            point_bone("lowerarm_" + side, Vector((sx * 0.35, -0.75, -0.50)))
-    else:
-        k = (step - 0.5) / 0.5
-        # topple about the feet, then lie flat: no deep drop, or the body sinks under the floor
-        shift_bone("root", (0.0, 0.04 * k, -0.22 + 0.19 * k))
-        rotate_bone("root", (1, 0, 0), math.radians(86) * k)
-        point_bone("spine_01", Vector((0.0, -0.10, 1.0)))
-        point_bone("spine_02", Vector((0.0, 0.05, 1.0)))
-        point_bone("Head", Vector((0.15, -0.25, 1.0)))
+            point_bone("upperarm_" + side, Vector((sx * 0.70, 0.15, -0.55)))
+            point_bone("lowerarm_" + side, Vector((sx * 0.55, -0.35, -0.65)))
+            point_bone("hand_" + side, Vector((sx * 0.45, -0.55, -0.60)))
+        ik_chain("thigh_l", "calf_l", feet[0], (0.5, -0.9, 0.2))
+        ik_chain("thigh_r", "calf_r", feet[1], (-0.5, -0.9, 0.2))
+        return
+
+    if step <= 0.55:
+        # 2. the knees give out: hips drop into a kneel, the chest folds forward
+        k = (step - 0.30) / 0.25
+        e = k * k * (3.0 - 2.0 * k)
+        shift_bone("root", (0.0, 0.04 + 0.03 * e, -0.02 - 0.40 * e))
+        point_bone("spine_01", Vector((0.0, 0.10 - 0.30 * e, 1.0)))
+        point_bone("spine_02", Vector((0.0, 0.08 - 0.26 * e, 1.0)))
+        point_bone("spine_03", Vector((0.02, 0.06 - 0.12 * e, 1.0)))
+        point_bone("neck_01", Vector((0.0, 0.04 + 0.10 * e, 1.0)))
+        point_bone("Head", Vector((0.0, -0.10 + 0.20 * e, 1.0)))
         for sx, side in ((1.0, "l"), (-1.0, "r")):
-            point_bone("upperarm_" + side, Vector((sx * 0.80, -0.55, -0.25)))
-            point_bone("lowerarm_" + side, Vector((sx * 0.55, -0.80, -0.10)))
-            point_bone("hand_" + side, Vector((sx * 0.45, -0.88, 0.0)))
-        ik_chain("thigh_l", "calf_l", whead("foot_l") + Vector((0.0, 0.10 * k, 0.06 * k)),
-                 (0.4, 0.2, 1.0))
-        ik_chain("thigh_r", "calf_r", whead("foot_r") + Vector((0.0, 0.10 * k, 0.06 * k)),
-                 (-0.4, 0.2, 1.0))
+            point_bone("upperarm_" + side, Vector((sx * 0.62, -0.12, -0.78)))
+            point_bone("lowerarm_" + side, Vector((sx * 0.30, -0.58, -0.76)))
+            point_bone("hand_" + side, Vector((sx * 0.24, -0.70, -0.68)))
+        ik_chain("thigh_l", "calf_l", feet[0], (0.45, -0.8, 0.3))
+        ik_chain("thigh_r", "calf_r", feet[1], (-0.45, -0.8, 0.3))
+        return
+
+    # 3. pitch forward and roll onto the right side, limbs on the floor
+    k = min(1.0, (step - 0.55) / 0.45)
+    e = k * k * (3.0 - 2.0 * k)
+    shift_bone("root", (0.0, 0.05, -0.02))
+    rotate_bone("root", (1, 0, 0), math.radians(84) * e)
+    rotate_about("root", (0, 1, 0), math.radians(-14) * e, (0.0, -0.85, 0.14))
+    ground_root(0.008)
+    point_bone("spine_01", Vector((0.0, -0.96, 0.28)))
+    point_bone("spine_02", Vector((0.0, -0.92, 0.38)))
+    point_bone("Head", Vector((0.30, -0.85, 0.40)))
+    for sx, side in ((1.0, "l"), (-1.0, "r")):
+        point_bone("upperarm_" + side, Vector((sx * 0.85, -0.50, -0.10)))
+        point_bone("lowerarm_" + side, Vector((sx * 0.65, -0.75, -0.12)))
+        point_bone("hand_" + side, Vector((sx * 0.50, -0.84, -0.06)))
+    for sx, side in ((1.0, "l"), (-1.0, "r")):
+        f = whead("foot_" + side)
+        ik_chain("thigh_" + side, "calf_" + side, Vector((f.x, f.y + 0.06, 0.075)),
+                 (sx * 0.6, 0.6, 0.7))
+    bpy.context.view_layer.update()
 
 
 # ---------------------------------------------------------------- actions
@@ -291,13 +353,13 @@ def build_clips():
     ])
     actions["Death"] = make_action("Death", [
         (1, lambda: pose_idle(0.0)),
-        (6, lambda: pose_death(0.35)),
-        (13, lambda: pose_death(0.85)),
-        (24, lambda: pose_death(0.62)),
-        (34, lambda: pose_death(1.0)),
-        (45, lambda: pose_death(1.0)),
+        (8, lambda: pose_death(0.30)),
+        (18, lambda: pose_death(0.55)),
+        (30, lambda: pose_death(0.80)),
+        (42, lambda: pose_death(1.0)),
+        (56, lambda: pose_death(1.0)),
     ])
-    scene.frame_end = 49
+    scene.frame_end = 56
     return actions
 
 

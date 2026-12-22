@@ -4,7 +4,8 @@ extends "res://scripts/chapter2_feel.gd"
 ##
 ## The sparks of a clean hit were too small to see on a phone, so a hit now also
 ## throws a short warm flash of light off the armour and a wider shower of sparks.
-## A miss keeps its dust.
+## A miss keeps its dust. The base already has a _flash() for the screen, so this
+## one is called _hit_flash().
 
 const FLASH_ENERGY := 5.5
 const FLASH_LIFE := 0.16
@@ -17,12 +18,12 @@ func _resolve_shot(shot_draw: float) -> void:
 	super(shot_draw)
 	if not on_target:
 		return
-	_flash(point)
+	_hit_flash(point)
 	_burst(point, Color(1.0, 0.92, 0.66), EXTRA_SPARKS, 3.1, 0.045, SPARK_LIFE * 1.4, -1.2, true)
 
 
 ## A short warm flash where the arrow bites, so a hit is felt as well as seen.
-func _flash(at: Vector3) -> void:
+func _hit_flash(at: Vector3) -> void:
 	var lamp := OmniLight3D.new()
 	lamp.light_color = Color(1.0, 0.78, 0.42)
 	lamp.light_energy = FLASH_ENERGY

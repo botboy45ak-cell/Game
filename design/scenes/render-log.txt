@@ -17,9 +17,42 @@ ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
 WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio_server.cpp:246)
 
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter0_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter0_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter1_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter1_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_02.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_02.png
+coil soldiers: 124
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_03.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_02.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_03.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter3_04.png
+riders: spawned 3, through 1, stopped 1
+CAPTURE saved /home/runner/work/Game/Game/captures/story_03.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter4_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter4_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter4_02.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter4_03.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_04.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_05.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_00.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_01.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_02.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_03.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_05.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_04.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_06.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter7_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter7_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_07.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter8_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter8_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_08.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_pause.png
+CAPTURE saved /home/runner/work/Game/Game/captures/story_end.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter8_02.png
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2378)

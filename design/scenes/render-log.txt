@@ -17,9 +17,6 @@ ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
 WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio_server.cpp:246)
 
-ERROR: Cannot open file 'res://scenes/chapter8.tscn'.
-   at: load (scene/resources/resource_format_text.cpp:1388)
-ERROR: Failed loading resource: res://scenes/chapter8.tscn. Make sure resources have been imported by opening the project in the editor at least once.
-   at: _load (core/io/resource_loader.cpp:343)
-ERROR: Failed loading scene: res://scenes/chapter8.tscn.
-   at: start (main/main.cpp:4301)
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter8_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter8_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter8_02.png

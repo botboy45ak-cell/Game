@@ -14,7 +14,7 @@ const SHOOT_CLIP := "Shoot"
 const HIT_CLIP := "Hit"
 const SHOOT_HOLD := 1.1
 const HIT_HOLD := 0.7
-const FALL_DEG := -84.0
+const FALL_DEG := 84.0
 const FALL_SECONDS := 0.45
 
 var _karna_ap: AnimationPlayer = null
@@ -81,7 +81,8 @@ func _process(delta: float) -> void:
 	if state == "won":
 		# The story beats keep putting him back on his feet, so the fall is put
 		# on again every frame until he is left on the ground. His own Death
-		# clip only staggers, so the body is also tipped back onto the ground.
+		# clip only staggers, so the body is also tipped over onto its side,
+		# where the fall reads as a long shape instead of a lump.
 		if _karna_ap != null and _karna_ap.has_animation("Death"):
 			if _karna_ap.current_animation != "Death":
 				_karna_ap.play("Death")
@@ -89,7 +90,7 @@ func _process(delta: float) -> void:
 			_falling = true
 			var tw := create_tween()
 			tw.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			tw.tween_property(karna, "rotation_degrees:x", FALL_DEG, FALL_SECONDS)
+			tw.tween_property(karna, "rotation_degrees:z", FALL_DEG, FALL_SECONDS)
 		return
 	if state != "play":
 		return

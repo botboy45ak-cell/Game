@@ -5,14 +5,17 @@ extends "res://scripts/chapter5_lines.gd"
 ## The duel was played against the stand-in knight. This puts the built Karna
 ## model on the same spot, keeping every rule, line and arrow of the chapter.
 ## Karna also draws and looses with the model's own Shoot clip whenever one of
-## his arrows lands on Arjuna, so the duel is animated on both sides.
+## his arrows lands on Arjuna, and takes his Hit clip when an arrow of Arjuna's
+## reaches him outside the opening, so the duel is animated on both sides.
 
 const KARNA_MODEL := "res://assets/characters/karna_v1.glb"
 const SHOOT_CLIP := "Shoot"
+const HIT_CLIP := "Hit"
 const SHOOT_HOLD := 1.1
+const HIT_HOLD := 0.7
 
 var _karna_ap: AnimationPlayer = null
-var _shoot_left := 0.0
+var _clip_left := 0.0
 var _last_wounds := 0
 
 
@@ -49,21 +52,34 @@ func _idle() -> void:
 	_karna_ap.get_animation("Idle").loop_mode = Animation.LOOP_LINEAR
 
 
-func _shoot() -> void:
+func _play_brief(what: String, hold: float) -> void:
 	if _karna_ap == null:
 		return
-	if not _karna_ap.has_animation(SHOOT_CLIP):
+	if not _karna_ap.has_animation(what):
 		return
-	_karna_ap.play(SHOOT_CLIP)
-	_shoot_left = SHOOT_HOLD
+	_karna_ap.play(what)
+	_clip_left = hold
+
+
+## A shot that reaches Karna outside the opening is shrugged off by him in
+## words, so he takes it with the Hit clip instead of standing still.
+func _shoot_at(point: Vector3) -> void:
+	var before: String = line.text if line != null else ""
+	super(point)
+	if state != "play":
+		return
+	if line != null and line.text != before and line.text.begins_with("Karna:"):
+		_play_brief(HIT_CLIP, HIT_HOLD)
 
 
 func _process(delta: float) -> void:
 	super(delta)
+	if state != "play":
+		return
 	if wounds != _last_wounds:
 		_last_wounds = wounds
-		_shoot()
-	if _shoot_left > 0.0:
-		_shoot_left -= delta
-		if _shoot_left <= 0.0:
+		_play_brief(SHOOT_CLIP, SHOOT_HOLD)
+	if _clip_left > 0.0:
+		_clip_left -= delta
+		if _clip_left <= 0.0:
 			_idle()

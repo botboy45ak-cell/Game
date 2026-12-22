@@ -15,7 +15,7 @@ const HIT_CLIP := "Hit"
 const SHOOT_HOLD := 1.1
 const HIT_HOLD := 0.7
 const FALL_DEG := -84.0
-const FALL_SECONDS := 0.85
+const FALL_SECONDS := 0.45
 
 var _karna_ap: AnimationPlayer = null
 var _falling := false
@@ -88,7 +88,7 @@ func _process(delta: float) -> void:
 		if not _falling and karna != null:
 			_falling = true
 			var tw := create_tween()
-			tw.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			tw.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			tw.tween_property(karna, "rotation_degrees:x", FALL_DEG, FALL_SECONDS)
 		return
 	if state != "play":

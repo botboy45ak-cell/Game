@@ -292,18 +292,25 @@ def pose_death(step):
     shift_bone("root", (0.0, 0.05, -0.02))
     rotate_bone("root", (1, 0, 0), math.radians(84) * e)
     rotate_about("root", (0, 1, 0), math.radians(-14) * e, (0.0, -0.85, 0.14))
-    ground_root(0.008)
-    point_bone("spine_01", Vector((0.0, -0.96, 0.28)))
-    point_bone("spine_02", Vector((0.0, -0.92, 0.38)))
-    point_bone("Head", Vector((0.30, -0.85, 0.40)))
+    # bring the hips down to the floor, so the body rests instead of floating
+    shift_bone("root", (0.0, 0.0, (0.33 - 0.13 * e) - whead("pelvis").z))
+    # torso flat, head turned so one cheek is down
+    point_bone("spine_01", Vector((0.0, -0.97, 0.08)))
+    point_bone("spine_02", Vector((0.0, -0.98, 0.02)))
+    point_bone("neck_01", Vector((0.12, -0.96, 0.02)))
+    point_bone("Head", Vector((0.34, -0.94, 0.06)))
+    # both arms fall out to the sides, the bow arm first
     for sx, side in ((1.0, "l"), (-1.0, "r")):
-        point_bone("upperarm_" + side, Vector((sx * 0.85, -0.50, -0.10)))
-        point_bone("lowerarm_" + side, Vector((sx * 0.65, -0.75, -0.12)))
-        point_bone("hand_" + side, Vector((sx * 0.50, -0.84, -0.06)))
+        point_bone("upperarm_" + side, Vector((sx * 0.84, -0.40, -0.36)))
+        point_bone("lowerarm_" + side, Vector((sx * 0.66, -0.64, -0.40)))
+        point_bone("hand_" + side, Vector((sx * 0.55, -0.80, -0.26)))
+    # knees fold under the body, feet on the floor
+    p = whead("pelvis")
     for sx, side in ((1.0, "l"), (-1.0, "r")):
         f = whead("foot_" + side)
-        ik_chain("thigh_" + side, "calf_" + side, Vector((f.x, f.y + 0.06, 0.075)),
-                 (sx * 0.6, 0.6, 0.7))
+        tgt = Vector((p.x + sx * 0.17, p.y + 0.42 * (f.y - p.y), 0.075))
+        ik_chain("thigh_" + side, "calf_" + side, tgt, (sx * 0.7, 0.4, 0.7))
+    ground_root(0.008)
     bpy.context.view_layer.update()
 
 
@@ -353,10 +360,10 @@ def build_clips():
     ])
     actions["Death"] = make_action("Death", [
         (1, lambda: pose_idle(0.0)),
-        (8, lambda: pose_death(0.30)),
-        (18, lambda: pose_death(0.55)),
-        (30, lambda: pose_death(0.80)),
-        (42, lambda: pose_death(1.0)),
+        (4, lambda: pose_death(0.30)),
+        (9, lambda: pose_death(0.55)),
+        (16, lambda: pose_death(0.85)),
+        (22, lambda: pose_death(1.0)),
         (56, lambda: pose_death(1.0)),
     ])
     scene.frame_end = 56

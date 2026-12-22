@@ -177,7 +177,7 @@ def pr_mat(name, color, rough=0.5, metal=0.0, coat=0.0, bump=0.0, bump_scale=40.
 
 KM = {
     "gold": pr_mat("karna_gold", (0.80, 0.53, 0.16), rough=0.34, metal=1.0, bump=0.035, bump_scale=60),
-    "gold_bright": pr_mat("karna_gold_bright", (0.96, 0.70, 0.26), rough=0.24, metal=1.0, bump=0.02),
+    "gold_bright": pr_mat("karna_gold_bright", (0.95, 0.68, 0.20), rough=0.40, metal=0.65, bump=0.02),
     "gold_dark": pr_mat("karna_gold_dark", (0.52, 0.31, 0.08), rough=0.42, metal=1.0, bump=0.14, bump_scale=45),
     "red": pr_mat("karna_red_lacquer", (0.34, 0.016, 0.020), rough=0.46, coat=0.22, bump=0.14, bump_scale=42),
     "red_cloth": pr_mat("karna_red_cloth", (0.40, 0.028, 0.032), rough=0.88, bump=0.45, bump_scale=170),

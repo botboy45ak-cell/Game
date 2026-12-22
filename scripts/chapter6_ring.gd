@@ -232,8 +232,9 @@ func _say(text: String, hold: float) -> void:
 
 
 func _update_readout() -> void:
+	var open: int = mini(100, int(ring.gap() / RingScript.PASS_GAP * 100.0))
 	readout.text = "cut %d   open %d%%   ring %d%%" % [
-		cut, int(ring.gap() / RingScript.PASS_GAP * 100.0), int(t / RING_SECONDS * 100.0),
+		cut, open, mini(100, int(t / RING_SECONDS * 100.0)),
 	]
 
 

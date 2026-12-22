@@ -89,7 +89,7 @@ def build_torso():
 
     # Gold breastplate and backplate, split so red cloth shows at the sides.
     plate("Breastplate", lambda c, n: torso(c, n) and c.y < 0.025, GOLD, gap=0.017, thick=0.011,
-          trim=RED_C, trim_w=0.0050)
+          trim=False)
     plate("Backplate", lambda c, n: torso(c, n) and c.y > 0.045, GOLD, gap=0.017, thick=0.011,
           trim=False)
     # Red side panels under the gold plates.
@@ -101,8 +101,6 @@ def build_torso():
     # Gold collar around the base of the neck.
     plate("Gorget", lambda c, n: NECK - 0.100 <= c.z <= NECK + 0.005 and abs(c.x) < 0.13
           and -0.11 < c.y < 0.12, GOLD, gap=0.018, thick=0.009, trim=False)
-    plate("GorgetRim", lambda c, n: NECK - 0.090 <= c.z <= NECK - 0.070 and abs(c.x) < 0.14,
-          RED, gap=0.028, thick=0.006, trim=False)
 
     # Two gold ribs sweeping from the collar down to the sides of the chest.
     for sx in (-1.0, 1.0):
@@ -153,7 +151,7 @@ def pauldron(name, sx, theta0, theta1, radius, mat, trim=GOLD_B):
 def build_arms():
     for sx in (1.0, -1.0):
         # Broad pauldron: gold top lame, red lower lame, gold rim.
-        pauldron(f"Pauldron_{int(sx)}_0", sx, 0.12, 1.00, 0.105, GOLD)
+        pauldron(f"Pauldron_{int(sx)}_0", sx, 0.12, 1.00, 0.105, GOLD, trim=False)
         pauldron(f"Pauldron_{int(sx)}_1", sx, 0.76, 1.52, 0.118, RED, trim=False)
         pauldron(f"PauldronRim_{int(sx)}", sx, 1.46, 1.74, 0.122, GOLD_D, trim=False)
 

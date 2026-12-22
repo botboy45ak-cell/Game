@@ -128,7 +128,7 @@ def build_torso():
 
 # ---------------------------------------------------------------- pauldrons and arms
 def shoulder_frame(sx):
-    S = UP[sx] + Vector((sx * 0.020, 0.012, 0.010))
+    S = UP[sx] + Vector((sx * 0.012, 0.010, -0.004))
     e3 = Vector((sx * 0.52, 0.0, 0.86)).normalized()
     e1 = Vector((sx * 0.86, 0.0, -0.52)).normalized()
     e2 = Vector((0.0, 1.0, 0.0))
@@ -151,9 +151,9 @@ def pauldron(name, sx, theta0, theta1, radius, mat, trim=GOLD_B):
 def build_arms():
     for sx in (1.0, -1.0):
         # Broad pauldron: gold top lame, red lower lame, gold rim.
-        pauldron(f"Pauldron_{int(sx)}_0", sx, 0.12, 1.00, 0.105, GOLD, trim=False)
-        pauldron(f"Pauldron_{int(sx)}_1", sx, 0.76, 1.52, 0.118, RED, trim=False)
-        pauldron(f"PauldronRim_{int(sx)}", sx, 1.46, 1.74, 0.122, GOLD_D, trim=False)
+        pauldron(f"Pauldron_{int(sx)}_0", sx, 0.12, 1.00, 0.098, GOLD, trim=False)
+        pauldron(f"Pauldron_{int(sx)}_1", sx, 0.76, 1.52, 0.110, RED, trim=False)
+        pauldron(f"PauldronRim_{int(sx)}", sx, 1.46, 1.74, 0.114, GOLD_D, trim=False)
 
         # Gold ribs across the top lame.
         S, e1, e2, e3 = shoulder_frame(sx)
@@ -163,7 +163,7 @@ def build_arms():
                 t = i / 4
                 phi = -0.5 * math.pi + (-1.0 + 2.0 * t)
                 th = th0 + 0.08 * math.sin(math.pi * t)
-                rr = 0.105 * (1.0 + 0.11 * (th / 1.6) ** 2) + 0.0055
+                rr = 0.098 * (1.0 + 0.11 * (th / 1.6) ** 2) + 0.0055
                 pts.append(S + (e3 * math.cos(th) + (e1 * math.cos(phi) + e2 * math.sin(phi)) * math.sin(th)) * rr)
             curve_tube(f"PauldronRib_{int(sx)}_{j}", pts, [0.5, 0.9, 1.0, 0.9, 0.5], 0.0024, GOLD_B,
                        bind="deform", res=0, ures=2)

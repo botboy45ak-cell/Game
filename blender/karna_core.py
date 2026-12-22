@@ -7,7 +7,8 @@ gold-and-red kavacha with the sun disc on the chest.
 
 Pipeline here:
   import base body via arjuna_core (slims and bakes the relaxed pose) ->
-  reshape toward Karna -> dark skin -> gold/red material set -> prop bones.
+  reshape toward Karna -> refit the surface lookups -> dark skin ->
+  gold/red material set -> prop bones.
 
 Coordinates: meters, Z up, feet near z=0, character faces -Y (camera side), which
 the glTF exporter turns into +Z forward and +Y up for the engine.
@@ -85,6 +86,32 @@ def reshape_body():
 
     top = max(v.co.z for v in body.data.vertices)
     log("body reshaped: top of head", round(top, 3), "m")
+    refresh_surfaces()
+
+
+def refresh_surfaces():
+    """Rebuild the body ray-cast tree and the nearest-vertex tree after the reshape.
+
+    The armour and cloth are fitted by casting rays at the body and by copying the
+    weights of the nearest body vertex. Both lookups are built at import time, so
+    they must be rebuilt here, or every piece is fitted to the old body.
+    """
+    import arjuna_core as ac
+    import arjuna_kit as ak
+    import arjuna_fit as af
+    from mathutils.bvhtree import BVHTree
+    from mathutils import kdtree
+    verts = [v.co.copy() for v in body.data.vertices]
+    bvh = BVHTree.FromPolygons(verts, [tuple(p.vertices) for p in body.data.polygons])
+    kd = kdtree.KDTree(len(verts))
+    for i, co in enumerate(verts):
+        kd.insert(co, i)
+    kd.balance()
+    for mod in (ac, ak, af, sys.modules[__name__]):
+        for nm, val in (("_bvh", bvh), ("_kd", kd), ("_body_verts", verts)):
+            if hasattr(mod, nm):
+                setattr(mod, nm, val)
+    log("body surfaces rebuilt:", len(verts), "verts")
 
 
 def add_prop_bones():

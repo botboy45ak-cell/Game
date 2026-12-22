@@ -6,7 +6,7 @@ extends "res://scripts/chapter5_lines.gd"
 ## model on the same spot, keeping every rule, line and arrow of the chapter.
 ## Karna also draws and looses with the model's own Shoot clip whenever one of
 ## his arrows lands on Arjuna, takes his Hit clip when an arrow of Arjuna's
-## reaches him outside the opening, and stays down when Arjuna wins, so the
+## reaches him outside the opening, and goes down on the winning shot, so the
 ## duel is animated on both sides.
 
 const KARNA_MODEL := "res://assets/characters/karna_v1.glb"
@@ -18,7 +18,6 @@ const HIT_HOLD := 0.7
 var _karna_ap: AnimationPlayer = null
 var _clip_left := 0.0
 var _last_wounds := 0
-var _fell := false
 
 
 func _ready() -> void:
@@ -42,9 +41,6 @@ func _swap_karna() -> void:
 		if ap != null:
 			_karna_ap = ap
 			break
-	print("KARNA anim player: ", _karna_ap)
-	if _karna_ap != null:
-		print("KARNA clips: ", _karna_ap.get_animation_list())
 	_idle()
 
 
@@ -73,19 +69,19 @@ func _shoot_at(point: Vector3) -> void:
 	super(point)
 	if state != "play":
 		return
-	if line != null and line.text != before and line.text.begins_with("Karna:"):
+	if line != null and line.text != before and line.text.begins_with("Karna"):
 		_play_brief(HIT_CLIP, HIT_HOLD)
 
 
 func _process(delta: float) -> void:
 	super(delta)
-	# The beats can put him back on his feet after the winning shot, so the fall
-	# is put on again here and never taken off.
-	if state == "won" and not _fell:
-		_fell = true
-		print("KARNA fell, playing Death on ", _karna_ap)
+	if state == "won":
+		# The story beats keep putting him back on his feet, so the fall is put
+		# on again every frame until he is left on the ground.
 		if _karna_ap != null and _karna_ap.has_animation("Death"):
-			_karna_ap.play("Death")
+			if _karna_ap.current_animation != "Death":
+				_karna_ap.play("Death")
+		return
 	if state != "play":
 		return
 	if wounds != _last_wounds:

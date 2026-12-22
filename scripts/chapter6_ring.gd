@@ -483,6 +483,7 @@ func _run_capture() -> void:
 	# A fallen man close up, so the downed pose can be judged from the ring.
 	var down := spokes[1]
 	if down != null:
+		print("CLOSE spoke rot ", down.rotation_degrees, " at ", down.global_position)
 		cam.position = down.global_position + Vector3(0.0, 1.5, 3.2)
 		cam.look_at(down.global_position + Vector3(0.0, 0.4, 0.0), Vector3.UP)
 		await get_tree().create_timer(0.3).timeout

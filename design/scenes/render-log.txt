@@ -17,11 +17,8 @@ ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
 WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio_server.cpp:246)
 
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_00.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_01.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_02.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_03.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_04.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_05.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_06.png
-CAPTURE saved /home/runner/work/Game/Game/captures/chapter2_07.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_00.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_01.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_02.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_03.png
+CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_04.png

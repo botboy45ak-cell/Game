@@ -245,10 +245,10 @@ def build_dhoti():
         return Vector(((rx + pad) * math.sin(ang), 0.018 - (ry + pad) * math.cos(ang), z))
 
     grid("DhotiHem", lambda u, v: band(u, v, DHOTI_BOT + 0.075, DHOTI_BOT, 0.008), 44, 2, RED_C,
-         gap=0.0, thick=0.006, bind="deform", trim=True, trim_mat=GOLD_D, trim_w=0.0028, trim_iters=1,
+         gap=0.0, thick=0.006, bind=PEL, trim=True, trim_mat=GOLD_D, trim_w=0.0028, trim_iters=1,
          axis_fn=lambda c: Vector((0, 0.018, c.z)))
     grid("DhotiWaist", lambda u, v: band(u, v, DHOTI_TOP - 0.010, DHOTI_TOP - 0.070, 0.006), 44, 2,
-         RED_C, gap=0.0, thick=0.006, bind="deform", trim=True, trim_mat=GOLD_D, trim_w=0.0028,
+         RED_C, gap=0.0, thick=0.006, bind=PEL, trim=True, trim_mat=GOLD_D, trim_w=0.0028,
          trim_iters=1, axis_fn=lambda c: Vector((0, 0.018, c.z)))
 
     # Front pleat panel: a folded white strip with a red border, hanging from the belt.
@@ -262,7 +262,7 @@ def build_dhoti():
         y = 0.018 - (ry + 0.026 + 0.005 * math.cos(x * 60.0)) * bulge
         return Vector((x, y, z))
 
-    grid("Pleat", pleat, 10, 8, WHITE, gap=0.0, thick=0.005, bind="deform", trim=True,
+    grid("Pleat", pleat, 10, 8, WHITE, gap=0.0, thick=0.005, bind=PEL, trim=True,
          trim_mat=RED_C, trim_w=0.0038, trim_iters=1, axis_fn=lambda c: Vector((0, 0.018, c.z)))
 
 

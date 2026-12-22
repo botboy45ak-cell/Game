@@ -18,14 +18,16 @@ func _ready() -> void:
 	lay_boy()
 
 
+## Abhimanyu in the middle has to read as a man who fell, so he lies almost
+## flat with the chest just off the ground, not propped up on the shoulders.
 func lay_boy() -> void:
 	if boy == null:
 		return
 	await get_tree().process_frame
 	if boy == null:
 		return
-	boy.rotation_degrees = Vector3(-70.0, 40.0, 0.0)
-	boy.position = MIDDLE + Vector3(0.0, 0.38, 0.0)
+	boy.rotation_degrees = Vector3(-84.0, 40.0, 0.0)
+	boy.position = MIDDLE + Vector3(0.0, 0.30, 0.0)
 
 
 func _process(delta: float) -> void:

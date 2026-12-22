@@ -18,7 +18,11 @@ WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio_server.cpp:246)
 
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_00.png
+FALLEN Root Scene side left lowest -0.1172 -> 0.0000
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_01.png
+FALLEN @Node3D@49 side right lowest -0.1181 -> 0.0000
+FALLEN @Node3D@51 side left lowest -0.1172 -> 0.0000
+FALLEN @Node3D@53 side right lowest -0.1181 -> 0.0000
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_02.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_03.png
 CAPTURE saved /home/runner/work/Game/Game/captures/chapter6_05.png

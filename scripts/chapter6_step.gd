@@ -1,14 +1,14 @@
 extends "res://scripts/chapter6_ring.gd"
 
-## Chapter 6 input and the boy, on top of the ring scene.
+## Chapter 6 input and the men of the ring, on top of the ring scene.
 ##
 ## A tap on the open gap steps through it: on a phone there is no key for it, and
 ## a shot with no pull on the string is a tap that does nothing, so that same tap
 ## is given to the gap.
-## The boy in the middle is Abhimanyu, so he is put in the son's own model and
-## propped on one elbow rather than laid flat, where a low model reads as a rock.
-## A cut man of the ring goes down on his own death clip and stays down.
+## A cut man goes down on his own death clip and stays down, so a fallen spoke
+## lies like a body instead of tipping over like a post.
 ## The ring turns faster as the clock runs down, so the forty seconds can be felt.
+## A shot that cuts a man flashes the reticle, so the player knows the arrow bit.
 
 
 func _ready() -> void:
@@ -17,10 +17,6 @@ func _ready() -> void:
 
 
 func lay_boy() -> void:
-	if boy != null:
-		boy.queue_free()
-		boy = null
-	boy = Characters.stand(self, HERO, 1.72, MIDDLE, 90.0)
 	if boy == null:
 		return
 	await get_tree().process_frame
@@ -37,6 +33,28 @@ func _process(delta: float) -> void:
 	# The wheel winds up as the ring closes: up to three times the first speed.
 	var hurry: float = 1.0 + 2.0 * clampf(t / RING_SECONDS, 0.0, 1.0)
 	spin += SPIN * (hurry - 1.0) * delta
+
+
+## A cut is the only shot that matters, so it gets a flash on the reticle.
+func _release() -> void:
+	var before := cut
+	super._release()
+	if cut > before:
+		_flash_reticle()
+
+
+func _flash_reticle() -> void:
+	if reticle == null:
+		return
+	reticle.add_theme_color_override("font_color", Color(1.0, 0.42, 0.24, 1.0))
+	var tw := create_tween()
+	tw.tween_interval(0.12)
+	tw.tween_callback(_clear_reticle)
+
+
+func _clear_reticle() -> void:
+	if reticle != null:
+		reticle.add_theme_color_override("font_color", Color(0.98, 0.95, 0.88, 0.95))
 
 
 ## No tip-over here: the death clip lays him down from the bones.

@@ -28,11 +28,10 @@ WAIST = HIP + 0.055
 
 
 def plate(name, keep, mat, gap, thick, trim=GOLD_B, trim_w=0.0042, **kw):
-    """A plate cut from the body. `trim` is the edge material, or None for a plain edge."""
-    want = kw.pop("trim", True)
+    """A plate cut from the body. `trim` is the edge material, or False/None for a plain edge."""
     tmat = kw.pop("trim_mat", trim)
     tw = kw.pop("trim_w", trim_w)
-    use = bool(want) and tmat is not None
+    use = bool(tmat) and trim is not False and trim is not None
     return shell(name, keep, gap=gap, thick=thick, mat=mat, trim=use,
                  trim_mat=tmat if use else GOLD_B, trim_w=tw, **kw)
 
